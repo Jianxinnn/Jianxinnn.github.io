@@ -3,11 +3,40 @@
 import { useEffect, useRef } from "react";
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import rehypeRaw from "rehype-raw";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
-import { ensureMathJax, type MathJaxWindow } from "@/components/mathjax";
+import { renderMathInElement } from "@/lib/math";
 
 type ProtectedArticleBodyProps = {
   markdown: string;
+};
+
+const safeSanitizeSchema = {
+  ...defaultSchema,
+  tagNames: [
+    ...(defaultSchema.tagNames ?? []),
+    "details",
+    "figcaption",
+    "figure",
+    "mark",
+    "summary"
+  ],
+  attributes: {
+    ...defaultSchema.attributes,
+    "*": [...(defaultSchema.attributes?.["*"] ?? []), "className", "id"],
+    img: [
+      ...(defaultSchema.attributes?.img ?? []),
+      "decoding",
+      "height",
+      "loading",
+      "src",
+      "width"
+    ]
+  },
+  protocols: {
+    ...defaultSchema.protocols,
+    src: ["http", "https", "data"]
+  }
 };
 
 function protectedUrlTransform(url: string, key: string) {
@@ -22,35 +51,35 @@ export function ProtectedArticleBody({ markdown }: ProtectedArticleBodyProps) {
   const articleBodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let cancelled = false;
+    const root = articleBodyRef.current;
 
-    ensureMathJax()
-      .then(async () => {
-        const root = articleBodyRef.current;
-        const mathJax = (window as MathJaxWindow).MathJax;
+    if (!root) {
+      return;
+    }
 
-        if (!cancelled && root && mathJax?.typesetPromise) {
-          await mathJax.typesetPromise([root]);
-        }
-      })
-      .catch(() => {
-        // Leave readable TeX in place if MathJax cannot load.
-      });
+    renderMathInElement(root);
 
-    return () => {
-      cancelled = true;
-    };
+    const frame = window.requestAnimationFrame(() => {
+      window.dispatchEvent(new Event("article-content-change"));
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, [markdown]);
 
   return (
     <div className="mdx-body protected-article-body" ref={articleBodyRef}>
       <ReactMarkdown
         components={{
-          img: ({ node: _node, ...props }) => (
-            <img {...props} decoding="async" loading="lazy" />
+          img: ({ node: _node, alt = "", ...props }) => (
+            <img {...props} alt={alt} decoding="async" loading="lazy" />
+          ),
+          table: ({ node: _node, children, ...props }) => (
+            <div className="table-scroll-wrap">
+              <table {...props}>{children}</table>
+            </div>
           )
         }}
-        rehypePlugins={[rehypeRaw]}
+        rehypePlugins={[rehypeRaw, [rehypeSanitize, safeSanitizeSchema]]}
         remarkPlugins={[remarkGfm]}
         urlTransform={protectedUrlTransform}
       >

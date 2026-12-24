@@ -1,8 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { type FormEvent, useState } from "react";
-import { Lock, RotateCcw, Unlock } from "lucide-react";
+import { type FormEvent, useRef, useState } from "react";
+import { Eye, EyeOff, Lock, RotateCcw, Unlock } from "lucide-react";
 
 const ProtectedArticleBody = dynamic(
   () =>
@@ -26,17 +26,18 @@ type ProtectedArticlePost = {
 };
 
 type EncryptedArticleFile = {
-  version: 1;
+  version: 1 | 2;
   algorithm: "AES-GCM";
   kdf: "PBKDF2-SHA-256";
   iterations: number;
+  compression?: "gzip" | "none";
   salt: string;
   iv: string;
   ciphertext: string;
 };
 
 type DecryptedArticle = {
-  version: 1;
+  version: 1 | 2;
   slug: string;
   title: string;
   summary: string;
@@ -51,6 +52,13 @@ type ProtectedArticleProps = {
 const decoder = new TextDecoder();
 const encoder = new TextEncoder();
 
+class ProtectedLoadError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ProtectedLoadError";
+  }
+}
+
 function base64ToBytes(value: string) {
   const binary = window.atob(value);
   const bytes = new Uint8Array(binary.length);
@@ -63,13 +71,18 @@ function base64ToBytes(value: string) {
 }
 
 function isEncryptedArticleFile(value: unknown): value is EncryptedArticleFile {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
   const candidate = value as Partial<EncryptedArticleFile>;
 
   return (
-    candidate.version === 1 &&
+    (candidate.version === 1 || candidate.version === 2) &&
     candidate.algorithm === "AES-GCM" &&
     candidate.kdf === "PBKDF2-SHA-256" &&
     typeof candidate.iterations === "number" &&
+    candidate.iterations >= 100_000 &&
     typeof candidate.salt === "string" &&
     typeof candidate.iv === "string" &&
     typeof candidate.ciphertext === "string"
@@ -77,16 +90,32 @@ function isEncryptedArticleFile(value: unknown): value is EncryptedArticleFile {
 }
 
 function isDecryptedArticle(value: unknown): value is DecryptedArticle {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
   const candidate = value as Partial<DecryptedArticle>;
 
   return (
-    candidate.version === 1 &&
+    (candidate.version === 1 || candidate.version === 2) &&
     typeof candidate.slug === "string" &&
     typeof candidate.title === "string" &&
     typeof candidate.summary === "string" &&
     typeof candidate.date === "string" &&
     typeof candidate.markdown === "string"
   );
+}
+
+async function gunzipBytes(bytes: Uint8Array): Promise<Uint8Array> {
+  if (typeof DecompressionStream === "undefined") {
+    throw new ProtectedLoadError(
+      "This browser does not support DecompressionStream for compressed encrypted articles."
+    );
+  }
+
+  const stream = new Blob([bytes.slice()]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const buffer = await new Response(stream).arrayBuffer();
+  return new Uint8Array(buffer);
 }
 
 async function deriveKey(password: string, encrypted: EncryptedArticleFile) {
@@ -112,32 +141,31 @@ async function deriveKey(password: string, encrypted: EncryptedArticleFile) {
   );
 }
 
-async function decryptArticle(password: string, encryptedPath: string) {
-  const response = await fetch(encryptedPath, { cache: "no-store" });
-
-  if (!response.ok) {
-    throw new Error("Encrypted article file was not found.");
-  }
-
-  const encrypted = await response.json();
-
-  if (!isEncryptedArticleFile(encrypted)) {
-    throw new Error("Encrypted article file is invalid.");
-  }
-
+async function decryptPayload(
+  password: string,
+  slug: string,
+  encrypted: EncryptedArticleFile
+): Promise<DecryptedArticle> {
   const key = await deriveKey(password, encrypted);
-  const plaintext = await window.crypto.subtle.decrypt(
-    {
-      name: "AES-GCM",
-      iv: base64ToBytes(encrypted.iv)
-    },
+  const decryptParams: AesGcmParams = {
+    name: "AES-GCM",
+    iv: base64ToBytes(encrypted.iv),
+    ...(encrypted.version === 2
+      ? { additionalData: encoder.encode(`${slug}:v2`) }
+      : {})
+  };
+  const plaintextBuffer = await window.crypto.subtle.decrypt(
+    decryptParams,
     key,
     base64ToBytes(encrypted.ciphertext)
   );
-  const decrypted = JSON.parse(decoder.decode(plaintext));
+  const rawBytes = new Uint8Array(plaintextBuffer);
+  const jsonBytes =
+    encrypted.compression === "gzip" ? await gunzipBytes(rawBytes) : rawBytes;
+  const decrypted = JSON.parse(decoder.decode(jsonBytes));
 
   if (!isDecryptedArticle(decrypted)) {
-    throw new Error("Decrypted article payload is invalid.");
+    throw new ProtectedLoadError("Decrypted article payload is invalid.");
   }
 
   return decrypted;
@@ -145,39 +173,88 @@ async function decryptArticle(password: string, encryptedPath: string) {
 
 export function ProtectedArticle({ post }: ProtectedArticleProps) {
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [article, setArticle] = useState<DecryptedArticle | null>(null);
   const [error, setError] = useState("");
   const [isUnlocking, setIsUnlocking] = useState(false);
+  const cachedEncryptedRef = useRef<EncryptedArticleFile | null>(null);
+
+  async function fetchEncryptedFile(): Promise<EncryptedArticleFile> {
+    if (cachedEncryptedRef.current) {
+      return cachedEncryptedRef.current;
+    }
+
+    let response: Response;
+    try {
+      response = await fetch(post.encryptedPath);
+    } catch {
+      throw new ProtectedLoadError(
+        "Unable to download the encrypted article. Check your network connection and try again."
+      );
+    }
+
+    if (!response.ok) {
+      throw new ProtectedLoadError("Encrypted article file was not found.");
+    }
+
+    const encrypted = await response.json();
+
+    if (!isEncryptedArticleFile(encrypted)) {
+      throw new ProtectedLoadError("Encrypted article file format is invalid.");
+    }
+
+    cachedEncryptedRef.current = encrypted;
+    return encrypted;
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+
+    if (typeof window === "undefined" || !window.crypto?.subtle) {
+      setError("Local decryption requires a secure context (HTTPS or localhost).");
+      return;
+    }
+
     setIsUnlocking(true);
 
     try {
-      const decrypted = await decryptArticle(password, post.encryptedPath);
+      const encrypted = await fetchEncryptedFile();
+      const decrypted = await decryptPayload(password, post.slug, encrypted);
 
       if (decrypted.slug !== post.slug) {
-        throw new Error("Encrypted article slug does not match this page.");
+        throw new ProtectedLoadError("Encrypted article slug does not match this page.");
       }
 
       setArticle(decrypted);
       setPassword("");
-    } catch {
+      setShowPassword(false);
+    } catch (caught) {
       setArticle(null);
-      setError("Password did not unlock this article.");
+      if (caught instanceof ProtectedLoadError) {
+        setError(caught.message);
+      } else {
+        setError("Incorrect password. Please try again.");
+      }
     } finally {
       setIsUnlocking(false);
     }
+  }
+
+  function handleLock() {
+    setArticle(null);
+    window.requestAnimationFrame(() => {
+      window.dispatchEvent(new Event("article-content-change"));
+    });
   }
 
   if (article) {
     return (
       <section className="protected-article-unlocked">
         <div className="protected-article-toolbar" data-pagefind-ignore>
-          <span>Unlocked in this browser tab.</span>
-          <button type="button" onClick={() => setArticle(null)}>
-            <Lock size={16} strokeWidth={2} />
+          <span>Unlocked locally in this browser tab.</span>
+          <button onClick={handleLock} type="button">
+            <Lock aria-hidden="true" size={16} strokeWidth={2} />
             Lock
           </button>
         </div>
@@ -198,24 +275,43 @@ export function ProtectedArticle({ post }: ProtectedArticleProps) {
       <form className="protected-password-form" onSubmit={handleSubmit}>
         <label htmlFor="protected-article-password">Password</label>
         <div className="protected-password-row">
-          <input
-            autoComplete="off"
-            id="protected-article-password"
-            onChange={(event) => setPassword(event.target.value)}
-            required
-            type="password"
-            value={password}
-          />
-          <button disabled={isUnlocking} type="submit">
+          <div className="protected-password-input-wrap">
+            <input
+              autoComplete="off"
+              id="protected-article-password"
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Enter password"
+              required
+              type={showPassword ? "text" : "password"}
+              value={password}
+            />
+            <button
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="protected-password-visibility"
+              onClick={() => setShowPassword((value) => !value)}
+              type="button"
+            >
+              {showPassword ? (
+                <EyeOff aria-hidden="true" size={16} strokeWidth={2} />
+              ) : (
+                <Eye aria-hidden="true" size={16} strokeWidth={2} />
+              )}
+            </button>
+          </div>
+          <button className="protected-unlock-button" disabled={isUnlocking} type="submit">
             {isUnlocking ? (
-              <RotateCcw size={16} strokeWidth={2} />
+              <RotateCcw aria-hidden="true" className="is-spinning" size={16} strokeWidth={2} />
             ) : (
-              <Unlock size={16} strokeWidth={2} />
+              <Unlock aria-hidden="true" size={16} strokeWidth={2} />
             )}
-            {isUnlocking ? "Unlocking" : "Unlock"}
+            {isUnlocking ? "Unlocking…" : "Unlock"}
           </button>
         </div>
-        {error ? <p className="protected-article-error">{error}</p> : null}
+        {error ? (
+          <p className="protected-article-error" role="alert">
+            {error}
+          </p>
+        ) : null}
       </form>
     </section>
   );
