@@ -130,21 +130,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
       />
       <article className={articleClassName}>
+        <ArticleHeader
+          backHref="/blog"
+          backLabel="Blog"
+          badge={post.badge}
+          category={post.category}
+          date={post.date}
+          readingTime={post.readingTime}
+          source={post.source}
+          summary={post.summary}
+          tags={post.tags}
+          title={post.title}
+          updated={post.updated}
+        />
         <div className="article-layout">
           <div className="article-main">
-            <ArticleHeader
-              backHref="/blog"
-              backLabel="Blog"
-              badge={post.badge}
-              category={post.category}
-              date={post.date}
-              readingTime={post.readingTime}
-              source={post.source}
-              summary={post.summary}
-              tags={post.tags}
-              title={post.title}
-              updated={post.updated}
-            />
             <div
               className="mdx-body"
               data-pagefind-body={post.listed === false ? undefined : ""}

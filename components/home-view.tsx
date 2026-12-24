@@ -35,7 +35,6 @@ export function HomeView({
       <section className="home-masthead">
         <div className="home-masthead-grid">
           <div className="home-masthead-copy">
-            <p className="home-kicker">{t.kicker}</p>
             <h1>{profile.name}</h1>
             <p className="home-intro">{t.intro}</p>
             <nav

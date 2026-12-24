@@ -144,13 +144,6 @@ export function ArticleHeader({
 
       <div className="article-byline">
         <Link className="article-author" href="/about">
-          <img
-            alt={profile.name}
-            className="article-author-avatar"
-            height={28}
-            src={profile.assets.avatar}
-            width={28}
-          />
           <span>
             {source?.status === "translation"
               ? `${profile.name} (译)`

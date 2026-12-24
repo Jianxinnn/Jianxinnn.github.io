@@ -93,23 +93,23 @@ export default async function ProtectedPostPage({ params }: ProtectedPostPagePro
       <ReadingProgress />
       <ArticleEnhancer />
       <article className={`article-page protected-article-page protected-article-${post.slug}`}>
+        <ArticleHeader
+          backHref={backHref}
+          backLabel={backLabel}
+          badge={post.badge ?? "Protected"}
+          category={post.category ?? (isNoteSection ? "Research note" : undefined)}
+          date={post.date}
+          isProtected
+          linkedTags={!isNoteSection && post.listed !== false}
+          readingTime={post.readingTime}
+          source={post.source}
+          summary={post.summary}
+          tags={post.tags}
+          title={post.title}
+          updated={post.updated}
+        />
         <div className="article-layout">
           <div className="article-main">
-            <ArticleHeader
-              backHref={backHref}
-              backLabel={backLabel}
-              badge={post.badge ?? "Protected"}
-              category={post.category ?? (isNoteSection ? "Research note" : undefined)}
-              date={post.date}
-              isProtected
-              linkedTags={!isNoteSection && post.listed !== false}
-              readingTime={post.readingTime}
-              source={post.source}
-              summary={post.summary}
-              tags={post.tags}
-              title={post.title}
-              updated={post.updated}
-            />
             <ProtectedArticle post={post} />
             <ArticleFooter
               backHref={backHref}

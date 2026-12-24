@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>扩散模型的数学导论 | Jianxin Tang</title>
   <meta name="description" content="Jianfeng Lu 关于扩散模型数学基础的中文网页稿，含 MathJax 公式、自动目录和 PDF 下载入口。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
@@ -16,12 +19,14 @@
       --panel: #fafafa;
       --field: #ffffff;
       --accent: #111318;
-      --article-link: #165b73;
+      --article-link: #111318;
       --article-ink-soft: #4a4f5a;
-      --body-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --article-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --article-heading-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --mono-font: "SFMono-Regular", ui-monospace, Consolas, monospace;
+      --serif-font: "Newsreader", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+      --heading-font: "Newsreader", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Georgia, serif;
+      --body-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --article-font: var(--body-font);
+      --article-heading-font: var(--heading-font);
+      --mono-font: "JetBrains Mono", "SFMono-Regular", ui-monospace, Consolas, monospace;
     }
 
     [data-theme="dark"] {
@@ -34,14 +39,14 @@
       --panel: #16181c;
       --field: #14161a;
       --accent: #f0f1f4;
-      --article-link: #6cc5da;
+      --article-link: #f0f1f4;
       --article-ink-soft: #b7bac4;
       color-scheme: dark;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); color-scheme: light; -webkit-font-smoothing: antialiased; }
-    body { margin: 0; min-width: 320px; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: var(--body-font); letter-spacing: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); color-scheme: light; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+    body { margin: 0; min-width: 320px; overflow-x: hidden; background: var(--bg); color: var(--text); font-family: var(--body-font); font-size: 16px; line-height: 1.6; letter-spacing: -0.005em; }
     a { color: inherit; }
 
     .progress-bar { position: fixed; inset: 0 auto auto 0; z-index: 60; width: calc(var(--progress, 0) * 100%); height: 1.5px; background: var(--text); opacity: 0.72; }
@@ -65,20 +70,22 @@
     [data-theme="dark"] .theme-icon-sun { display: block; }
     [data-theme="dark"] .theme-icon-moon { display: none; }
 
-    .reader-shell { width: min(1060px, calc(100vw - 40px)); margin: 0 auto; padding: 40px 0 96px; font-family: var(--article-font); }
-    .reader-hero { display: grid; gap: 14px; width: 100%; margin: 0 0 22px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .reader-shell { width: min(980px, calc(100vw - 40px)); margin: 0 auto; padding: 48px 0 104px; font-family: var(--article-font); }
+    .reader-hero { display: grid; gap: 14px; width: 100%; margin: 0; padding: 0 0 30px; border-bottom: 1px solid var(--line); }
+    .reader-hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .eyebrow { margin: 0; color: var(--muted); font-family: var(--mono-font); font-size: 11.5px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
-    .reader-hero h1 { margin: 2px 0 0; color: var(--text); font-family: var(--article-heading-font); font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; line-height: 1.22; letter-spacing: -0.025em; }
-    .reader-summary { margin: 0; color: var(--article-ink-soft); font-size: 16.5px; font-weight: 400; line-height: 1.72; }
+    .reader-hero h1 { max-width: 720px; margin: 6px 0 0; color: var(--text); font-family: var(--article-heading-font); font-size: clamp(28px, 3.6vw, 38px); font-weight: 500; line-height: 1.22; letter-spacing: -0.026em; }
+    .reader-summary { max-width: 700px; margin: 0; color: var(--article-ink-soft); font-size: 16px; font-weight: 400; line-height: 1.72; }
     .reader-source { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 13px; }
     .reader-source > * { min-width: 0; }
-    .reader-source a { color: var(--article-link); font-weight: 500; overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .reader-tags { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+    .reader-source a { color: var(--text); font-weight: 450; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color 0.14s ease; }
+    .reader-source a:hover { text-decoration-color: var(--text); }
+    .reader-tags { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 2px; }
     .reader-tags a { display: inline-flex; align-items: center; padding: 0; border: 0; background: transparent; color: var(--muted); font-family: var(--mono-font); font-size: 11.5px; text-decoration: none; transition: color 0.14s ease; }
     .reader-tags a::before { content: "#"; opacity: 0.55; margin-right: 1px; }
     .reader-tags a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-    .reader-layout { display: grid; grid-template-columns: minmax(0, 740px) 220px; justify-content: center; gap: 60px; align-items: start; }
+    .reader-layout { display: grid; grid-template-columns: minmax(0, 700px) 220px; justify-content: space-between; gap: 60px; align-items: start; padding-top: 34px; }
     .reader-outline { order: 2; align-self: stretch; }
     .reader-outline-sticky { position: sticky; top: 88px; }
     .reader-outline h2 { margin: 0 0 12px; color: var(--muted); font-family: var(--mono-font); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -90,31 +97,35 @@
     .reader-outline a.is-active { border-left-color: var(--text); color: var(--text); font-weight: 600; }
 
     .reader-main { order: 1; min-width: 0; width: 100%; }
-    .reader-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; margin: 0 0 24px; padding: 0 0 16px; border-bottom: 1px solid var(--line); }
-    .reader-toolbar a, .reader-toolbar button { display: inline-flex; flex: 0 0 auto; align-items: center; padding: 2px 0; border: 0; background: transparent; color: var(--muted); font-family: var(--mono-font); font-size: 12px; font-weight: 500; text-decoration: none; cursor: pointer; transition: color 0.14s ease; }
-    .reader-toolbar a:hover, .reader-toolbar button:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .reader-toolbar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; padding: 0; border: 0; }
+    .reader-toolbar a, .reader-toolbar button { display: inline-flex; flex: 0 0 auto; align-items: center; padding: 2px 0; border: 0; background: transparent; color: var(--muted); font-family: var(--mono-font); font-size: 11.5px; font-weight: 500; text-decoration: none; cursor: pointer; transition: color 0.14s ease; }
+    .reader-toolbar a:hover, .reader-toolbar button:hover { color: var(--text); }
     .reader-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .reader-back { color: var(--muted); font-family: var(--mono-font); font-size: 11.5px; font-weight: 500; letter-spacing: 0.05em; text-decoration: none; text-transform: uppercase; transition: color 0.14s ease; }
     .reader-back:hover { color: var(--text); }
-    .reader-byline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-family: var(--mono-font); font-size: 12px; }
-    .reader-author { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-family: var(--body-font); font-size: 13.5px; font-weight: 600; text-decoration: none; }
-    .reader-author img { display: block; width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--line); object-fit: cover; object-position: 50% 18%; }
+    .reader-byline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 4px; color: var(--muted); font-family: var(--mono-font); font-size: 12px; }
+    .reader-author { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-family: var(--body-font); font-size: 13px; font-weight: 500; text-decoration: none; transition: opacity 0.14s ease; }
+    .reader-author:hover { opacity: 0.72; }
 
-    .paper-body { width: 100%; margin: 0; padding-top: 4px; counter-reset: section; }
+    .paper-body { width: 100%; margin: 0; padding-top: 0; counter-reset: section; }
     .paper-body > h1:first-child { display: none; }
-    .paper-body h1, .paper-body h2, .paper-body h3, .paper-body h4 { color: var(--text); font-family: var(--article-heading-font); letter-spacing: -0.02em; scroll-margin-top: 108px; }
-    .paper-body h1 { margin: 52px 0 18px; font-size: 28px; font-weight: 700; line-height: 1.25; }
-    .paper-body h2 { margin: 52px 0 16px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 23px; font-weight: 700; line-height: 1.3; }
-    .paper-body h3 { margin: 34px 0 12px; font-size: 18px; font-weight: 650; line-height: 1.38; }
-    .paper-body h4 { margin: 24px 0 8px; font-size: 16px; font-weight: 650; line-height: 1.4; }
-    .paper-body p, .paper-body li { color: var(--text); font-size: 16.5px; font-weight: 400; line-height: 1.86; overflow-wrap: anywhere; }
+    .paper-body h1, .paper-body h2, .paper-body h3, .paper-body h4 { color: var(--text); font-family: var(--article-heading-font); letter-spacing: -0.022em; scroll-margin-top: 108px; }
+    .paper-body h1 { margin: 48px 0 18px; font-size: 27px; font-weight: 500; line-height: 1.26; }
+    .paper-body h2 { margin: 48px 0 16px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 22px; font-weight: 500; line-height: 1.32; }
+    .paper-body h3 { margin: 32px 0 12px; font-family: var(--body-font); font-size: 17px; font-weight: 600; line-height: 1.4; }
+    .paper-body h4 { margin: 24px 0 8px; font-family: var(--body-font); font-size: 15.5px; font-weight: 600; line-height: 1.42; }
+    .paper-body p, .paper-body li { color: var(--text); font-size: 16px; font-weight: 400; line-height: 1.84; overflow-wrap: anywhere; }
     .paper-body p { margin: 0 0 18px; }
-    .paper-body a { color: var(--article-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .paper-body blockquote, .paper-body .statement { margin: 26px 0; padding: 2px 0 2px 18px; border: 0; border-left: 2px solid var(--line-strong); border-radius: 0; background: transparent; color: var(--article-ink-soft); }
-    .paper-body ul, .paper-body ol { padding-left: 26px; }
+    .paper-body a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color 0.14s ease; }
+    .paper-body a:hover { text-decoration-color: var(--text); }
+    .paper-body blockquote, .paper-body .statement { margin: 0 0 26px; padding: 2px 0 2px 18px; border: 0; border-left: 2px solid var(--line-strong); border-radius: 0; background: transparent; color: var(--article-ink-soft); }
+    .paper-body p + blockquote, .paper-body h2 + blockquote, .paper-body h3 + blockquote, .paper-body .statement { margin-top: 26px; }
+    .paper-body ul, .paper-body ol { padding-left: 24px; }
+    .paper-body li::marker { color: var(--muted); }
+    .paper-body strong { font-weight: 600; }
     .paper-body table { width: 100%; margin: 28px 0; border-collapse: collapse; border-top: 1.5px solid var(--text); border-bottom: 1.5px solid var(--text); font-size: 14px; line-height: 1.6; }
     .paper-body th, .paper-body td { padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; vertical-align: top; }
-    .paper-body th { border-bottom: 1px solid var(--line-strong); font-weight: 650; }
+    .paper-body th { border-bottom: 1px solid var(--line-strong); font-weight: 600; }
     .paper-body tbody tr:last-child td { border-bottom: 0; }
     .paper-body code { padding: 0.1em 0.34em; border: 1px solid var(--line); border-radius: 4px; background: transparent; font-family: var(--mono-font); font-size: 0.86em; }
     .paper-body pre { overflow-x: auto; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
@@ -128,9 +139,9 @@
     .reader-footer a { color: var(--text); text-underline-offset: 3px; }
 
     @media (max-width: 1080px) {
-      .reader-layout { grid-template-columns: minmax(0, 740px); }
+      .reader-layout { grid-template-columns: minmax(0, 720px); }
       .reader-outline { display: none; }
-      .reader-shell { padding-top: 32px; }
+      .reader-shell { padding-top: 36px; }
     }
 
     @media (max-width: 600px) {
@@ -221,35 +232,37 @@
     </div>
   </header>
   <main class="reader-shell">
-    <div class="reader-layout">
-      <div class="reader-main">
-        <header class="reader-hero">
-          <div class="reader-breadcrumb">
-            <a class="reader-back" href="/blog/">← Blog</a>
-            <span aria-hidden="true" style="color:var(--muted)">/</span>
-            <span class="eyebrow">Technical explainers</span>
-          </div>
-          <h1>扩散模型的数学导论</h1>
-          <p class="reader-summary">Jianfeng Lu 关于扩散模型数学基础的中文网页稿，按采样视角串联朗之万动力学、score-based diffusion、离散化误差、离散扩散和推理时控制。</p>
-          <div class="reader-byline">
-            <a class="reader-author" href="/about/"><img src="/assets/brand/jianxin-tang.webp" alt="Jianxin Tang" width="26" height="26"><span>Jianxin Tang (译)</span></a>
-            <span aria-hidden="true">·</span>
-            <time datetime="2026-07-06">Jul 6, 2026</time>
-            <span aria-hidden="true">·</span>
-            <span>63 pages</span>
-          </div>
-          <div class="reader-source"><span>转载 / 翻译</span><span aria-hidden="true">·</span><a href="https://arxiv.org/abs/2607.01693" rel="noopener noreferrer" target="_blank">Original: A Mathematical Introduction to Diffusion Models</a></div>
-          <div class="reader-tags"><a href="/blog/tags/diffusion-models/">diffusion models</a><a href="/blog/tags/flow-matching/">flow matching</a></div>
-        </header>
+    <header class="reader-hero">
+      <div class="reader-hero-top">
+        <div class="reader-breadcrumb">
+          <a class="reader-back" href="/blog/">← Blog</a>
+          <span aria-hidden="true" style="color:var(--line-strong)">/</span>
+          <span class="eyebrow">Technical explainers</span>
+        </div>
         <nav class="reader-toolbar" aria-label="Document actions">
           <a href="/assets/blog/diffusion-models-math-intro-cn/full.pdf">PDF</a>
           <a href="/assets/blog/diffusion-models-math-intro-cn/full.pdf" download>Download PDF</a>
           <a href="https://arxiv.org/abs/2607.01693" rel="noopener noreferrer" target="_blank">arXiv</a>
           <button type="button" id="copy-link-button">Copy link</button>
         </nav>
+      </div>
+      <h1>扩散模型的数学导论</h1>
+      <p class="reader-summary">Jianfeng Lu 关于扩散模型数学基础的中文网页稿，按采样视角串联朗之万动力学、score-based diffusion、离散化误差、离散扩散和推理时控制。</p>
+      <div class="reader-byline">
+        <span class="reader-author">Jianfeng Lu</span>
+        <span aria-hidden="true">·</span>
+        <a class="reader-author" href="/about/">Jianxin Tang (译)</a>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-07-06">Jul 6, 2026</time>
+        <span aria-hidden="true">·</span>
+        <span>63 pages</span>
+      </div>
+      <div class="reader-source"><span>转载 / 翻译</span><span aria-hidden="true">·</span><a href="https://arxiv.org/abs/2607.01693" rel="noopener noreferrer" target="_blank">Original: A Mathematical Introduction to Diffusion Models</a></div>
+      <div class="reader-tags"><a href="/blog/tags/diffusion-models/">diffusion models</a><a href="/blog/tags/flow-matching/">flow matching</a></div>
+    </header>
+    <div class="reader-layout">
+      <div class="reader-main">
         <article class="paper-body" data-pagefind-body data-pagefind-filter="section:blog">
-<p><strong>作者：</strong> Jianfeng Lu<br>
-<strong>日期：</strong> 2026年7月2日</p>
 <blockquote>
 <p><strong>摘要.</strong> 这些笔记从采样的观点出发，给出一个以证明为导向的扩散模型导论，沿着一条主线从经典采样动力学走向现代扩散采样器、它们的误差分析以及推理时控制。全篇分为五个部分。第一部分建立采样语言和朗之万工具箱——目标分布与差异、马尔可夫核、Fokker–Planck 演化和熵耗散——并由此得到朗之万扩散、未调整朗之万算法及其 Metropolis 调整修正的收敛保证。第二部分通过高斯加噪、Tweedie 恒等式、反向时间 SDE 和概率流 ODE，构造连续时间的基于得分的扩散模型，并通过随机定位和 Polchinski 流重新考察同一个高斯通道。第三部分把这些连续动力学离散化为可实现的 DDPM 采样器——精确反向核、高斯反向核和去噪-得分等价性——并进行采样误差分析，把早停、KL 望远镜求和和得分误差分开处理，覆盖 Euler–Maruyama、Hessian 控制和高精度一阶拒绝采样。第四部分研究有限状态空间上的离散扩散，其中连续时间马尔可夫链取代加噪 SDE，反向核及其误差分析也改写为有限状态形式。第五部分转向对训练好模型的推理时操控：引导、奖励倾斜、路径空间控制和推理时强化学习。贯穿全篇，材料被分成三个层次：完整证明的核心定义与恒等式，在简化假设下证明的代表性估计，以及附有证明路线图的研究级定理。预期读者是具备概率背景的低年级研究生，不要求此前接触过随机微分方程、随机数值方法或扩散模型。</p>
 <p><strong>说明.</strong> 这些讲义用于 SLMath 的 John Tukey Summer Graduate School on Mathematics of Generative Models（2026年6月22日–2026年7月2日），该暑期学校由作者与 Eric Vanden-Eijnden 共同组织并共同授课。作者感谢 SLMath 的接待，以及暑期学校学生的有益反馈。本工作部分得到美国国家科学基金会 DMS-2309378 和 IIS-2403276 项目的支持。</p>

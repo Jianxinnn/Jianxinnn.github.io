@@ -196,10 +196,9 @@ export const uiCopy = {
       contact: "Contact"
     },
     home: {
-      kicker: "AI for Science · Research Notebook",
       intro:
         "Ph.D. candidate in computational biology and protein design. Writing notes on generative models and scientific AI.",
-      aboutLink: "About & Publications",
+      aboutLink: "About",
       selectedEyebrow: "Selected",
       selectedTitle: "Latest writing & notes",
       archive: "Archive",
@@ -357,10 +356,9 @@ export const uiCopy = {
       contact: "联系"
     },
     home: {
-      kicker: "AI for Science · 研究笔记",
       intro:
         "计算生物学与蛋白质设计方向博士生，记录生成模型与科学智能研究笔记。",
-      aboutLink: "关于与论文",
+      aboutLink: "关于",
       selectedEyebrow: "精选",
       selectedTitle: "最新文章与笔记",
       archive: "归档",

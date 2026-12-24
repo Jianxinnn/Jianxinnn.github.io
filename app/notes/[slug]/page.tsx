@@ -92,20 +92,20 @@ export default async function NotePage({ params }: NotePageProps) {
       <ReadingProgress />
       <ArticleEnhancer />
       <article className={`article-page note-article-page note-article-${note.slug}`}>
+        <ArticleHeader
+          backHref="/notes"
+          backLabel="Notes"
+          category="Research note"
+          date={note.date}
+          linkedTags={false}
+          readingTime={note.readingTime}
+          summary={note.summary}
+          tags={note.tags}
+          title={note.title}
+          updated={note.updated}
+        />
         <div className="article-layout">
           <div className="article-main">
-            <ArticleHeader
-              backHref="/notes"
-              backLabel="Notes"
-              category="Research note"
-              date={note.date}
-              linkedTags={false}
-              readingTime={note.readingTime}
-              summary={note.summary}
-              tags={note.tags}
-              title={note.title}
-              updated={note.updated}
-            />
             <div
               className="mdx-body"
               data-pagefind-body
