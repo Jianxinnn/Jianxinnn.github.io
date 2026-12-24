@@ -1,66 +1,64 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/brand-mark";
 import { profile } from "@/content/profile";
 
-type Theme = "light" | "dark";
+function isActiveRoute(pathname: string, href: string) {
+  if (href === "/") {
+    return pathname === "/";
+  }
+
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [theme, setTheme] = useState<Theme>("light");
-
-  useEffect(() => {
-    const activeTheme =
-      document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-    setTheme(activeTheme);
-  }, []);
 
   function toggleTheme() {
-    const nextTheme = theme === "dark" ? "light" : "dark";
+    const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const nextTheme = current === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem("theme", nextTheme);
-    setTheme(nextTheme);
+    try {
+      window.localStorage.setItem("theme", nextTheme);
+    } catch {
+      // Ignore storage failures in private browsing or restricted contexts.
+    }
   }
 
   return (
     <header className="site-header">
       <div className="topbar">
-        <a aria-label="Home" className="brand-link" href="/">
+        <Link aria-label="Home" className="brand-link" href="/">
           <BrandMark className="brand-logo" />
-        </a>
+        </Link>
         <div className="header-actions">
           <nav aria-label="Main navigation" className="section-tabs">
             {profile.nav.map((item) => {
-              const active =
-                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-              const href = item.href === "/" ? "/" : `${item.href}/`;
+              const active = isActiveRoute(pathname, item.href);
               return (
-                <a
+                <Link
                   aria-current={active ? "page" : undefined}
                   className={active ? "site-route-link tab active" : "site-route-link tab"}
-                  href={href}
+                  href={item.href}
                   key={item.href}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
           <button
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label="Toggle color theme"
             className="theme-toggle"
             onClick={toggleTheme}
-            title={theme === "dark" ? "Light mode" : "Dark mode"}
+            title="Toggle color theme"
             type="button"
           >
-            {theme === "dark" ? (
-              <Sun aria-hidden="true" size={18} strokeWidth={2.2} />
-            ) : (
-              <Moon aria-hidden="true" size={18} strokeWidth={2.2} />
-            )}
+            <Sun aria-hidden="true" className="theme-icon-sun" size={18} strokeWidth={2.2} />
+            <Moon aria-hidden="true" className="theme-icon-moon" size={18} strokeWidth={2.2} />
           </button>
         </div>
       </div>

@@ -1,25 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import { BlogSourceMark } from "@/components/blog-source-mark";
 import { BlogTags } from "@/components/blog-tags";
+import { SmartLink } from "@/components/smart-link";
 import { getBlogArchiveByMonth } from "@/content/blog/posts";
-import type { BlogPost } from "@/content/blog/posts";
 import { formatDate } from "@/lib/content";
 
-export const metadata = {
-  title: "Blog Archive"
-};
-
-function PostTitleLink({ post }: { post: BlogPost }) {
-  if (post.href.startsWith("http")) {
-    return (
-      <a href={post.href} rel="noreferrer" target="_blank">
-        {post.title}
-      </a>
-    );
+export const metadata: Metadata = {
+  title: "Blog Archive",
+  description: "All long-form posts organized by year and month.",
+  alternates: {
+    canonical: "/blog/archive/"
   }
-
-  return <Link href={post.href} prefetch={false}>{post.title}</Link>;
-}
+};
 
 export default function BlogArchivePage() {
   const archive = getBlogArchiveByMonth();
@@ -55,9 +49,23 @@ export default function BlogArchivePage() {
                   </div>
                   {month.posts.map((post) => (
                     <article className="blog-archive-post" key={post.slug}>
-                      <h4>
-                        <PostTitleLink post={post} />
-                      </h4>
+                      <div className="blog-title-line">
+                        <h4>
+                          <SmartLink
+                            href={post.href}
+                            isStaticHtml={post.sourceType === "html"}
+                            prefetch={false}
+                          >
+                            {post.title}
+                          </SmartLink>
+                        </h4>
+                        {post.sourceType === "encrypted" ? (
+                          <span className="blog-badge">
+                            <Lock aria-hidden="true" size={11} strokeWidth={2.2} />
+                            {post.badge ?? "Protected"}
+                          </span>
+                        ) : null}
+                      </div>
                       <BlogSourceMark source={post.source} />
                       <p>{post.summary}</p>
                       <div className="entry-meta">

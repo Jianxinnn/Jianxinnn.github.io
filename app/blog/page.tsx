@@ -1,129 +1,24 @@
-import Link from "next/link";
-import { BlogList } from "@/components/blog-list";
-import { BlogPagination } from "@/components/blog-pagination";
-import { BlogSearch } from "@/components/blog-search";
-import {
-  getBlogArchive,
-  getBlogCategories,
-  getBlogPage,
-  getBlogSourceStats,
-  getBlogTags,
-  listedBlogPosts
-} from "@/content/blog/posts";
-import { formatDate } from "@/lib/content";
+import type { Metadata } from "next";
+import { BlogLibraryView } from "@/components/blog-library-view";
+import { getBlogPage } from "@/content/blog/posts";
 
-export const metadata = {
-  title: "Blog"
+export const metadata: Metadata = {
+  title: "Blog",
+  description: "Technical explainers, research systems, translations, and build logs.",
+  alternates: {
+    canonical: "/blog/"
+  }
 };
 
 export default function BlogPage() {
   const page = getBlogPage(1);
-  const archive = getBlogArchive();
-  const categories = getBlogCategories();
-  const latestPost = page.posts[0];
-  const sourceStats = getBlogSourceStats();
-  const tags = getBlogTags();
 
   return (
-    <div className="blog-page blog-library-page">
-      <BlogSearch />
-      <section className="blog-library-summary" aria-label="Blog summary">
-        <div>
-          <span>{listedBlogPosts.length}</span>
-          <p>Posts</p>
-        </div>
-        <div>
-          <span>{categories.length}</span>
-          <p>Categories</p>
-        </div>
-        <div>
-          <span>{latestPost ? formatDate(latestPost.date) : "Draft"}</span>
-          <p>Latest update</p>
-        </div>
-      </section>
-
-      <div className="blog-library-layout">
-        <div className="blog-library-main">
-          <section aria-labelledby="all-posts">
-            <div className="section-heading">
-              <h2 id="all-posts">All posts</h2>
-              <Link href="/blog/archive" prefetch={false}>Archive</Link>
-            </div>
-            <BlogList posts={page.posts} />
-            <BlogPagination currentPage={page.currentPage} totalPages={page.totalPages} />
-          </section>
-        </div>
-
-        <aside className="blog-library-rail" aria-label="Blog filters">
-          {categories.length ? (
-            <section className="blog-rail-block">
-              <h2>Categories</h2>
-              <nav>
-                {categories.map((category) => (
-                  <Link
-                    href={`/blog/categories/${category.slug}`}
-                    key={category.slug}
-                    prefetch={false}
-                  >
-                    <span>{category.label}</span>
-                    <span>{category.count}</span>
-                  </Link>
-                ))}
-              </nav>
-            </section>
-          ) : null}
-
-          {tags.length ? (
-            <section className="blog-rail-block">
-              <h2>Tags</h2>
-              <nav className="blog-tag-cloud">
-                {tags.map((tag) => (
-                  <Link href={`/blog/tags/${tag.slug}`} key={tag.slug} prefetch={false}>
-                    {tag.label}
-                    <span>{tag.count}</span>
-                  </Link>
-                ))}
-              </nav>
-            </section>
-          ) : null}
-
-          {sourceStats.length ? (
-            <section className="blog-rail-block">
-              <h2>Sources</h2>
-              <div className="blog-source-stats">
-                {sourceStats.map((item) => (
-                  <Link
-                    href={`/blog/sources/${item.status}`}
-                    key={item.status}
-                    prefetch={false}
-                  >
-                    <span>{item.label}</span>
-                    <span>{item.count}</span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {archive.length ? (
-            <section className="blog-rail-block">
-              <h2>Years</h2>
-              <nav>
-                {archive.map((group) => (
-                  <Link
-                    href={`/blog/archive#year-${group.year}`}
-                    key={group.year}
-                    prefetch={false}
-                  >
-                    <span>{group.year}</span>
-                    <span>{group.posts.length}</span>
-                  </Link>
-                ))}
-              </nav>
-            </section>
-          ) : null}
-        </aside>
-      </div>
-    </div>
+    <BlogLibraryView
+      currentPage={page.currentPage}
+      latestDate={page.posts[0]?.date}
+      posts={page.posts}
+      totalPages={page.totalPages}
+    />
   );
 }

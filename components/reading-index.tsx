@@ -28,7 +28,12 @@ export function ReadingIndex({ readings }: ReadingIndexProps) {
             {reading.links.length > 0 ? (
               <div className="reading-links">
                 {reading.links.map((link) => (
-                  <a href={link.href} key={link.label}>
+                  <a
+                    href={link.href}
+                    key={link.label}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
                     {link.label}
                   </a>
                 ))}

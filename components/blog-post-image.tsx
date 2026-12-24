@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 type BlogPostImageProps = {
   alt?: string;
   className: string;
@@ -9,10 +7,6 @@ type BlogPostImageProps = {
   width: number;
 };
 
-function isRemoteImage(src: string) {
-  return /^https?:\/\//.test(src);
-}
-
 export function BlogPostImage({
   alt = "",
   className,
@@ -21,27 +15,14 @@ export function BlogPostImage({
   src,
   width
 }: BlogPostImageProps) {
-  if (isRemoteImage(src)) {
-    return (
-      <img
-        alt={alt}
-        className={className}
-        decoding="async"
-        height={height}
-        loading={priority ? "eager" : "lazy"}
-        src={src}
-        width={width}
-      />
-    );
-  }
-
   return (
-    <Image
+    <img
       alt={alt}
       className={className}
+      decoding="async"
+      fetchPriority={priority ? "high" : undefined}
       height={height}
-      priority={priority}
-      sizes="(max-width: 720px) 100vw, 320px"
+      loading={priority ? "eager" : "lazy"}
       src={src}
       width={width}
     />

@@ -11,6 +11,7 @@ type Heading = {
 
 type BlogSectionNavProps = {
   targetSelector?: string;
+  title?: string;
 };
 
 function slugifyHeading(value: string) {
@@ -44,7 +45,10 @@ function scrollWindowTo(top: number, behavior: ScrollBehavior) {
   });
 }
 
-export function BlogSectionNav({ targetSelector = ".mdx-body" }: BlogSectionNavProps) {
+export function BlogSectionNav({
+  targetSelector = ".mdx-body",
+  title
+}: BlogSectionNavProps) {
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string>();
   const [open, setOpen] = useState(false);
@@ -52,32 +56,41 @@ export function BlogSectionNav({ targetSelector = ".mdx-body" }: BlogSectionNavP
   const shellRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const root = document.querySelector(targetSelector);
-
-    if (!root) {
-      return;
-    }
-
     const rebuild = () => {
+      const root = document.querySelector(targetSelector);
+
+      if (!root) {
+        setHeadings([]);
+        return;
+      }
+
       const usedIds = new Set<string>();
       const nextHeadings = Array.from(root.querySelectorAll("h1, h2, h3"))
         .map((element) => {
+          // Skip headings inside hidden panels (e.g. inactive bilingual tab)
+          if (element.closest("[hidden]")) {
+            return undefined;
+          }
+
           const text = element.textContent?.trim() ?? "";
 
           if (!text) {
             return undefined;
           }
 
-          let id = element.id || slugifyHeading(text) || "section";
+          const baseId = element.id || slugifyHeading(text) || "section";
+          let id = baseId;
           let suffix = 2;
 
           while (usedIds.has(id)) {
-            id = `${id}-${suffix}`;
+            id = `${baseId}-${suffix}`;
             suffix += 1;
           }
 
           usedIds.add(id);
-          element.id = id;
+          if (element.id !== id) {
+            element.id = id;
+          }
 
           return {
             depth: Number(element.tagName.slice(1)),
@@ -101,52 +114,46 @@ export function BlogSectionNav({ targetSelector = ".mdx-body" }: BlogSectionNavP
     };
   }, [targetSelector]);
 
+  // Accurate active-heading tracking for both downward and upward scrolling
   useEffect(() => {
     if (!headings.length) {
       return;
     }
 
-    const elements = headings
-      .map((heading) => document.getElementById(heading.id))
-      .filter(Boolean) as HTMLElement[];
+    let frame = 0;
 
-    const syncInitialHeading = () => {
-      const anchorLine = window.innerHeight * 0.28;
-      let nextActiveId = elements[0]?.id;
+    const syncActiveHeading = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        const anchorLine = Math.max(getScrollOffset() + 12, window.innerHeight * 0.28);
+        let nextActiveId = headings[0]?.id;
 
-      for (const element of elements) {
-        if (element.getBoundingClientRect().top <= anchorLine) {
-          nextActiveId = element.id;
-        } else {
-          break;
+        for (const heading of headings) {
+          const element = document.getElementById(heading.id);
+          if (!element) {
+            continue;
+          }
+          if (element.getBoundingClientRect().top <= anchorLine) {
+            nextActiveId = heading.id;
+          } else {
+            break;
+          }
         }
-      }
-
-      if (nextActiveId) {
-        setActiveId(nextActiveId);
-      }
-    };
-
-    syncInitialHeading();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        const nextActiveId = visible.at(-1)?.target.id;
 
         if (nextActiveId) {
           setActiveId(nextActiveId);
         }
-      },
-      { rootMargin: "0px 0px -72% 0px" }
-    );
+      });
+    };
 
-    elements.forEach((element) => observer.observe(element));
+    syncActiveHeading();
+    window.addEventListener("scroll", syncActiveHeading, { passive: true });
+    window.addEventListener("resize", syncActiveHeading);
 
     return () => {
-      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", syncActiveHeading);
+      window.removeEventListener("resize", syncActiveHeading);
     };
   }, [headings]);
 
@@ -201,11 +208,13 @@ export function BlogSectionNav({ targetSelector = ".mdx-body" }: BlogSectionNavP
 
     event.preventDefault();
     setActiveId(id);
-    setOpen(true);
 
-    const getTargetTop = () =>
-      Math.max(0, target.getBoundingClientRect().top + window.scrollY - getScrollOffset());
-    const top = getTargetTop();
+    // On narrow screens close drawer after navigating so it does not cover text
+    if (window.innerWidth <= 900) {
+      setOpen(false);
+    }
+
+    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - getScrollOffset());
     const distance = Math.abs(window.scrollY - top);
     const encodedHash = `#${encodeURIComponent(id)}`;
 
@@ -217,17 +226,26 @@ export function BlogSectionNav({ targetSelector = ".mdx-body" }: BlogSectionNavP
     return null;
   }
 
+  const hasChinese = headings.some((heading) => /[\u3400-\u9fff]/.test(heading.text));
+  const headingLabel = title ?? (hasChinese ? "目录" : "Contents");
+
   return (
     <aside
       className={`section-nav-shell${open ? " is-open" : ""}`}
       aria-label="Article sections"
+      onBlur={(event) => {
+        if (!shellRef.current?.contains(event.relatedTarget as Node | null)) {
+          setOpen(false);
+        }
+      }}
       onFocus={() => setOpen(true)}
       onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
       ref={shellRef}
     >
       <nav className="section-nav-panel" id="article-section-nav" ref={panelRef}>
         <div className="section-nav-heading">
-          <p>目录</p>
+          <p>{headingLabel}</p>
           <span>{headings.length}</span>
         </div>
         {headings.map((heading) => (

@@ -1,8 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlogList } from "@/components/blog-list";
-import { BlogPagination } from "@/components/blog-pagination";
-import { BlogSearch } from "@/components/blog-search";
+import { BlogLibraryView } from "@/components/blog-library-view";
 import { getBlogPage } from "@/content/blog/posts";
 
 type BlogPageProps = {
@@ -21,13 +20,16 @@ export function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: BlogPageProps) {
+export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
   const { page } = await params;
   const pageNumber = Number(page);
   const { totalPages } = getBlogPage(1);
 
   return {
-    title: `Blog Page ${page}`,
+    title: `Blog · Page ${page}`,
+    alternates: {
+      canonical: `/blog/p/${page}/`
+    },
     ...(pageNumber > totalPages ? { robots: { follow: false, index: false } } : {})
   };
 }
@@ -39,9 +41,9 @@ export default async function PaginatedBlogPage({ params }: BlogPageProps) {
     notFound();
   }
 
-  const { totalPages } = getBlogPage(1);
+  const firstPage = getBlogPage(1);
 
-  if (pageNumber > totalPages) {
+  if (pageNumber > firstPage.totalPages) {
     return (
       <div className="blog-page">
         <header className="blog-index-header">
@@ -59,21 +61,11 @@ export default async function PaginatedBlogPage({ params }: BlogPageProps) {
   const page = getBlogPage(pageNumber);
 
   return (
-    <div className="blog-page">
-      <header className="blog-index-header">
-        <p className="eyebrow">Blog</p>
-        <h1>Research notes, illustrated explainers, and build logs.</h1>
-        <p>
-          Page {page.currentPage} of {page.totalPages}. More research notes,
-          illustrated explainers, and build logs.
-        </p>
-        <Link className="back-link" href="/blog">
-          First page
-        </Link>
-      </header>
-      <BlogSearch />
-      <BlogList posts={page.posts} />
-      <BlogPagination currentPage={page.currentPage} totalPages={page.totalPages} />
-    </div>
+    <BlogLibraryView
+      currentPage={page.currentPage}
+      latestDate={firstPage.posts[0]?.date}
+      posts={page.posts}
+      totalPages={page.totalPages}
+    />
   );
 }

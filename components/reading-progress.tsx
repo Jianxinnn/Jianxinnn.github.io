@@ -43,11 +43,13 @@ export function ReadingProgress({ targetSelector = ".mdx-body" }: ReadingProgres
     sync();
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
+    window.addEventListener("article-content-change", sync);
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
+      window.removeEventListener("article-content-change", sync);
     };
   }, [targetSelector]);
 

@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { GraduationCap, Mail } from "lucide-react";
 import { profile } from "@/content/profile";
 
-export const metadata = {
-  title: "About"
+export const metadata: Metadata = {
+  title: "About",
+  description: profile.bio[0],
+  alternates: {
+    canonical: "/about/"
+  }
 };
 
 function GitHubMark() {
@@ -25,21 +30,35 @@ export default function AboutPage() {
       <section className="about-hero">
         <aside className="profile-card about-profile-card" aria-label="Profile contacts">
           <img
-            alt={`${profile.name} avatar`}
+            alt={`${profile.name} portrait`}
             className="profile-card-photo"
-            height="320"
+            decoding="async"
+            fetchPriority="high"
+            height={658}
             src={profile.assets.avatar}
-            width="240"
+            width={720}
           />
           <div className="profile-card-body">
             <div className="contact-icon-links" aria-label="Contact links">
               {githubLink ? (
-                <a aria-label="GitHub" href={githubLink.href} title="GitHub">
+                <a
+                  aria-label="GitHub"
+                  href={githubLink.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  title="GitHub"
+                >
                   <GitHubMark />
                 </a>
               ) : null}
               {scholarLink ? (
-                <a aria-label="Google Scholar" href={scholarLink.href} title="Google Scholar">
+                <a
+                  aria-label="Google Scholar"
+                  href={scholarLink.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  title="Google Scholar"
+                >
                   <GraduationCap size={21} strokeWidth={2} />
                 </a>
               ) : null}
@@ -91,7 +110,12 @@ export default function AboutPage() {
                 {publication.links.length ? (
                   <div className="publication-links">
                     {publication.links.map((link) => (
-                      <a href={link.href} key={link.label}>
+                      <a
+                        href={link.href}
+                        key={link.label}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
                         {link.label}
                       </a>
                     ))}

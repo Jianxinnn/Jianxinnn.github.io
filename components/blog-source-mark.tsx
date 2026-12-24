@@ -35,7 +35,7 @@ export function BlogSourceMark({
     <span className={classes}>
       <span>{label}</span>
       {variant === "article" ? <span aria-hidden="true">·</span> : null}
-      <a href={source.originalUrl} rel="noreferrer" target="_blank">
+      <a href={source.originalUrl} rel="noopener noreferrer" target="_blank">
         {variant === "article"
           ? `Original: ${source.originalTitle ?? source.originalUrl}`
           : "Original"}

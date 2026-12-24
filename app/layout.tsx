@@ -4,13 +4,41 @@ import { SiteHeader } from "@/components/site-header";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
+const siteUrl = profile.newsletter.siteUrl.replace(/\/+$/, "");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.newsletter.siteUrl),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${profile.name} | Personal Profile`,
     template: `%s | ${profile.name}`
   },
   description: profile.intro,
+  authors: [{ name: profile.name, url: siteUrl }],
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": `${siteUrl}/rss.xml`
+    }
+  },
+  openGraph: {
+    type: "website",
+    siteName: profile.siteTitle,
+    title: `${profile.name} | Personal Profile`,
+    description: profile.intro,
+    url: siteUrl,
+    images: [
+      {
+        url: profile.assets.avatar,
+        alt: profile.name
+      }
+    ]
+  },
+  twitter: {
+    card: "summary",
+    title: `${profile.name} | Personal Profile`,
+    description: profile.intro,
+    images: [profile.assets.avatar]
+  },
   icons: {
     icon: [{ url: `${profile.assets.logo}?v=2`, type: "image/svg+xml" }]
   }
@@ -36,40 +64,16 @@ export default function RootLayout({
       }
     })();
   `;
-  const navigationTargets = profile.nav.map(({ href }) =>
-    href === "/" ? "/" : `${href}/`
-  );
-  const navigationSpeculationRules = JSON.stringify({
-    prefetch: [
-      {
-        source: "list",
-        urls: navigationTargets,
-        eagerness: "immediate"
-      }
-    ],
-    prerender: [
-      {
-        source: "document",
-        where: {
-          selector_matches: ".site-route-link:not([aria-current='page'])"
-        },
-        eagerness: "moderate"
-      }
-    ]
-  });
 
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{ __html: navigationSpeculationRules }}
-          type="speculationrules"
-        />
-      </head>
+    <html lang="zh-CN" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <SiteHeader />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <SiteFooter />
       </body>
     </html>

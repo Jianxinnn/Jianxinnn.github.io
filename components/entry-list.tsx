@@ -1,5 +1,6 @@
-import Link from "next/link";
+import { Lock } from "lucide-react";
 import { BlogPostImage } from "@/components/blog-post-image";
+import { SmartLink } from "@/components/smart-link";
 import type { Entry } from "@/content/entries";
 import { formatDate, formatEntryType } from "@/lib/content";
 
@@ -13,19 +14,31 @@ export function EntryList({ entries, showImages = true }: EntryListProps) {
     <div className="entry-list">
       {entries.map((entry, index) => {
         const href = entry.href ?? `/archive#${entry.slug}`;
+        const hasImage = Boolean(showImages && entry.image);
+        const prefetch = index < 3 && !entry.isStaticHtml;
 
         return (
-          <article className="entry-row" key={entry.slug}>
+          <article
+            className={`entry-row ${hasImage ? "has-image" : "no-image"}`}
+            key={entry.slug}
+          >
             <div className="entry-copy">
-              {href.startsWith("http") ? (
-                <a className="entry-title" href={href} rel="noreferrer" target="_blank">
+              <div className="entry-title-line">
+                <SmartLink
+                  className="entry-title"
+                  href={href}
+                  isStaticHtml={entry.isStaticHtml}
+                  prefetch={prefetch}
+                >
                   {entry.title}
-                </a>
-              ) : (
-                <Link className="entry-title" href={href} prefetch={index < 3}>
-                  {entry.title}
-                </Link>
-              )}
+                </SmartLink>
+                {entry.isProtected ? (
+                  <span className="blog-badge" aria-label="Protected">
+                    <Lock aria-hidden="true" size={11} strokeWidth={2.2} />
+                    Protected
+                  </span>
+                ) : null}
+              </div>
               <p className="entry-summary">{entry.summary}</p>
               <div className="entry-meta">
                 <time dateTime={entry.date}>{formatDate(entry.date)}</time>
@@ -33,14 +46,22 @@ export function EntryList({ entries, showImages = true }: EntryListProps) {
                 <span>{formatEntryType(entry.type)}</span>
               </div>
             </div>
-            {showImages && entry.image ? (
-              <BlogPostImage
-                alt=""
-                className="entry-thumb"
-                height={214}
-                src={entry.image}
-                width={320}
-              />
+            {hasImage && entry.image ? (
+              <SmartLink
+                aria-label={entry.title}
+                className="entry-thumb-link"
+                href={href}
+                isStaticHtml={entry.isStaticHtml}
+                prefetch={prefetch}
+              >
+                <BlogPostImage
+                  alt=""
+                  className="entry-thumb"
+                  height={214}
+                  src={entry.image}
+                  width={320}
+                />
+              </SmartLink>
             ) : null}
           </article>
         );
