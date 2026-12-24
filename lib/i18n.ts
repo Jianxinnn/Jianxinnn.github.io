@@ -215,19 +215,31 @@ export const uiCopy = {
     },
     about: {
       eyebrow: "About",
-      location: "Shanghai · ECNU",
-      role: "Protein Engineering, De Novo Design & AI for Science",
-      bio: [
-        "I am a Ph.D. candidate in Pharmacy at East China Normal University, working on AI for science, protein and enzyme engineering, de novo protein design, and autonomous research systems. Previously, I earned my M.S. in Biology and Medicine at East China University of Science and Technology.",
-        "I share technical notes, reading records, and research ideas here. Feel free to reach out for discussion or collaboration."
-      ],
-      researchEyebrow: "Focus",
-      researchTitle: "Research",
+      path: "ECUST → ECNU",
+      location: "Shanghai, China",
+      credential: "2026 CAST Doctoral Fellow",
+      role: "Ph.D. Candidate in Pharmacy · AI for Science",
+      toc: {
+        overview: "Overview",
+        highlights: "Highlights",
+        publications: "Publications",
+        background: "Background"
+      },
+      bioIntroPrefix: "I am a Ph.D. candidate in Pharmacy at ",
+      bioSchool1: "East China Normal University",
+      bioIntroMid: " and a recipient of the ",
+      bioHonor:
+        "2026 CAST Young Science and Technology Talent Cultivation Program (Doctoral Student Track)",
+      bioIntroMid2: ". Previously, I earned my M.S. in Biology and Medicine at ",
+      bioSchool2: "East China University of Science and Technology",
+      bioIntroSuffix: ".",
+      bioSecond:
+        "My research sits at the intersection of AI and protein science, focusing on end-to-end computational methods validated alongside wet-lab experiments:",
       researchPillars: [
         {
           title: "Protein & Enzyme Engineering",
           description:
-            "Computational optimization strategies and wet-lab-in-the-loop design for genome editors and catalytic enzymes."
+            "Wet-lab-in-the-loop computational optimization and discovery for genome editors and catalytic enzymes."
         },
         {
           title: "De Novo Protein Design",
@@ -237,22 +249,45 @@ export const uiCopy = {
         {
           title: "Autonomous Research Agents",
           description:
-            "End-to-end agentic workflows coordinating multi-strategy generation, evaluation, and iterative refinement for protein engineering."
+            "Agentic workflows coordinating multi-strategy generation, evaluation, and iterative refinement for protein engineering."
         },
         {
-          title: "Protein Foundation & Multimodal Models",
+          title: "Protein Foundation Models",
           description:
-            "Multimodal protein LLM post-training (SFT / DPO), inverse folding, and zero-shot protein fitness prediction."
+            "Multimodal protein LLM post-training (SFT / DPO), inverse folding, and zero-shot fitness prediction."
         }
       ],
-      educationEyebrow: "Education",
-      educationTitle: "Education",
+      contactPrompt:
+        "Always happy to discuss protein design, scientific agents, or potential collaborations — feel free to reach out by email.",
+      highlightsTitle: "Highlights",
+      highlights: [
+        {
+          year: "2026",
+          text: "Selected for the 2026 CAST Young Science and Technology Talent Cultivation Program (Doctoral Student Track)."
+        },
+        {
+          year: "2026",
+          text: "Published first-author reviews in Acta Pharmaceutica Sinica B and Advanced Cancer Research, and co-authored a Transformer-based LNP model in Briefings in Bioinformatics."
+        },
+        {
+          year: "2025",
+          text: "Co-authored a methodology review on drug target identification and discovery in Scientia Sinica Chimica."
+        },
+        {
+          year: "2024",
+          text: "Co-authored EvoLlama on arXiv, combining protein structure and sequence representations for multimodal LLMs."
+        }
+      ],
+      publicationsTitle: "Selected Publications",
+      publicationsNote: "Full list on",
+      backgroundTitle: "Education & Industry",
+      educationLabel: "Education",
       education: [
         {
           degree: "Ph.D. Candidate in Pharmacy",
           school: "East China Normal University",
-          period: "2023 – 2027 (Expected)",
-          note: "Selected for the 2026 CAST Young Science and Technology Talent Cultivation Program (Doctoral Student Track)."
+          period: "2023 – 2027",
+          note: "2026 CAST Young Science and Technology Talent Cultivation Program (Doctoral Track)"
         },
         {
           degree: "M.S. in Biology and Medicine",
@@ -261,8 +296,7 @@ export const uiCopy = {
           note: ""
         }
       ],
-      industryEyebrow: "Industry",
-      industryTitle: "Experience",
+      industryLabel: "Industry",
       industry: [
         {
           role: "Algorithm Intern",
@@ -270,7 +304,7 @@ export const uiCopy = {
           period: "2022.10 – 2023.02",
           location: "Beijing",
           description:
-            "Built a large-scale NCBI mRNA CDS corpus, led research on the codon language model CodonESM (zero/few-shot and fine-tuning), and deployed deep-learning models for protein expression prediction."
+            "Built a large-scale NCBI mRNA CDS corpus, led codon language model CodonESM research (zero/few-shot & fine-tuning), and deployed deep-learning protein expression models."
         },
         {
           role: "Microscopy & Materials Analysis Intern",
@@ -278,11 +312,9 @@ export const uiCopy = {
           period: "2021.05 – 2021.11",
           location: "Shanghai",
           description:
-            "Characterized polymer and catalytic material morphology and interfacial properties via AFM, SEM, confocal microscopy, BET surface area, and surface tension analysis."
+            "Characterized polymer and catalytic material morphology and interfacial properties (AFM, SEM, confocal microscopy, BET, surface tension)."
         }
-      ],
-      selectedWorkEyebrow: "Selected work",
-      publicationsTitle: "Publications"
+      ]
     },
     blog: {
       eyebrow: "Blog",
@@ -405,24 +437,35 @@ export const uiCopy = {
     },
     about: {
       eyebrow: "关于",
-      location: "上海 · 华东师范大学",
-      role: "蛋白与酶工程、蛋白从头设计与 AI for Science",
-      bio: [
-        "现为华东师范大学药学博士在读，研究聚焦于 AI for Science、蛋白与酶工程、蛋白从头设计与自主科研智能体；此前于华东理工大学获生物与医药硕士学位。",
-        "平时在这里整理方法笔记、论文阅读与研究想法，欢迎交流或合作。"
-      ],
-      researchEyebrow: "方向",
-      researchTitle: "研究领域",
+      path: "ECUST → ECNU",
+      location: "中国 · 上海",
+      credential: "2026 中国科协青托博士生专项",
+      role: "药学博士在读 · AI for Science",
+      toc: {
+        overview: "简介与方向",
+        highlights: "近期进展",
+        publications: "发表论文",
+        background: "教育与实习"
+      },
+      bioIntroPrefix: "现为",
+      bioSchool1: "华东师范大学",
+      bioIntroMid: "药学博士研究生，入选",
+      bioHonor: " 2026 年中国科协青年科技人才培育工程博士生专项计划",
+      bioIntroMid2: "；此前于",
+      bioSchool2: "华东理工大学",
+      bioIntroSuffix: "获生物与医药硕士学位。",
+      bioSecond:
+        "研究聚焦于人工智能与蛋白质科学的交叉方向，围绕干湿实验闭环开展计算方法与系统构建：",
       researchPillars: [
         {
           title: "蛋白与酶工程",
           description:
-            "面向基因编辑酶与催化酶开展干湿实验闭环的计算优化策略、挖掘与理性改造。"
+            "面向基因编辑酶与催化酶开展干湿实验闭环的计算优化、挖掘与理性改造。"
         },
         {
           title: "蛋白从头设计",
           description:
-            "围绕目标结构与构象开展功能蛋白 Binder 与 VHH 纳米抗体的从头设计与优化。"
+            "围绕目标结构与构象开展功能蛋白 Binder 与 VHH 纳米抗体的从头设计。"
         },
         {
           title: "自主科研智能体",
@@ -430,19 +473,42 @@ export const uiCopy = {
             "构建面向蛋白质设计全流程的自主智能体系统，统一调度多策略生成、评估与闭环迭代。"
         },
         {
-          title: "蛋白多模态与基础模型",
+          title: "蛋白基础与多模态模型",
           description:
             "探索多模态蛋白大模型后训练（SFT / DPO）、逆折叠建模与零样本适应度预测。"
         }
       ],
-      educationEyebrow: "教育",
-      educationTitle: "教育背景",
+      contactPrompt:
+        "长期关注蛋白质设计、生成模型与科研智能体，欢迎邮件交流或科研合作。",
+      highlightsTitle: "近期进展",
+      highlights: [
+        {
+          year: "2026",
+          text: "入选 2026 年中国科协青年科技人才培育工程博士生专项计划。"
+        },
+        {
+          year: "2026",
+          text: "以第一作者在 Acta Pharmaceutica Sinica B 与 Advanced Cancer Research 发表 AI 药物发现综述，并合作于 Briefings in Bioinformatics 发表 LNP 转染效率预测模型。"
+        },
+        {
+          year: "2025",
+          text: "合作综述发表于《中国科学：化学》（Scientia Sinica Chimica），系统总结药物靶点识别与发现方法。"
+        },
+        {
+          year: "2024",
+          text: "参与发布多模态蛋白大模型 EvoLlama（arXiv），融合结构与序列表示提升大模型对蛋白质的理解能力。"
+        }
+      ],
+      publicationsTitle: "发表论文",
+      publicationsNote: "完整列表见",
+      backgroundTitle: "教育与实习",
+      educationLabel: "教育背景",
       education: [
         {
           degree: "药学博士（在读）",
           school: "华东师范大学",
           period: "2023 – 2027",
-          note: "入选 2026 年中国科协青年科技人才培育工程博士生专项计划。"
+          note: "入选 2026 年中国科协青年科技人才培育工程博士生专项计划"
         },
         {
           degree: "生物与医药硕士",
@@ -451,8 +517,7 @@ export const uiCopy = {
           note: ""
         }
       ],
-      industryEyebrow: "经历",
-      industryTitle: "实习经历",
+      industryLabel: "实习经历",
       industry: [
         {
           role: "算法实习生",
@@ -460,7 +525,7 @@ export const uiCopy = {
           period: "2022.10 – 2023.02",
           location: "北京",
           description:
-            "基于 NCBI 构建大规模 mRNA CDS 语料库，主研密码子预训练模型 CodonESM（Zero/Few-shot 与微调），并开发部署蛋白表达量预测模型。"
+            "基于 NCBI 构建大规模 mRNA CDS 语料库，主研密码子预训练模型 CodonESM（Zero/Few-shot 与微调），并部署蛋白表达量预测模型。"
         },
         {
           role: "显微与分析实习生",
@@ -470,9 +535,7 @@ export const uiCopy = {
           description:
             "负责高分子与催化材料微观形貌及表界面表征（AFM、SEM、激光共聚焦、BET 与表面张力分析）。"
         }
-      ],
-      selectedWorkEyebrow: "代表成果",
-      publicationsTitle: "发表论文"
+      ]
     },
     blog: {
       eyebrow: "博客",
