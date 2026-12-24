@@ -31,7 +31,7 @@ export const projects: Project[] = [
     subtitle: "药研速递",
     subtitleZh: "PharmaBrief",
     summary:
-      "A daily literature briefing web app for pharmacy and life sciences—tracking CNS family journals alongside 400+ major journals and preprints with daily, weekly, and monthly digests, discipline columns, and source evidence.",
+      "A daily literature briefing web app for pharmacy and life sciences, tracking CNS family journals alongside 400+ major journals and preprints with daily, weekly, and monthly digests, discipline columns, and source evidence.",
     summaryZh:
       "面向药学与生命科学方向的每日文献速递，持续追踪 CNS 主子刊与 400 余种主流期刊及预印本，提供日/周/月导读、分学科专栏与原文证据溯源。",
     meta: "Web App · 412+ journals · 1M+ papers · Bilingual",

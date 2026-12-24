@@ -32,7 +32,7 @@ export const profile = {
   role: "Protein Engineering, De Novo Design & AI for Science",
   location: "Shanghai",
   intro:
-    "Ph.D. candidate in Pharmacy at ECNU working on AI for Science—protein design and research agents. Notes, open-source tools, and work in progress live here.",
+    "Ph.D. candidate in Pharmacy at ECNU working on AI for Science, focusing on protein design and research agents. Notes, open-source tools, and work in progress live here.",
   email: "jxtang@stu.ecnu.edu.cn",
   newsletter: {
     buttondownUsername: "ecnu_enzyme",
@@ -59,7 +59,7 @@ export const profile = {
     }
   ],
   bio: [
-    "I am Jianxin Tang, currently pursuing a Ph.D. in Pharmacy at East China Normal University (ECNU). My research centers on AI for Science—combining computational methods with biochemical expertise, currently working on collaborative research in genome editing tool design, selective catalysis, and protein engineering agents.",
+    "I am Jianxin Tang, currently pursuing a Ph.D. in Pharmacy at East China Normal University (ECNU). My research centers on AI for Science, combining computational methods with biochemical expertise. I am currently working on collaborative research in genome editing tool design, selective catalysis, and protein engineering agents.",
     "Feel free to reach out for discussion or collaboration."
   ],
   readings: [] as Reading[],

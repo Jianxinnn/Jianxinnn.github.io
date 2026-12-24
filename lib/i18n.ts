@@ -200,7 +200,7 @@ export const uiCopy = {
     },
     home: {
       intro:
-        "Ph.D. candidate in Pharmacy at ECNU working on AI for Science—protein design and research agents. Notes, open-source tools, and work in progress live here.",
+        "Ph.D. candidate in Pharmacy at ECNU working on AI for Science, focusing on protein design and research agents. Notes, open-source tools, and work in progress live here.",
       aboutLink: "About",
       selectedTitle: "Selected writing",
       allPosts: "All posts",
@@ -222,7 +222,7 @@ export const uiCopy = {
       location: "Shanghai, China",
       ecnuUrl: "https://english.ecnu.edu.cn/",
       researchSummary:
-        "My research centers on AI for Science—combining computational methods with biochemical expertise, currently working on collaborative research in genome editing tool design, selective catalysis, and protein engineering agents. Feel free to reach out for discussion or collaboration.",
+        "My research centers on AI for Science, combining computational methods with biochemical expertise. I am currently working on collaborative research in genome editing tool design, selective catalysis, and protein engineering agents. Feel free to reach out for discussion or collaboration.",
       focusHeading: "Research Focus",
       focusTopics: [
         "Protein & Enzyme Engineering",
