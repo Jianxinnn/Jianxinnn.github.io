@@ -101,10 +101,6 @@ export function getPostsByTagSlug(tagSlug: string) {
   );
 }
 
-export function getFeaturedPosts(posts: BlogPost[] = listedBlogPosts) {
-  return sortBlogPosts(posts.filter((post) => post.featured));
-}
-
 export function getBlogCategories(posts: BlogPost[] = listedBlogPosts) {
   const counts = new Map<string, number>();
 

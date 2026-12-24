@@ -1,0 +1,531 @@
+/* =========================================================
+   Home Page (Compact Editorial Grid with Oxford Blue Accents)
+   ========================================================= */
+
+.page-shell {
+  width: min(980px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 30px 0 84px;
+}
+
+.home-masthead {
+  padding: 2px 0 26px;
+}
+
+.home-masthead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 164px;
+  gap: 36px;
+  align-items: center;
+}
+
+.home-masthead-copy {
+  min-width: 0;
+  max-width: 580px;
+}
+
+.home-masthead-copy h1 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--serif-font);
+  font-size: clamp(34px, 4.2vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+
+.home-intro {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 15.5px;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+.home-quick-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+
+.home-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.16s ease;
+}
+
+.home-inline-link.is-primary {
+  color: var(--cv-accent);
+  font-weight: 600;
+}
+
+.home-inline-link svg {
+  flex: 0 0 auto;
+  transition: transform 0.16s ease;
+}
+
+.home-inline-link:hover {
+  color: var(--cv-accent);
+}
+
+.home-inline-link:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--cv-accent-line);
+  text-underline-offset: 4px;
+}
+
+.home-inline-link.is-primary:hover svg {
+  transform: translate(1.5px, -1.5px);
+}
+
+/* Hand-Drawn Pen-and-Ink Ash & Pikachu Sketch (Zero Box, Zero Frame) */
+.home-sketch-link {
+  display: block;
+  justify-self: end;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.home-sketch-link:hover {
+  opacity: 0.84;
+  transform: translateY(-2px);
+}
+
+.home-sketch-img {
+  display: block;
+  width: 160px;
+  height: auto;
+  object-fit: contain;
+}
+
+[data-theme="dark"] .home-sketch-img {
+  filter: invert(1) opacity(0.9);
+}
+
+/* Shared Home Dual-Tone Section Header (Matches About Visual Language) */
+.home-sec-head {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 9px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-sec-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 24px;
+  height: 2px;
+  background: var(--cv-accent);
+}
+
+.home-sec-head h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--heading-font);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.home-sec-head.is-compact {
+  margin-bottom: 12px;
+}
+
+.home-sec-head.is-compact h2 {
+  font-size: 17.5px;
+}
+
+.home-sec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--cv-accent);
+  font-family: var(--mono-font);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.14s ease;
+}
+
+.home-sec-link:hover {
+  opacity: 0.72;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Borderless 3-Column Selected Strip with Equal Column Widths & Centered Dividers */
+.current-panel {
+  padding: 18px 0 28px;
+}
+
+.editorial-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 44px;
+}
+
+.editorial-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+  background: transparent;
+}
+
+.editorial-item + .editorial-item::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+  background: var(--line);
+}
+
+.editorial-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.editorial-item-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-item-index {
+  color: var(--cv-accent);
+  font-weight: 600;
+}
+
+.home-type-tag {
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.editorial-item-title {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-family: var(--ui-font);
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.016em;
+  line-height: 1.38;
+}
+
+.editorial-item-title a {
+  transition: color 0.16s ease;
+}
+
+.editorial-item-title a:hover {
+  color: var(--cv-accent);
+}
+
+.editorial-item-summary {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 13.25px;
+  line-height: 1.62;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Compact Recent Log Index + Right News & Newsletter Column */
+.home-log-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 48px;
+  align-items: start;
+  padding-top: 8px;
+}
+
+.recent-log {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-log-list {
+  display: grid;
+}
+
+.home-log-row {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-log-row:first-child {
+  padding-top: 2px;
+}
+
+.home-log-row:last-child {
+  border-bottom: 0;
+}
+
+.home-log-date {
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.home-log-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  min-width: 0;
+}
+
+.home-log-title {
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  transition: color 0.14s ease;
+}
+
+.home-log-title:hover {
+  color: var(--cv-accent);
+}
+
+.home-log-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.home-log-kind {
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.home-side-rail {
+  position: sticky;
+  top: 84px;
+  display: grid;
+  gap: 28px;
+  min-width: 0;
+}
+
+.home-news-block {
+  display: grid;
+}
+
+.home-news-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-news-item {
+  display: grid;
+  gap: 4px;
+}
+
+.home-news-date-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cv-accent);
+  font-family: var(--mono-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-news-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 999px;
+  background: var(--cv-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cv-accent) 16%, transparent);
+}
+
+.home-news-item p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.home-news-item strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mail-panel {
+  display: grid;
+  gap: 10px;
+  background: transparent;
+}
+
+.mail-panel > p:not(.mail-note) {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mail-form {
+  display: grid;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.mail-form input,
+.mail-form button {
+  width: 100%;
+  height: 36px;
+  border-radius: var(--radius-sm);
+}
+
+.mail-form input {
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  padding: 0 11px;
+  font-size: 13px;
+  transition: border-color 0.16s ease;
+}
+
+.mail-form input::placeholder {
+  color: var(--muted);
+}
+
+.mail-form input:focus {
+  border-color: var(--text);
+  outline: none;
+}
+
+.mail-form button {
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--button-text);
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: opacity 0.16s ease;
+}
+
+.mail-form button:hover {
+  opacity: 0.84;
+}
+
+.mail-panel .mail-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   Entry List (Home Recent Log & Notes — Zero Hover Box)
+   ========================================================= */
+
+.entry-list {
+  width: 100%;
+}
+
+.entry-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 144px;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.entry-row.no-image {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.entry-copy {
+  min-width: 0;
+}
+
+.entry-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.entry-title {
+  color: var(--text);
+  font-family: var(--ui-font);
+  font-size: 17.5px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  transition: color 0.16s ease;
+}
+
+.entry-title:hover {
+  color: var(--article-link);
+}
+
+.entry-summary {
+  margin: 7px 0 10px;
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.entry-thumb-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+.entry-thumb {
+  display: block;
+  width: 144px;
+  height: 94px;
+  object-fit: cover;
+  transition: opacity 0.2s ease;
+}
+
+.entry-row:hover .entry-thumb {
+  opacity: 0.88;
+}

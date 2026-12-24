@@ -1,0 +1,226 @@
+/* =========================================================
+   Projects Page (Compact 980px Editorial Index — Unified with Blog & About)
+   ========================================================= */
+
+.projects-page {
+  width: min(980px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 96px;
+}
+
+.projects-header {
+  position: relative;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.projects-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 28px;
+  height: 2px;
+  background: var(--cv-accent);
+}
+
+.projects-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+
+.projects-header h1 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-family: var(--serif-font);
+  font-size: clamp(30px, 3.8vw, 38px);
+  font-weight: 500;
+  letter-spacing: -0.026em;
+  line-height: 1.12;
+}
+
+.projects-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+.projects-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  flex: 0 0 auto;
+}
+
+.projects-filter-btn {
+  position: relative;
+  padding: 4px 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.14s ease;
+}
+
+.projects-filter-btn:hover,
+.projects-filter-btn.is-active {
+  color: var(--text);
+}
+
+.projects-filter-btn.is-active {
+  font-weight: 600;
+}
+
+.projects-filter-btn.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--cv-accent);
+}
+
+.projects-feed {
+  display: grid;
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-row.has-thumb {
+  grid-template-columns: 52px minmax(0, 1fr) 216px;
+  gap: 20px 32px;
+  align-items: center;
+}
+
+.project-row-year {
+  align-self: start;
+  padding-top: 4px;
+  color: var(--text-secondary);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.project-row-copy {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.project-row-title-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-row h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--ui-font);
+  font-size: 18.5px;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  line-height: 1.32;
+}
+
+.project-row h2 a {
+  color: inherit;
+  transition: color 0.14s ease;
+}
+
+.project-row h2 a:hover {
+  color: var(--cv-accent);
+}
+
+.project-row-sub {
+  color: var(--muted);
+  font-family: var(--serif-font);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.project-row-summary {
+  max-width: 600px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14.25px;
+  line-height: 1.66;
+}
+
+.project-row-foot {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 2px;
+}
+
+.project-row-meta {
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 11.5px;
+}
+
+.project-row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--cv-accent);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 500;
+  transition: opacity 0.14s ease;
+}
+
+.project-row-link:hover {
+  opacity: 0.72;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.project-row-thumb {
+  display: block;
+  width: 216px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  transition: border-color 0.18s ease, opacity 0.18s ease;
+}
+
+[data-theme="dark"] .project-row-thumb {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+a.project-row-thumb:hover {
+  border-color: var(--cv-accent-line);
+  opacity: 0.92;
+}
+
+.project-row-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  object-position: top left;
+}
