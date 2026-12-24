@@ -1,6 +1,5 @@
 import { ArrowRight, ArrowUpRight, Mail, Rss } from "lucide-react";
 import Link from "next/link";
-import { BlogPostImage } from "@/components/blog-post-image";
 import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
 import { EntryList } from "@/components/entry-list";
 import { SmartLink } from "@/components/smart-link";
@@ -37,42 +36,63 @@ export default function HomePage() {
       />
 
       <section className="home-masthead">
-        <div className="home-masthead-copy">
-          <p className="home-kicker">{profile.headerTagline}</p>
-          <h1>{profile.name}</h1>
-          <p className="home-intro">{profile.intro}</p>
-          <div className="home-quick-links">
-            <Link className="quick-pill quick-pill-primary" href="/about">
-              <span>About &amp; Publications</span>
-              <ArrowRight aria-hidden="true" size={14} strokeWidth={2} />
-            </Link>
-            {githubLink ? (
-              <a
-                className="quick-pill"
-                href={githubLink.href}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <GitHubIcon size={15} />
-                <span>GitHub</span>
+        <div className="home-masthead-grid">
+          <div className="home-masthead-copy">
+            <p className="home-kicker">{profile.headerTagline}</p>
+            <h1>{profile.name}</h1>
+            <p className="home-intro">{profile.intro}</p>
+            <div className="home-quick-links">
+              <Link className="home-about-link" href="/about">
+                <span>About &amp; Publications</span>
+                <ArrowRight aria-hidden="true" size={14} strokeWidth={2} />
+              </Link>
+              <span aria-hidden="true" className="home-links-sep" />
+              {githubLink ? (
+                <a
+                  className="quick-pill"
+                  href={githubLink.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <GitHubIcon size={14} />
+                  <span>GitHub</span>
+                </a>
+              ) : null}
+              {scholarLink ? (
+                <a
+                  className="quick-pill"
+                  href={scholarLink.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <GoogleScholarIcon size={14} />
+                  <span>Google Scholar</span>
+                </a>
+              ) : null}
+              <a className="quick-pill" href="/rss.xml">
+                <Rss aria-hidden="true" size={13} strokeWidth={2.1} />
+                <span>RSS</span>
               </a>
-            ) : null}
-            {scholarLink ? (
-              <a
-                className="quick-pill"
-                href={scholarLink.href}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <GoogleScholarIcon size={15} />
-                <span>Google Scholar</span>
-              </a>
-            ) : null}
-            <a className="quick-pill" href="/rss.xml">
-              <Rss aria-hidden="true" size={14} strokeWidth={2.1} />
-              <span>RSS</span>
-            </a>
+            </div>
           </div>
+
+          <Link
+            aria-label={`About ${profile.name}`}
+            className="home-medallion-link"
+            href="/about"
+          >
+            <span className="home-medallion">
+              <img
+                alt={profile.name}
+                className="home-medallion-img"
+                decoding="async"
+                fetchPriority="high"
+                height={180}
+                src={profile.assets.cutoutAvatar}
+                width={196}
+              />
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -88,52 +108,41 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="current-work-list">
+        <div className="journal-featured-grid">
           {currentWork.map((entry, index) => {
             const href = entry.href ?? `/archive#${entry.slug}`;
 
             return (
-              <article
-                className={`current-work-item ${entry.image ? "has-image" : "no-image"}`}
-                key={entry.slug}
-              >
-                {entry.image ? (
-                  <SmartLink
-                    aria-label={entry.title}
-                    className="current-work-image-link"
-                    href={href}
-                    isStaticHtml={entry.isStaticHtml}
-                    prefetch={!entry.isStaticHtml}
-                  >
-                    <BlogPostImage
-                      alt=""
-                      className="current-work-image"
-                      height={214}
-                      priority={index === 0}
-                      src={entry.image}
-                      width={320}
-                    />
-                  </SmartLink>
-                ) : null}
-                <div className="current-work-copy">
+              <article className="journal-card" key={entry.slug}>
+                <div className="journal-card-top">
+                  <span className="journal-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <div className="entry-meta">
                     <time dateTime={entry.date}>{formatDate(entry.date)}</time>
                     <span aria-hidden="true">·</span>
                     <span className="entry-type-pill">{formatEntryType(entry.type)}</span>
                   </div>
-                  <div className="current-title-line">
-                    <h3>
-                      <SmartLink
-                        href={href}
-                        isStaticHtml={entry.isStaticHtml}
-                        prefetch={!entry.isStaticHtml}
-                      >
-                        {entry.title}
-                      </SmartLink>
-                    </h3>
-                  </div>
-                  <p>{entry.summary}</p>
                 </div>
+                <h3 className="journal-card-title">
+                  <SmartLink
+                    href={href}
+                    isStaticHtml={entry.isStaticHtml}
+                    prefetch={!entry.isStaticHtml}
+                  >
+                    {entry.title}
+                  </SmartLink>
+                </h3>
+                <p className="journal-card-summary">{entry.summary}</p>
+                <SmartLink
+                  className="journal-card-read"
+                  href={href}
+                  isStaticHtml={entry.isStaticHtml}
+                  prefetch={!entry.isStaticHtml}
+                >
+                  <span>Read</span>
+                  <ArrowRight aria-hidden="true" size={13} strokeWidth={2} />
+                </SmartLink>
               </article>
             );
           })}
@@ -146,7 +155,7 @@ export default function HomePage() {
             <h2>Recent log</h2>
             <Link href="/archive" prefetch={false}>Archive</Link>
           </div>
-          <EntryList entries={history} />
+          <EntryList entries={history} showImages={false} />
         </div>
 
         <aside className="mail-panel" aria-label="Email updates">

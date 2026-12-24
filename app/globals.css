@@ -191,7 +191,7 @@ main,
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  width: min(1080px, calc(100vw - 40px));
+  width: min(980px, calc(100vw - 40px));
   height: 60px;
   margin: 0 auto;
 }
@@ -362,73 +362,105 @@ main,
 }
 
 /* =========================================================
-   Home Page
+   Home Page (Editorial Medallion + Pure-Typography Journal)
    ========================================================= */
 
 .page-shell {
-  width: min(1040px, calc(100vw - 40px));
+  width: min(980px, calc(100vw - 40px));
   margin: 0 auto;
-  padding: 44px 0 88px;
+  padding: 48px 0 92px;
 }
 
 .home-masthead {
-  padding: 16px 0 42px;
+  padding: 8px 0 46px;
   border-bottom: 1px solid var(--line);
 }
 
-.home-masthead-copy {
-  max-width: 680px;
+.home-masthead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 48px;
+  align-items: center;
 }
 
 .home-masthead-copy {
   min-width: 0;
+  max-width: 600px;
 }
 
 .home-kicker {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--article-link);
   font-family: var(--mono-font);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .home-masthead-copy h1 {
   margin: 0;
   color: var(--text);
   font-family: var(--serif-font);
-  font-size: clamp(36px, 4.4vw, 48px);
-  font-weight: 600;
-  letter-spacing: -0.028em;
-  line-height: 1.06;
+  font-size: clamp(38px, 4.6vw, 50px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 .home-intro {
-  margin: 14px 0 0;
-  max-width: 60ch;
+  margin: 16px 0 0;
   color: var(--text-secondary);
   font-size: 16.5px;
-  line-height: 1.65;
+  line-height: 1.68;
 }
 
 .home-quick-links {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 24px;
+}
+
+.home-about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 2px;
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.16s ease, gap 0.16s ease;
+}
+
+.home-about-link:hover {
+  text-decoration-color: var(--accent);
+  gap: 8px;
+}
+
+.home-links-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 6px;
+  background: var(--line-strong);
 }
 
 .quick-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 35px;
-  padding: 0 14px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, transform 0.16s ease;
 }
@@ -436,22 +468,49 @@ main,
 .quick-pill:hover {
   border-color: var(--line-strong);
   color: var(--text);
-  background: var(--soft);
+  background: var(--surface-subtle);
   transform: translateY(-1px);
 }
 
-.quick-pill-primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--button-text);
+.home-medallion-link {
+  display: block;
+  justify-self: end;
+  border-radius: 999px;
+  transition: transform 0.22s ease;
 }
 
-.quick-pill-primary:hover {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
-  color: var(--button-text);
+.home-medallion-link:hover {
+  transform: translateY(-2px);
 }
 
+.home-medallion {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 164px;
+  height: 164px;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: radial-gradient(circle at 50% 34%, #f7f9fc 0%, #eaedf3 100%);
+  box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme="dark"] .home-medallion {
+  background: radial-gradient(circle at 50% 34%, #252a35 0%, #171a21 100%);
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.65);
+}
+
+.home-medallion-img {
+  display: block;
+  width: 108%;
+  height: auto;
+  transform: translateY(4px);
+  object-fit: contain;
+}
+
+/* Pure-Typography Selected Writing Strip */
 .current-panel {
   padding: 40px 0 44px;
   border-bottom: 1px solid var(--line);
@@ -473,89 +532,93 @@ main,
   margin: 0;
   color: var(--text);
   font-family: var(--heading-font);
-  font-size: 28px;
-  font-weight: 600;
+  font-size: 27px;
+  font-weight: 500;
   letter-spacing: -0.024em;
   line-height: 1.15;
 }
 
-.current-work-list {
+.journal-featured-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
-.current-work-item {
+.journal-card {
   display: flex;
   flex-direction: column;
+  padding: 22px 22px 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.current-work-item:hover {
+.journal-card:hover {
   transform: translateY(-2px);
   border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
+  background: var(--surface-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
-.current-work-image-link {
-  display: block;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background: var(--soft);
-}
-
-.current-work-image {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  height: auto;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.current-work-item:hover .current-work-image {
-  transform: scale(1.025);
-}
-
-.current-work-copy {
+.journal-card-top {
   display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  padding: 18px 20px 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
 }
 
-.current-title-line {
-  margin-top: 10px;
+.journal-index {
+  color: var(--muted);
+  opacity: 0.74;
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.current-work-copy h3 {
-  margin: 0;
+.journal-card-title {
+  margin: 16px 0 0;
   color: var(--text);
   font-family: var(--ui-font);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.018em;
   line-height: 1.35;
 }
 
-.current-work-copy h3 a:hover {
+.journal-card-title a:hover {
   color: var(--article-link);
 }
 
-.current-work-copy p {
-  margin: 9px 0 0;
+.journal-card-summary {
+  margin: 10px 0 0;
   color: var(--text-secondary);
   font-size: 14px;
-  line-height: 1.58;
+  line-height: 1.64;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.journal-card-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--article-link);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 500;
+  transition: gap 0.16s ease;
+}
+
+.journal-card:hover .journal-card-read {
+  gap: 8px;
 }
 
 .home-log-layout {
@@ -1116,7 +1179,7 @@ main,
 }
 
 .blog-library-page {
-  width: min(1040px, calc(100vw - 40px));
+  width: min(980px, calc(100vw - 40px));
 }
 
 .blog-index-header {
@@ -3306,7 +3369,7 @@ main,
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px 24px;
-  width: min(1040px, calc(100vw - 40px));
+  width: min(980px, calc(100vw - 40px));
   min-height: 88px;
   margin: 0 auto;
   padding: 20px 0;
@@ -3355,25 +3418,9 @@ main,
 }
 
 @media (max-width: 960px) {
-  .current-work-list {
+  .journal-featured-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .current-work-item.has-image {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  .current-work-item.has-image .current-work-image-link {
-    border-right: 1px solid var(--line);
-    border-bottom: 0;
-  }
-
-  .current-work-item.has-image .current-work-image {
-    height: 100%;
-    aspect-ratio: 16 / 11;
+    gap: 14px;
   }
 
   .home-log-layout {
@@ -3402,6 +3449,16 @@ main,
 }
 
 @media (max-width: 760px) {
+  .home-masthead-grid {
+    grid-template-columns: minmax(0, 1fr) 124px;
+    gap: 24px;
+  }
+
+  .home-medallion {
+    width: 124px;
+    height: 124px;
+  }
+
   .about-hero {
     grid-template-columns: 180px minmax(0, 1fr);
     gap: 28px;
@@ -3471,29 +3528,29 @@ main,
     padding: 8px 0 32px;
   }
 
+  .home-masthead-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .home-medallion-link {
+    order: -1;
+    justify-self: start;
+  }
+
+  .home-medallion {
+    width: 88px;
+    height: 88px;
+  }
+
+  .home-links-sep {
+    display: none;
+  }
+
   .current-heading {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
-  }
-
-  .current-work-list {
-    grid-template-columns: 1fr;
-  }
-
-  .current-work-item.has-image {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .current-work-item.has-image .current-work-image-link {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .current-work-item.has-image .current-work-image {
-    height: auto;
-    aspect-ratio: 16 / 10;
   }
 
   .entry-row {

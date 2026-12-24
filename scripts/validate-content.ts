@@ -107,6 +107,12 @@ async function main() {
   // 1. Validate profile brand assets
   await checkPublicAsset("profile.assets.logo", profile.assets.logo, errors, false);
   await checkPublicAsset("profile.assets.avatar", profile.assets.avatar, errors, false);
+  await checkPublicAsset(
+    "profile.assets.cutoutAvatar",
+    profile.assets.cutoutAvatar,
+    errors,
+    false
+  );
 
   // 2. Validate public blog posts
   for (const post of blogPosts) {
