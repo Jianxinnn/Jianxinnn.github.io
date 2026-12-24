@@ -1,10 +1,19 @@
+"use client";
+
 import { Lock } from "lucide-react";
 import { BlogPostImage } from "@/components/blog-post-image";
 import { BlogSourceMark } from "@/components/blog-source-mark";
 import { BlogTags } from "@/components/blog-tags";
+import { useLanguage } from "@/components/language-provider";
 import { SmartLink } from "@/components/smart-link";
 import type { BlogPost } from "@/content/blog/posts";
-import { formatDate, getDateYear } from "@/lib/content";
+import { getDateYear } from "@/lib/content";
+import {
+  formatDateLocalized,
+  translateBadge,
+  translateCategory,
+  translateReadingTime
+} from "@/lib/i18n";
 
 type BlogListProps = {
   posts: BlogPost[];
@@ -12,6 +21,8 @@ type BlogListProps = {
 };
 
 export function BlogList({ posts, showImages = true }: BlogListProps) {
+  const { lang } = useLanguage();
+
   return (
     <div className="blog-feed">
       {posts.map((post, index) => {
@@ -38,20 +49,22 @@ export function BlogList({ posts, showImages = true }: BlogListProps) {
                 {post.badge ? (
                   <span className="blog-badge">
                     {isProtected ? <Lock aria-hidden="true" size={11} strokeWidth={2.2} /> : null}
-                    {post.badge}
+                    {translateBadge(post.badge, lang)}
                   </span>
                 ) : null}
               </div>
               <BlogSourceMark source={post.source} />
               <p>{post.summary}</p>
               <div className="entry-meta">
-                <span>{post.readingTime}</span>
+                <span>{translateReadingTime(post.readingTime, lang)}</span>
                 <span aria-hidden="true">·</span>
-                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                <time dateTime={post.date}>
+                  {formatDateLocalized(post.date, lang)}
+                </time>
                 {post.category ? (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span>{post.category}</span>
+                    <span>{translateCategory(post.category, lang)}</span>
                   </>
                 ) : null}
               </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ReadingIndex } from "@/components/reading-index";
+import { ReadingsView } from "@/components/page-views";
 import { profile } from "@/content/profile";
 
 export const metadata: Metadata = {
@@ -11,13 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function ReadingsPage() {
-  return (
-    <div className="readings-page">
-      <header className="simple-page-header compact-page-header">
-        <p className="eyebrow">Readings</p>
-        <h1>Reading index</h1>
-      </header>
-      <ReadingIndex readings={profile.readings} />
-    </div>
-  );
+  return <ReadingsView readings={profile.readings} />;
 }

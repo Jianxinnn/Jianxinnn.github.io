@@ -1,16 +1,18 @@
+"use client";
+
+import { useLanguage } from "@/components/language-provider";
 import type { Reading } from "@/content/profile";
+import { uiCopy } from "@/lib/i18n";
 
 type ReadingIndexProps = {
   readings: Reading[];
 };
 
 export function ReadingIndex({ readings }: ReadingIndexProps) {
+  const { lang } = useLanguage();
+
   if (!readings.length) {
-    return (
-      <p className="empty-state">
-        Curated papers and structured reading notes will be collected here.
-      </p>
-    );
+    return <p className="empty-state">{uiCopy[lang].readings.empty}</p>;
   }
 
   return (

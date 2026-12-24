@@ -3,6 +3,8 @@
 import { ArrowUp, List, X } from "lucide-react";
 import type { MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
+import { uiCopy } from "@/lib/i18n";
 
 type Heading = {
   depth: number;
@@ -50,6 +52,7 @@ export function BlogSectionNav({
   targetSelector = ".mdx-body",
   title
 }: BlogSectionNavProps) {
+  const { lang } = useLanguage();
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string>();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -211,7 +214,9 @@ export function BlogSectionNav({
   }
 
   const hasChinese = headings.some((heading) => /[\u3400-\u9fff]/.test(heading.text));
-  const headingLabel = title ?? (hasChinese ? "目录" : "On this page");
+  const useZhLabels = lang === "zh" || hasChinese;
+  const headingLabel = title ?? (useZhLabels ? uiCopy.zh.article.onThisPage : uiCopy.en.article.onThisPage);
+  const backToTopLabel = useZhLabels ? uiCopy.zh.article.backToTop : uiCopy.en.article.backToTop;
 
   const renderLinks = () =>
     headings.map((heading) => (
@@ -245,7 +250,7 @@ export function BlogSectionNav({
             type="button"
           >
             <ArrowUp aria-hidden="true" size={13} strokeWidth={2} />
-            <span>{hasChinese ? "回到顶部" : "Back to top"}</span>
+            <span>{backToTopLabel}</span>
           </button>
         </div>
       </aside>

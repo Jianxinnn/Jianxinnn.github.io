@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlogList } from "@/components/blog-list";
+import { BlogSourceView } from "@/components/page-views";
 import {
   getBlogSourceStats,
   getBlogSourceStatus,
@@ -46,19 +45,11 @@ export default async function BlogSourcePage({ params }: BlogSourcePageProps) {
   }
 
   return (
-    <div className="blog-page">
-      <header className="blog-index-header">
-        <p className="eyebrow">Source</p>
-        <h1>{currentSource.title}</h1>
-        <p>
-          {currentSource.description} {posts.length}{" "}
-          {posts.length === 1 ? "post" : "posts"} in this source group.
-        </p>
-        <Link className="back-link" href="/blog">
-          Blog
-        </Link>
-      </header>
-      <BlogList posts={posts} />
-    </div>
+    <BlogSourceView
+      description={currentSource.description}
+      posts={posts}
+      status={currentSource.status}
+      title={currentSource.title}
+    />
   );
 }

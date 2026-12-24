@@ -2,9 +2,11 @@
 
 import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
 import { SmartLink } from "@/components/smart-link";
 import { blogConfig } from "@/content/blog/config";
 import { blogPosts } from "@/content/blog/posts";
+import { uiCopy } from "@/lib/i18n";
 
 type PagefindResult = {
   data: () => Promise<{
@@ -93,6 +95,8 @@ function loadPagefind(): Promise<PagefindModule> {
 }
 
 export function BlogSearch() {
+  const { lang } = useLanguage();
+  const t = uiCopy[lang].blog;
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
@@ -117,7 +121,6 @@ export function BlogSearch() {
           filters: { section: "blog" }
         });
 
-        // Fallback if index does not have section filters yet
         if (search.results.length === 0) {
           search = await pagefind.search(trimmed);
         }
@@ -159,11 +162,11 @@ export function BlogSearch() {
   }, [query]);
 
   return (
-    <section className="blog-search" aria-label="Search blog">
+    <section className="blog-search" aria-label={t.searchAria}>
       <div className="blog-search-field">
         <Search aria-hidden="true" className="blog-search-icon" size={16} strokeWidth={2} />
         <input
-          aria-label="Search blog"
+          aria-label={t.searchAria}
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => void loadPagefind().catch(() => undefined)}
           onKeyDown={(event) => {
@@ -171,14 +174,14 @@ export function BlogSearch() {
               setQuery("");
             }
           }}
-          placeholder="Search posts (中文 / English)…"
+          placeholder={t.searchPlaceholder}
           ref={inputRef}
           type="search"
           value={query}
         />
         {query ? (
           <button
-            aria-label="Clear search"
+            aria-label={t.clearSearch}
             className="blog-search-clear"
             onClick={() => {
               setQuery("");
@@ -193,11 +196,15 @@ export function BlogSearch() {
 
       <div aria-live="polite">
         {status === "loading" ? (
-          <p className="blog-search-status">Searching…</p>
+          <p className="blog-search-status">{t.searching}</p>
         ) : null}
 
         {status === "ready" && results.length > 0 ? (
-          <div className="blog-search-results" role="region" aria-label="Search results">
+          <div
+            className="blog-search-results"
+            role="region"
+            aria-label={lang === "zh" ? "搜索结果" : "Search results"}
+          >
             {results.map((result) => (
               <SmartLink
                 href={result.url}
@@ -213,13 +220,11 @@ export function BlogSearch() {
         ) : null}
 
         {status === "ready" && results.length === 0 ? (
-          <p className="blog-search-empty">No matching posts found.</p>
+          <p className="blog-search-empty">{t.noResults}</p>
         ) : null}
 
         {status === "error" ? (
-          <p className="blog-search-empty">
-            Search index is unavailable right now (in local dev, run <code>npm run build</code> to generate Pagefind).
-          </p>
+          <p className="blog-search-empty">{t.searchUnavailable}</p>
         ) : null}
       </div>
     </section>

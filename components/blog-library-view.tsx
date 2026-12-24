@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { BlogList } from "@/components/blog-list";
 import { BlogPagination } from "@/components/blog-pagination";
 import { BlogSearch } from "@/components/blog-search";
+import { useLanguage } from "@/components/language-provider";
 import {
   getBlogArchive,
   getBlogCategories,
@@ -10,7 +13,12 @@ import {
   listedBlogPosts,
   type BlogPost
 } from "@/content/blog/posts";
-import { formatDate } from "@/lib/content";
+import {
+  formatDateLocalized,
+  translateCategory,
+  translateSourceStatus,
+  uiCopy
+} from "@/lib/i18n";
 
 type BlogLibraryViewProps = {
   currentPage: number;
@@ -25,6 +33,8 @@ export function BlogLibraryView({
   posts,
   totalPages
 }: BlogLibraryViewProps) {
+  const { lang } = useLanguage();
+  const t = uiCopy[lang].blog;
   const archive = getBlogArchive();
   const categories = getBlogCategories();
   const sourceStats = getBlogSourceStats();
@@ -34,27 +44,27 @@ export function BlogLibraryView({
     <div className="blog-page blog-library-page">
       <header className="blog-library-header">
         <div>
-          <p className="eyebrow">Blog</p>
+          <p className="eyebrow">{t.eyebrow}</p>
           <h1>
-            {currentPage === 1
-              ? "Technical explainers, notes & translations"
-              : `Writing archive · Page ${currentPage}`}
+            {currentPage === 1 ? t.title : t.archivePageTitle(currentPage)}
           </h1>
           <p className="blog-library-meta">
-            <span>{listedBlogPosts.length} posts</span>
+            <span>{t.postsCount(listedBlogPosts.length)}</span>
             <span aria-hidden="true">·</span>
-            <span>{categories.length} categories</span>
+            <span>{t.categoriesCount(categories.length)}</span>
             {latestDate ? (
               <>
                 <span aria-hidden="true">·</span>
-                <span>Updated {formatDate(latestDate)}</span>
+                <span>
+                  {t.updatedPrefix} {formatDateLocalized(latestDate, lang)}
+                </span>
               </>
             ) : null}
           </p>
         </div>
         {currentPage > 1 ? (
           <Link className="back-link" href="/blog" prefetch={false}>
-            First page
+            {t.firstPage}
           </Link>
         ) : null}
       </header>
@@ -66,12 +76,10 @@ export function BlogLibraryView({
           <section aria-labelledby="all-posts">
             <div className="section-heading">
               <h2 id="all-posts">
-                {currentPage === 1
-                  ? "All posts"
-                  : `Page ${currentPage} of ${totalPages}`}
+                {currentPage === 1 ? t.allPosts : t.pageOf(currentPage, totalPages)}
               </h2>
               <Link href="/blog/archive" prefetch={false}>
-                Archive
+                {t.archive}
               </Link>
             </div>
             <BlogList posts={posts} />
@@ -79,10 +87,13 @@ export function BlogLibraryView({
           </section>
         </div>
 
-        <aside className="blog-library-rail" aria-label="Blog filters">
+        <aside
+          className="blog-library-rail"
+          aria-label={lang === "zh" ? "博客筛选" : "Blog filters"}
+        >
           {categories.length ? (
             <section className="blog-rail-block">
-              <h2>Categories</h2>
+              <h2>{t.categories}</h2>
               <nav>
                 {categories.map((category) => (
                   <Link
@@ -90,7 +101,7 @@ export function BlogLibraryView({
                     key={category.slug}
                     prefetch={false}
                   >
-                    <span>{category.label}</span>
+                    <span>{translateCategory(category.label, lang)}</span>
                     <span>{category.count}</span>
                   </Link>
                 ))}
@@ -100,7 +111,7 @@ export function BlogLibraryView({
 
           {tags.length ? (
             <section className="blog-rail-block">
-              <h2>Tags</h2>
+              <h2>{t.tags}</h2>
               <nav className="blog-tag-cloud">
                 {tags.map((tag) => (
                   <Link href={`/blog/tags/${tag.slug}`} key={tag.slug} prefetch={false}>
@@ -114,7 +125,7 @@ export function BlogLibraryView({
 
           {sourceStats.length ? (
             <section className="blog-rail-block">
-              <h2>Sources</h2>
+              <h2>{t.sources}</h2>
               <div className="blog-source-stats">
                 {sourceStats.map((item) => (
                   <Link
@@ -122,7 +133,9 @@ export function BlogLibraryView({
                     key={item.status}
                     prefetch={false}
                   >
-                    <span>{item.label}</span>
+                    <span>
+                      {translateSourceStatus(item.status, item.label, lang)}
+                    </span>
                     <span>{item.count}</span>
                   </Link>
                 ))}
@@ -132,7 +145,7 @@ export function BlogLibraryView({
 
           {archive.length ? (
             <section className="blog-rail-block">
-              <h2>Years</h2>
+              <h2>{t.years}</h2>
               <nav>
                 {archive.map((group) => (
                   <Link

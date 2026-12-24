@@ -1,4 +1,8 @@
+"use client";
+
+import { useLanguage } from "@/components/language-provider";
 import type { BlogPostSource } from "@/content/blog/posts";
+import { translateSourceStatus, uiCopy } from "@/lib/i18n";
 
 type BlogSourceMarkProps = {
   className?: string;
@@ -18,11 +22,16 @@ export function BlogSourceMark({
   source,
   variant = "compact"
 }: BlogSourceMarkProps) {
+  const { lang } = useLanguage();
+  const t = uiCopy[lang].article;
+
   if (!source || source.status === "original") {
     return null;
   }
 
-  const label = source.label ?? statusLabels[source.status];
+  const label =
+    source.label ??
+    translateSourceStatus(source.status, statusLabels[source.status], lang);
   const classes = ["blog-source-mark", `blog-source-mark-${variant}`, className]
     .filter(Boolean)
     .join(" ");
@@ -37,8 +46,8 @@ export function BlogSourceMark({
       {variant === "article" ? <span aria-hidden="true">·</span> : null}
       <a href={source.originalUrl} rel="noopener noreferrer" target="_blank">
         {variant === "article"
-          ? `Original: ${source.originalTitle ?? source.originalUrl}`
-          : "Original"}
+          ? `${t.originalPrefix} ${source.originalTitle ?? source.originalUrl}`
+          : t.originalShort}
       </a>
     </span>
   );

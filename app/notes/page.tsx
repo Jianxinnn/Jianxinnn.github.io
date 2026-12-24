@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EntryList } from "@/components/entry-list";
+import { NotesView } from "@/components/page-views";
 import { notes } from "@/content/notes/notes";
 import { protectedNotes } from "@/content/protected-posts";
 import { sortEntries } from "@/lib/content";
@@ -42,17 +42,5 @@ export default function NotesPage() {
       }))
   ]);
 
-  return (
-    <div className="notes-page">
-      <header className="simple-page-header">
-        <p className="eyebrow">Notes</p>
-        <h1>Research notes</h1>
-        <p>
-          Concise notes on mathematical derivations, paper takeaways, and
-          scientific software workflows.
-        </p>
-      </header>
-      <EntryList entries={noteEntries} showImages={false} />
-    </div>
-  );
+  return <NotesView entries={noteEntries} />;
 }

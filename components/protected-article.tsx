@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { type FormEvent, useRef, useState } from "react";
 import { Eye, EyeOff, Lock, RotateCcw, Unlock } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
+import { uiCopy } from "@/lib/i18n";
 
 const ProtectedArticleBody = dynamic(
   () =>
@@ -172,6 +174,8 @@ async function decryptPayload(
 }
 
 export function ProtectedArticle({ post }: ProtectedArticleProps) {
+  const { lang } = useLanguage();
+  const t = uiCopy[lang].article;
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [article, setArticle] = useState<DecryptedArticle | null>(null);
@@ -234,7 +238,7 @@ export function ProtectedArticle({ post }: ProtectedArticleProps) {
       if (caught instanceof ProtectedLoadError) {
         setError(caught.message);
       } else {
-        setError("Incorrect password. Please try again.");
+        setError(t.wrongPassword);
       }
     } finally {
       setIsUnlocking(false);
@@ -252,10 +256,10 @@ export function ProtectedArticle({ post }: ProtectedArticleProps) {
     return (
       <section className="protected-article-unlocked">
         <div className="protected-article-toolbar" data-pagefind-ignore>
-          <span>Unlocked locally in this browser tab.</span>
+          <span>{t.unlockedBanner}</span>
           <button onClick={handleLock} type="button">
-            <Lock aria-hidden="true" size={16} strokeWidth={2} />
-            Lock
+            <Lock aria-hidden="true" size={14} strokeWidth={2} />
+            {t.lock}
           </button>
         </div>
         <ProtectedArticleBody markdown={article.markdown} />
@@ -266,27 +270,27 @@ export function ProtectedArticle({ post }: ProtectedArticleProps) {
   return (
     <section className="protected-article-card" data-pagefind-ignore>
       <div className="protected-article-card-icon" aria-hidden="true">
-        <Lock size={20} strokeWidth={2} />
+        <Lock size={18} strokeWidth={2} />
       </div>
       <div className="protected-article-card-copy">
-        <h2>Protected article</h2>
-        <p>Enter the article password to decrypt the text locally in this browser.</p>
+        <h2>{t.protectedTitle}</h2>
+        <p>{t.protectedDesc}</p>
       </div>
       <form className="protected-password-form" onSubmit={handleSubmit}>
-        <label htmlFor="protected-article-password">Password</label>
+        <label htmlFor="protected-article-password">{t.passwordLabel}</label>
         <div className="protected-password-row">
           <div className="protected-password-input-wrap">
             <input
               autoComplete="off"
               id="protected-article-password"
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Enter password"
+              placeholder={t.passwordPlaceholder}
               required
               type={showPassword ? "text" : "password"}
               value={password}
             />
             <button
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label={showPassword ? t.hidePassword : t.showPassword}
               className="protected-password-visibility"
               onClick={() => setShowPassword((value) => !value)}
               type="button"
@@ -300,11 +304,11 @@ export function ProtectedArticle({ post }: ProtectedArticleProps) {
           </div>
           <button className="protected-unlock-button" disabled={isUnlocking} type="submit">
             {isUnlocking ? (
-              <RotateCcw aria-hidden="true" className="is-spinning" size={16} strokeWidth={2} />
+              <RotateCcw aria-hidden="true" className="is-spinning" size={15} strokeWidth={2} />
             ) : (
-              <Unlock aria-hidden="true" size={16} strokeWidth={2} />
+              <Unlock aria-hidden="true" size={15} strokeWidth={2} />
             )}
-            {isUnlocking ? "Unlocking…" : "Unlock"}
+            {isUnlocking ? t.unlocking : t.unlock}
           </button>
         </div>
         {error ? (

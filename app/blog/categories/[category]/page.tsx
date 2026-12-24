@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlogList } from "@/components/blog-list";
+import { BlogCategoryView } from "@/components/page-views";
 import { getBlogCategories, getPostsByCategorySlug } from "@/content/blog/posts";
 
 type BlogCategoryPageProps = {
@@ -36,16 +35,10 @@ export default async function BlogCategoryPage({ params }: BlogCategoryPageProps
   }
 
   return (
-    <div className="blog-page">
-      <header className="blog-index-header">
-        <p className="eyebrow">Category</p>
-        <h1>{currentCategory.label}</h1>
-        <p>{currentCategory.description}</p>
-        <Link className="back-link" href="/blog">
-          Blog
-        </Link>
-      </header>
-      <BlogList posts={posts} />
-    </div>
+    <BlogCategoryView
+      description={currentCategory.description}
+      label={currentCategory.label}
+      posts={posts}
+    />
   );
 }

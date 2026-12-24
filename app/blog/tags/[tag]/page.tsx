@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlogList } from "@/components/blog-list";
+import { BlogTagView } from "@/components/page-views";
 import { getBlogTags, getPostsByTagSlug } from "@/content/blog/posts";
 
 type BlogTagPageProps = {
@@ -36,19 +35,10 @@ export default async function BlogTagPage({ params }: BlogTagPageProps) {
   }
 
   return (
-    <div className="blog-page">
-      <header className="blog-index-header">
-        <p className="eyebrow">Tag</p>
-        <h1>{currentTag.label}</h1>
-        <p>
-          {currentTag.count} {currentTag.count === 1 ? "post" : "posts"} in this
-          topic.
-        </p>
-        <Link className="back-link" href="/blog">
-          Blog
-        </Link>
-      </header>
-      <BlogList posts={posts} />
-    </div>
+    <BlogTagView
+      count={currentTag.count}
+      label={currentTag.label}
+      posts={posts}
+    />
   );
 }

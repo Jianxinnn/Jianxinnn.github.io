@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { LanguageProvider } from "@/components/language-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { profile } from "@/content/profile";
@@ -72,18 +73,24 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const themeScript = `
+  const initScript = `
     (() => {
       try {
-        const saved = window.localStorage.getItem("theme");
-        const theme = saved === "dark" || saved === "light"
-          ? saved
+        const savedTheme = window.localStorage.getItem("theme");
+        const theme = savedTheme === "dark" || savedTheme === "light"
+          ? savedTheme
           : window.matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
             : "light";
         document.documentElement.dataset.theme = theme;
+
+        const savedLang = window.localStorage.getItem("lang");
+        const lang = savedLang === "zh" || savedLang === "en" ? savedLang : "en";
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
       } catch {
         document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.lang = "en";
       }
     })();
   `;
@@ -91,17 +98,19 @@ export default function RootLayout({
   return (
     <html
       className={`${newsreader.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
-      lang="zh-CN"
+      lang="en"
       suppressHydrationWarning
     >
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main-content">{children}</main>
-        <SiteFooter />
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
+        <LanguageProvider>
+          <a className="skip-link" href="#main-content">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main-content">{children}</main>
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   );

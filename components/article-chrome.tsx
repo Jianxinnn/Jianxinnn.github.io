@@ -5,10 +5,17 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BlogSourceMark } from "@/components/blog-source-mark";
 import { BlogTags } from "@/components/blog-tags";
+import { useLanguage } from "@/components/language-provider";
 import { SmartLink } from "@/components/smart-link";
 import type { BlogPostSource } from "@/content/blog/types";
 import { profile } from "@/content/profile";
-import { formatDate } from "@/lib/content";
+import {
+  formatDateLocalized,
+  translateBadge,
+  translateCategory,
+  translateReadingTime,
+  uiCopy
+} from "@/lib/i18n";
 
 export type ArticleNavItem = {
   date: string;
@@ -41,7 +48,17 @@ type ArticleFooterProps = {
   sourceNote?: string;
 };
 
+function localizeSectionLabel(backLabel: string, lang: "en" | "zh") {
+  if (lang === "en") return backLabel;
+  if (backLabel.toLowerCase() === "blog") return "博客";
+  if (backLabel.toLowerCase() === "notes") return "笔记";
+  if (backLabel.toLowerCase() === "archive") return "归档";
+  return backLabel;
+}
+
 export function CopyLinkButton({ className = "" }: { className?: string }) {
+  const { lang } = useLanguage();
+  const t = uiCopy[lang].article;
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -56,7 +73,7 @@ export function CopyLinkButton({ className = "" }: { className?: string }) {
 
   return (
     <button
-      aria-label="Copy article link"
+      aria-label={t.copyLink}
       className={["article-copy-btn", copied ? "is-copied" : "", className]
         .filter(Boolean)
         .join(" ")}
@@ -66,12 +83,12 @@ export function CopyLinkButton({ className = "" }: { className?: string }) {
       {copied ? (
         <>
           <Check aria-hidden="true" size={14} strokeWidth={2.2} />
-          <span>Copied</span>
+          <span>{t.copied}</span>
         </>
       ) : (
         <>
           <Link2 aria-hidden="true" size={14} strokeWidth={2} />
-          <span>Copy link</span>
+          <span>{t.copyLink}</span>
         </>
       )}
     </button>
@@ -93,23 +110,29 @@ export function ArticleHeader({
   title,
   updated
 }: ArticleHeaderProps) {
+  const { lang } = useLanguage();
+  const t = uiCopy[lang].article;
+  const sectionText = localizeSectionLabel(backLabel, lang);
+
   return (
     <header className="article-hero">
       <div className="article-hero-top">
         <div className="article-breadcrumb">
           <Link className="back-link" href={backHref}>
-            {backLabel}
+            {sectionText}
           </Link>
           {category ? (
             <>
               <span aria-hidden="true" className="article-sep">/</span>
-              <span className="article-category-label">{category}</span>
+              <span className="article-category-label">
+                {translateCategory(category, lang)}
+              </span>
             </>
           ) : null}
           {badge || isProtected ? (
             <span className="blog-badge">
               {isProtected ? <Lock aria-hidden="true" size={11} strokeWidth={2.2} /> : null}
-              {badge ?? "Protected"}
+              {translateBadge(badge ?? "Protected", lang)}
             </span>
           ) : null}
         </div>
@@ -135,13 +158,15 @@ export function ArticleHeader({
           </span>
         </Link>
         <span aria-hidden="true" className="article-dot">·</span>
-        <time dateTime={date}>{formatDate(date)}</time>
+        <time dateTime={date}>{formatDateLocalized(date, lang)}</time>
         <span aria-hidden="true" className="article-dot">·</span>
-        <span>{readingTime}</span>
+        <span>{translateReadingTime(readingTime, lang)}</span>
         {updated && updated.slice(0, 10) !== date ? (
           <>
             <span aria-hidden="true" className="article-dot">·</span>
-            <span>Updated {formatDate(updated)}</span>
+            <span>
+              {t.updated} {formatDateLocalized(updated, lang)}
+            </span>
           </>
         ) : null}
       </div>
@@ -168,6 +193,10 @@ export function ArticleFooter({
   prev,
   sourceNote
 }: ArticleFooterProps) {
+  const { lang } = useLanguage();
+  const t = uiCopy[lang].article;
+  const sectionText = localizeSectionLabel(backLabel, lang);
+
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -176,13 +205,16 @@ export function ArticleFooter({
     <footer className="article-footer" data-pagefind-ignore>
       {sourceNote ? (
         <div className="article-colophon">
-          <span className="article-colophon-label">Note</span>
+          <span className="article-colophon-label">{t.noteLabel}</span>
           <p>{sourceNote}</p>
         </div>
       ) : null}
 
       {prev || next ? (
-        <nav aria-label="Adjacent articles" className="article-pager">
+        <nav
+          aria-label={lang === "zh" ? "相邻文章" : "Adjacent articles"}
+          className="article-pager"
+        >
           {prev ? (
             <SmartLink
               className="article-pager-card is-prev"
@@ -192,10 +224,12 @@ export function ArticleFooter({
             >
               <span className="article-pager-dir">
                 <ArrowLeft aria-hidden="true" size={13} strokeWidth={2} />
-                Newer
+                {t.newer}
               </span>
               <strong>{prev.title}</strong>
-              <time dateTime={prev.date}>{formatDate(prev.date)}</time>
+              <time dateTime={prev.date}>
+                {formatDateLocalized(prev.date, lang)}
+              </time>
             </SmartLink>
           ) : (
             <div className="article-pager-spacer" />
@@ -208,11 +242,13 @@ export function ArticleFooter({
               prefetch={false}
             >
               <span className="article-pager-dir">
-                Older
+                {t.older}
                 <ArrowRight aria-hidden="true" size={13} strokeWidth={2} />
               </span>
               <strong>{next.title}</strong>
-              <time dateTime={next.date}>{formatDate(next.date)}</time>
+              <time dateTime={next.date}>
+                {formatDateLocalized(next.date, lang)}
+              </time>
             </SmartLink>
           ) : (
             <div className="article-pager-spacer" />
@@ -222,13 +258,13 @@ export function ArticleFooter({
 
       <div className="article-footer-bar">
         <Link className="back-link" href={backHref}>
-          All {backLabel}
+          {lang === "zh" ? `${t.allPrefix}${sectionText}` : `${t.allPrefix} ${sectionText}`}
         </Link>
         <div className="article-footer-actions">
           <CopyLinkButton />
           <button className="article-top-btn" onClick={scrollToTop} type="button">
             <ArrowUp aria-hidden="true" size={14} strokeWidth={2} />
-            <span>Top</span>
+            <span>{t.top}</span>
           </button>
         </div>
       </div>

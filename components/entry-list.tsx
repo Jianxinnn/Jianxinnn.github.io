@@ -1,8 +1,15 @@
+"use client";
+
 import { Lock } from "lucide-react";
 import { BlogPostImage } from "@/components/blog-post-image";
+import { useLanguage } from "@/components/language-provider";
 import { SmartLink } from "@/components/smart-link";
 import type { Entry } from "@/content/entries";
-import { formatDate, formatEntryType } from "@/lib/content";
+import {
+  formatDateLocalized,
+  formatEntryTypeLocalized,
+  translateBadge
+} from "@/lib/i18n";
 
 type EntryListProps = {
   entries: Entry[];
@@ -10,6 +17,8 @@ type EntryListProps = {
 };
 
 export function EntryList({ entries, showImages = true }: EntryListProps) {
+  const { lang } = useLanguage();
+
   return (
     <div className="entry-list">
       {entries.map((entry, index) => {
@@ -33,17 +42,19 @@ export function EntryList({ entries, showImages = true }: EntryListProps) {
                   {entry.title}
                 </SmartLink>
                 {entry.isProtected ? (
-                  <span className="blog-badge" aria-label="Protected">
+                  <span className="blog-badge" aria-label={translateBadge("Protected", lang)}>
                     <Lock aria-hidden="true" size={11} strokeWidth={2.2} />
-                    Protected
+                    {translateBadge("Protected", lang)}
                   </span>
                 ) : null}
               </div>
               <p className="entry-summary">{entry.summary}</p>
               <div className="entry-meta">
-                <time dateTime={entry.date}>{formatDate(entry.date)}</time>
+                <time dateTime={entry.date}>
+                  {formatDateLocalized(entry.date, lang)}
+                </time>
                 <span aria-hidden="true">·</span>
-                <span>{formatEntryType(entry.type)}</span>
+                <span>{formatEntryTypeLocalized(entry.type, lang)}</span>
               </div>
             </div>
             {hasImage && entry.image ? (

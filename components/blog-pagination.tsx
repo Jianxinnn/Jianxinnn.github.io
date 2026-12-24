@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/components/language-provider";
+import { uiCopy } from "@/lib/i18n";
 
 type BlogPaginationProps = {
   currentPage: number;
@@ -10,16 +14,24 @@ function pageHref(page: number) {
 }
 
 export function BlogPagination({ currentPage, totalPages }: BlogPaginationProps) {
+  const { lang } = useLanguage();
+  const t = uiCopy[lang].blog;
+
   if (totalPages <= 1) {
     return null;
   }
 
   return (
-    <nav aria-label="Blog pagination" className="blog-pagination">
+    <nav
+      aria-label={lang === "zh" ? "博客分页" : "Blog pagination"}
+      className="blog-pagination"
+    >
       {currentPage > 1 ? (
-        <Link href={pageHref(currentPage - 1)} prefetch={false}>Newer</Link>
+        <Link href={pageHref(currentPage - 1)} prefetch={false}>
+          {t.newer}
+        </Link>
       ) : (
-        <span aria-hidden="true">Newer</span>
+        <span aria-hidden="true">{t.newer}</span>
       )}
       <div>
         {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
@@ -34,9 +46,11 @@ export function BlogPagination({ currentPage, totalPages }: BlogPaginationProps)
         ))}
       </div>
       {currentPage < totalPages ? (
-        <Link href={pageHref(currentPage + 1)} prefetch={false}>Older</Link>
+        <Link href={pageHref(currentPage + 1)} prefetch={false}>
+          {t.older}
+        </Link>
       ) : (
-        <span aria-hidden="true">Older</span>
+        <span aria-hidden="true">{t.older}</span>
       )}
     </nav>
   );

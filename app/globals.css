@@ -263,6 +263,36 @@ main,
   background: var(--text);
 }
 
+.header-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--line-strong);
+  flex: 0 0 auto;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.16s ease;
+}
+
+.lang-toggle:hover {
+  color: var(--text);
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -373,8 +403,8 @@ main,
 
 .home-masthead-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 186px;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 44px;
   align-items: center;
 }
 
@@ -408,6 +438,7 @@ main,
   color: var(--text-secondary);
   font-size: 16.5px;
   line-height: 1.7;
+  text-wrap: pretty;
 }
 
 .home-quick-links {
@@ -454,50 +485,27 @@ main,
   transform: translate(1.5px, -1.5px);
 }
 
-/* Pen-and-Ink Portrait (Zero Box, Zero Circle, Zero Backdrop) */
+/* Hand-Drawn Pen-and-Ink Ash & Pikachu Sketch (Zero Box, Zero Frame) */
 .home-sketch-link {
   display: block;
   justify-self: end;
-  color: var(--text);
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .home-sketch-link:hover {
-  opacity: 0.74;
-}
-
-.home-sketch-svg {
-  display: block;
-  width: 176px;
-  height: auto;
-}
-
-.pen-portrait-hair {
-  fill: #111318;
-  stroke: #111318;
-}
-
-.pen-portrait-hair-lines {
-  stroke: #ffffff;
   opacity: 0.84;
+  transform: translateY(-2px);
 }
 
-.pen-portrait-glint {
-  fill: #ffffff;
+.home-sketch-img {
+  display: block;
+  width: 204px;
+  height: auto;
+  object-fit: contain;
 }
 
-[data-theme="dark"] .pen-portrait-hair {
-  fill: #1b1e24;
-  stroke: #e4e7ee;
-}
-
-[data-theme="dark"] .pen-portrait-hair-lines {
-  stroke: #8f96a6;
-  opacity: 0.72;
-}
-
-[data-theme="dark"] .pen-portrait-glint {
-  fill: #111214;
+[data-theme="dark"] .home-sketch-img {
+  filter: invert(1) opacity(0.9);
 }
 
 /* Borderless Top-Ruled Selected Writing Strip */
@@ -2037,8 +2045,11 @@ main,
   max-height: calc(100vh - 210px);
   overflow-y: auto;
   border-left: 1px solid var(--line);
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: none;
+}
+
+.article-toc-list::-webkit-scrollbar {
+  display: none;
 }
 
 .article-toc-link {
@@ -3371,12 +3382,12 @@ main,
 
 @media (max-width: 760px) {
   .home-masthead-grid {
-    grid-template-columns: minmax(0, 1fr) 138px;
+    grid-template-columns: minmax(0, 1fr) 156px;
     gap: 24px;
   }
 
-  .home-sketch-svg {
-    width: 138px;
+  .home-sketch-img {
+    width: 156px;
   }
 
   .about-hero {
@@ -3456,8 +3467,8 @@ main,
     justify-self: start;
   }
 
-  .home-sketch-svg {
-    width: 104px;
+  .home-sketch-img {
+    width: 124px;
   }
 
   .current-heading {

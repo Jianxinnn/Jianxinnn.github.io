@@ -56,6 +56,9 @@
     .nav-links a:hover { color: var(--text); }
     .nav-links a[aria-current="page"] { color: var(--text); font-weight: 600; }
     .nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1.5px; background: var(--text); }
+    .header-divider { width: 1px; height: 14px; background: var(--line-strong); flex: 0 0 auto; }
+    .lang-toggle { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; height: 28px; padding: 0 2px; border: 0; background: transparent; color: var(--muted); font-family: var(--mono-font); font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: color 0.16s ease; }
+    .lang-toggle:hover { color: var(--text); }
     .theme-toggle { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; transition: color 0.16s ease; }
     .theme-toggle:hover { color: var(--text); }
     .theme-icon-sun { display: none; }
@@ -79,7 +82,8 @@
     .reader-outline { order: 2; align-self: stretch; }
     .reader-outline-sticky { position: sticky; top: 88px; }
     .reader-outline h2 { margin: 0 0 12px; color: var(--muted); font-family: var(--mono-font); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
-    .reader-outline nav { display: grid; gap: 1px; max-height: calc(100vh - 180px); overflow-y: auto; border-left: 1px solid var(--line); scrollbar-width: thin; }
+    .reader-outline nav { display: grid; gap: 1px; max-height: calc(100vh - 180px); overflow-y: auto; border-left: 1px solid var(--line); scrollbar-width: none; }
+    .reader-outline nav::-webkit-scrollbar { display: none; }
     .reader-outline a { display: block; padding: 5px 4px 5px 12px; margin-left: -1px; border-left: 1.5px solid transparent; color: var(--muted); font-size: 12.5px; line-height: 1.45; text-decoration: none; transition: color 0.14s ease, border-color 0.14s ease; }
     .reader-outline a.depth-3 { padding-left: 22px; font-size: 12px; }
     .reader-outline a:hover { color: var(--text); }
@@ -202,12 +206,14 @@
     <div class="topbar">
       <a class="brand-link" href="/" aria-label="Home"><img src="/assets/brand/brand-mark.svg" alt=""></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/blog/" aria-current="page">Blog</a>
-        <a href="/notes/">Notes</a>
-        <a href="/readings/">Readings</a>
-        <a href="/about/">About</a>
+        <a href="/" data-i18n-en="Home" data-i18n-zh="首页">Home</a>
+        <a href="/blog/" aria-current="page" data-i18n-en="Blog" data-i18n-zh="博客">Blog</a>
+        <a href="/notes/" data-i18n-en="Notes" data-i18n-zh="笔记">Notes</a>
+        <a href="/readings/" data-i18n-en="Readings" data-i18n-zh="阅读">Readings</a>
+        <a href="/about/" data-i18n-en="About" data-i18n-zh="关于">About</a>
       </nav>
+      <span class="header-divider" aria-hidden="true"></span>
+      <button type="button" class="lang-toggle" id="lang-toggle-button" aria-label="切换为中文" title="切换为中文">中文</button>
       <button type="button" class="theme-toggle" id="theme-toggle-button" aria-label="Toggle color theme" title="Toggle color theme" onclick="(function(){var d=document.documentElement;var n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})()">
         <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -5610,11 +5616,53 @@ $p_t(x)$ 得到。</p>
 
       const copyButton = document.getElementById('copy-link-button');
       copyButton?.addEventListener('click', async () => {
+        const isZh = document.documentElement.dataset.lang === 'zh';
         try {
           await navigator.clipboard.writeText(location.href);
-          copyButton.textContent = 'Copied';
-          setTimeout(() => { copyButton.textContent = 'Copy link'; }, 1600);
+          copyButton.textContent = isZh ? '已复制' : 'Copied';
+          setTimeout(() => { copyButton.textContent = document.documentElement.dataset.lang === 'zh' ? '复制链接' : 'Copy link'; }, 1600);
         } catch {}
+      });
+
+      const langButton = document.getElementById('lang-toggle-button');
+      const applyLang = (lang) => {
+        const next = lang === 'zh' ? 'zh' : 'en';
+        document.documentElement.dataset.lang = next;
+        document.querySelectorAll('[data-i18n-en]').forEach((el) => {
+          el.textContent = next === 'zh' ? el.getAttribute('data-i18n-zh') : el.getAttribute('data-i18n-en');
+        });
+        if (langButton) {
+          langButton.textContent = next === 'zh' ? 'EN' : '中文';
+          langButton.setAttribute('aria-label', next === 'zh' ? 'Switch to English' : '切换为中文');
+          langButton.setAttribute('title', next === 'zh' ? 'Switch to English' : '切换为中文');
+        }
+        const backEl = document.querySelector('.reader-back');
+        if (backEl) backEl.textContent = next === 'zh' ? '← 博客' : '← Blog';
+        const catEl = document.querySelector('.reader-breadcrumb .eyebrow');
+        if (catEl) catEl.textContent = next === 'zh' ? '技术解析' : 'Technical explainers';
+        if (copyButton && copyButton.textContent !== 'Copied' && copyButton.textContent !== '已复制') {
+          copyButton.textContent = next === 'zh' ? '复制链接' : 'Copy link';
+        }
+        const dlBtn = document.querySelector('.reader-toolbar a[download]');
+        if (dlBtn) dlBtn.textContent = next === 'zh' ? '下载 PDF' : 'Download PDF';
+        const bylineTime = document.querySelector('.reader-byline time');
+        if (bylineTime) bylineTime.textContent = next === 'zh' ? '2026年7月6日' : 'Jul 6, 2026';
+        const bylinePages = document.querySelector('.reader-byline > span:last-child');
+        if (bylinePages) bylinePages.textContent = next === 'zh' ? '63 页' : '63 pages';
+        const footerBack = document.querySelector('.reader-footer a');
+        if (footerBack) footerBack.textContent = next === 'zh' ? '返回博客' : 'Back to blog';
+      };
+
+      try {
+        applyLang(localStorage.getItem('lang') || 'en');
+      } catch {
+        applyLang('en');
+      }
+
+      langButton?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.lang === 'zh' ? 'en' : 'zh';
+        applyLang(next);
+        try { localStorage.setItem('lang', next); } catch {}
       });
     })();
   </script>
