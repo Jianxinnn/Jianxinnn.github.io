@@ -166,6 +166,10 @@
     gap: 10px;
   }
 
+  html {
+    scroll-padding-top: 54px;
+  }
+
   main {
     padding-top: 54px;
   }

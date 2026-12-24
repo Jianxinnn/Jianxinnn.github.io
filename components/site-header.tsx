@@ -3,6 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { BrandMark } from "@/components/brand-mark";
 import { useLanguage } from "@/components/language-provider";
 import { profile } from "@/content/profile";
@@ -20,6 +21,35 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { lang, toggleLang } = useLanguage();
   const navLabels = uiCopy[lang].nav;
+  const prevPathnameRef = useRef(pathname);
+  const isPopStateRef = useRef(false);
+
+  useEffect(() => {
+    function handlePopState() {
+      isPopStateRef.current = true;
+    }
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      const fromHistory = isPopStateRef.current;
+      isPopStateRef.current = false;
+
+      if (!fromHistory && !window.location.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    }
+  }, [pathname]);
+
+  function handleNavClick(href: string) {
+    if (isActiveRoute(pathname, href) && window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
 
   function toggleTheme() {
     const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -35,7 +65,12 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="topbar">
-        <Link aria-label={lang === "zh" ? "首页" : "Home"} className="brand-link" href="/">
+        <Link
+          aria-label={lang === "zh" ? "首页" : "Home"}
+          className="brand-link"
+          href="/"
+          onClick={() => handleNavClick("/")}
+        >
           <BrandMark className="brand-logo" />
         </Link>
         <div className="header-actions">
@@ -51,6 +86,7 @@ export function SiteHeader() {
                   className={active ? "site-route-link tab active" : "site-route-link tab"}
                   href={item.href}
                   key={item.href}
+                  onClick={() => handleNavClick(item.href)}
                 >
                   {navLabels[item.href] ?? item.label}
                 </Link>
