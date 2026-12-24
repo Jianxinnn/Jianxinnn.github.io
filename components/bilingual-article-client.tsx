@@ -8,7 +8,7 @@ import {
   type BilingualMode,
   type BilingualSegment
 } from "@/components/bilingual-article-content";
-import { ensureMathJax, type MathJaxWindow } from "@/components/mathjax";
+import { renderMathInElement } from "@/lib/math";
 
 type BilingualArticleClientProps = {
   children: ReactNode;
@@ -55,7 +55,8 @@ export function BilingualArticleClient({
   const [segments, setSegments] = useState<BilingualSegment[]>();
   const [loadingMode, setLoadingMode] = useState<Exclude<BilingualMode, "zh">>();
   const [loadError, setLoadError] = useState("");
-  const articleRef = useRef<HTMLDivElement>(null);
+  const zhPanelRef = useRef<HTMLDivElement>(null);
+  const altPanelRef = useRef<HTMLDivElement>(null);
 
   const warmSegments = () => {
     void loadSegments(segmentsPath).catch(() => undefined);
@@ -83,29 +84,34 @@ export function BilingualArticleClient({
     }
   };
 
+  // Render self-hosted KaTeX once on initial zh panel; keep panel mounted so switching back to zh is instant.
   useEffect(() => {
-    let cancelled = false;
+    const root = zhPanelRef.current;
 
-    ensureMathJax()
-      .then(async () => {
-        const root = articleRef.current;
-        const mathJax = (window as MathJaxWindow).MathJax;
+    if (!root) {
+      return;
+    }
 
-        if (!cancelled && root && mathJax?.typesetPromise) {
-          await mathJax.typesetPromise([root]);
-        }
-      })
-      .catch(() => {
-        // MathJax is progressive enhancement; leave TeX readable if the CDN fails.
-      });
+    renderMathInElement(root);
+  }, []);
 
-    return () => {
-      cancelled = true;
-    };
+  // Render KaTeX when switching to "both" or "en".
+  useEffect(() => {
+    if (mode === "zh" || !segments) {
+      return;
+    }
+
+    const root = altPanelRef.current;
+
+    if (!root) {
+      return;
+    }
+
+    renderMathInElement(root);
   }, [mode, segments]);
 
   useEffect(() => {
-    const root = articleRef.current;
+    const root = mode === "zh" ? zhPanelRef.current : altPanelRef.current;
 
     if (!root) {
       return;
@@ -143,16 +149,17 @@ export function BilingualArticleClient({
     return () => window.cancelAnimationFrame(frame);
   }, [mode, segments]);
 
+  const showZh = mode === "zh" || !segments;
+
   return (
     <div
       aria-busy={loadingMode ? true : undefined}
       className={["bilingual-article", className].filter(Boolean).join(" ")}
       data-mode={mode}
-      ref={articleRef}
     >
-      <div className="bilingual-toolbar" aria-label="Language mode">
+      <div className="bilingual-toolbar" role="group" aria-label="Language mode">
         <button aria-pressed={mode === "zh"} onClick={() => void selectMode("zh")} type="button">
-          <Languages size={16} strokeWidth={2} />
+          <Languages aria-hidden="true" size={16} strokeWidth={2} />
           中文
         </button>
         <button
@@ -162,7 +169,7 @@ export function BilingualArticleClient({
           onMouseEnter={warmSegments}
           type="button"
         >
-          <Columns2 size={16} strokeWidth={2} />
+          <Columns2 aria-hidden="true" size={16} strokeWidth={2} />
           {loadingMode === "both" ? "加载…" : "对照"}
         </button>
         <button
@@ -176,12 +183,21 @@ export function BilingualArticleClient({
         </button>
       </div>
 
-      {loadError ? <p className="bilingual-load-error" role="status">{loadError}</p> : null}
-      {mode === "zh" || !segments ? (
-        children
-      ) : (
-        <BilingualArticleContent mode={mode} segments={segments} />
-      )}
+      {loadError ? (
+        <p className="bilingual-load-error" role="status">
+          {loadError}
+        </p>
+      ) : null}
+
+      <div hidden={!showZh} ref={zhPanelRef}>
+        {children}
+      </div>
+
+      {!showZh && segments ? (
+        <div ref={altPanelRef}>
+          <BilingualArticleContent mode={mode} segments={segments} />
+        </div>
+      ) : null}
     </div>
   );
 }

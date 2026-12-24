@@ -3,7 +3,8 @@ import createMDX from "@next/mdx";
 const withMDX = createMDX({
   extension: /\.mdx?$/,
   options: {
-    remarkPlugins: ["remark-gfm"]
+    remarkPlugins: ["remark-gfm"],
+    rehypePlugins: ["rehype-slug"]
   }
 });
 
@@ -13,12 +14,7 @@ const nextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   trailingSlash: true,
   images: {
-    unoptimized: true,
-    localPatterns: [
-      {
-        pathname: "/assets/**"
-      }
-    ]
+    unoptimized: true
   }
 };
 

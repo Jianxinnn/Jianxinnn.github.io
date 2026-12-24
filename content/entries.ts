@@ -1,6 +1,7 @@
 import { blogPosts } from "@/content/blog/posts";
 import { notes } from "@/content/notes/notes";
 import { profile } from "@/content/profile";
+import { protectedNotes } from "@/content/protected-posts";
 
 export type EntryType = "project" | "note" | "writing" | "reading" | "talk" | "publication";
 
@@ -13,6 +14,8 @@ export type Entry = {
   collaborators?: string;
   image?: string;
   href?: string;
+  isStaticHtml?: boolean;
+  isProtected?: boolean;
   pinned?: boolean;
   updated?: string;
 };
@@ -35,21 +38,39 @@ const blogEntries: Entry[] = blogPosts
     collaborators: post.tags?.join(" / ") ?? post.readingTime,
     image: post.image,
     href: post.href,
+    isStaticHtml: post.sourceType === "html",
+    isProtected: post.sourceType === "encrypted",
     pinned: post.featured,
     updated: post.updated
   }));
 
-const noteEntries: Entry[] = notes.map((note) => ({
-  slug: note.slug,
-  title: note.title,
-  summary: note.summary,
-  date: note.date,
-  type: "note",
-  collaborators: note.tags?.join(" / ") ?? note.readingTime,
-  image: note.image,
-  href: `/notes/${note.slug}/`,
-  updated: note.updated
-}));
+const noteEntries: Entry[] = [
+  ...notes.map((note) => ({
+    slug: note.slug,
+    title: note.title,
+    summary: note.summary,
+    date: note.date,
+    type: "note" as const,
+    collaborators: note.tags?.join(" / ") ?? note.readingTime,
+    image: note.image,
+    href: `/notes/${note.slug}/`,
+    updated: note.updated
+  })),
+  ...protectedNotes
+    .filter((note) => note.listed !== false)
+    .map((note) => ({
+      slug: note.slug,
+      title: note.title,
+      summary: note.summary,
+      date: note.date,
+      type: "note" as const,
+      collaborators: note.tags?.join(" / ") ?? note.readingTime,
+      image: note.image,
+      href: note.href,
+      isProtected: true,
+      updated: note.updated
+    }))
+];
 
 const readingEntries: Entry[] = profile.readings.map((reading) => ({
   slug: `reading-${slugify(reading.title)}`,

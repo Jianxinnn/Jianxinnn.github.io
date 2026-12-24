@@ -1,7 +1,4 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import { ensureMathJax, type MathJaxWindow } from "@/components/mathjax";
+import { renderTexToHtml } from "@/lib/math";
 
 type MathBlockProps = {
   className?: string;
@@ -15,28 +12,7 @@ type MathInlineProps = {
 };
 
 export function MathBlock({ className, numbered = true, tex }: MathBlockProps) {
-  const blockRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    ensureMathJax()
-      .then(async () => {
-        const root = blockRef.current;
-        const mathJax = (window as MathJaxWindow).MathJax;
-
-        if (!cancelled && root && mathJax?.typesetPromise) {
-          await mathJax.typesetPromise([root]);
-        }
-      })
-      .catch(() => {
-        // Leave readable TeX in place if MathJax cannot load.
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [tex]);
+  const html = renderTexToHtml(tex, true);
 
   return (
     <div
@@ -47,40 +23,18 @@ export function MathBlock({ className, numbered = true, tex }: MathBlockProps) {
       ]
         .filter(Boolean)
         .join(" ")}
-      ref={blockRef}
-    >
-      {`\\[${tex}\\]`}
-    </div>
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
   );
 }
 
 export function MathInline({ className, tex }: MathInlineProps) {
-  const inlineRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    ensureMathJax()
-      .then(async () => {
-        const root = inlineRef.current;
-        const mathJax = (window as MathJaxWindow).MathJax;
-
-        if (!cancelled && root && mathJax?.typesetPromise) {
-          await mathJax.typesetPromise([root]);
-        }
-      })
-      .catch(() => {
-        // Leave readable TeX in place if MathJax cannot load.
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [tex]);
+  const html = renderTexToHtml(tex, false);
 
   return (
-    <span className={["math-inline", className].filter(Boolean).join(" ")} ref={inlineRef}>
-      {`\\(${tex}\\)`}
-    </span>
+    <span
+      className={["math-inline", className].filter(Boolean).join(" ")}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
   );
 }

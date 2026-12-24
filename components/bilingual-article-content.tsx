@@ -196,7 +196,7 @@ export function BilingualArticleContent({
   return (
     <div className="bilingual-content">
       {segments.reduce<ReactNode[]>((nodes, segment, index) => {
-        if (index > 0 && isImageOnlySegment(segments[index - 1])) {
+        if (isImageOnlySegment(segment) && index > 0 && isImageOnlySegment(segments[index - 1])) {
           return nodes;
         }
 

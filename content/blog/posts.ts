@@ -2,6 +2,7 @@ import { blogPosts as generatedBlogPosts } from "@/.generated/blog-posts";
 import { blogConfig, blogSourceStatuses } from "@/content/blog/config";
 import { blogCategories } from "@/content/blog/categories";
 import { protectedBlogPosts } from "@/content/protected-posts";
+import { getDateMonthKey, getDateYear, monthName } from "@/lib/content";
 import type { BlogPost, BlogSourceStatus } from "@/content/blog/types";
 
 export type {
@@ -18,10 +19,28 @@ export const blogPosts: BlogPost[] = [...generatedBlogPosts, ...protectedBlogPos
 export const BLOG_PAGE_SIZE = blogConfig.pageSize;
 export const listedBlogPosts = blogPosts.filter((post) => post.listed !== false);
 
+function postTime(value: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value)
+    ? new Date(`${value}T00:00:00Z`).getTime()
+    : new Date(value).getTime();
+}
+
 export function sortBlogPosts(posts: BlogPost[] = listedBlogPosts) {
-  return [...posts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  return [...posts].sort((a, b) => {
+    const dateDiff = postTime(b.date) - postTime(a.date);
+
+    if (dateDiff !== 0) {
+      return dateDiff;
+    }
+
+    const updatedDiff = postTime(b.updated ?? b.date) - postTime(a.updated ?? a.date);
+
+    if (updatedDiff !== 0) {
+      return updatedDiff;
+    }
+
+    return a.slug.localeCompare(b.slug);
+  });
 }
 
 export function getBlogPost(slug: string) {
@@ -126,7 +145,7 @@ export function getPostsBySourceStatus(status: BlogSourceStatus) {
 export function getBlogArchive(posts: BlogPost[] = listedBlogPosts) {
   return sortBlogPosts(posts).reduce<Array<{ year: string; posts: BlogPost[] }>>(
     (groups, post) => {
-      const year = new Date(post.date).getFullYear().toString();
+      const year = getDateYear(post.date);
       const group = groups.find((item) => item.year === year);
 
       if (group) {
@@ -149,14 +168,10 @@ export function getBlogArchiveByMonth(posts: BlogPost[] = listedBlogPosts) {
       posts: BlogPost[];
     }>
   >((groups, post) => {
-    const date = new Date(post.date);
-    const year = date.getFullYear().toString();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const monthKey = `${year}-${month}`;
+    const year = getDateYear(post.date);
+    const monthKey = getDateMonthKey(post.date);
+    const label = monthName(post.date);
     const yearGroup = groups.find((item) => item.year === year);
-    const monthLabel = new Intl.DateTimeFormat("en", {
-      month: "long"
-    }).format(date);
 
     if (yearGroup) {
       yearGroup.posts.push(post);
@@ -165,12 +180,12 @@ export function getBlogArchiveByMonth(posts: BlogPost[] = listedBlogPosts) {
       if (monthGroup) {
         monthGroup.posts.push(post);
       } else {
-        yearGroup.months.push({ key: monthKey, label: monthLabel, posts: [post] });
+        yearGroup.months.push({ key: monthKey, label, posts: [post] });
       }
     } else {
       groups.push({
         year,
-        months: [{ key: monthKey, label: monthLabel, posts: [post] }],
+        months: [{ key: monthKey, label, posts: [post] }],
         posts: [post]
       });
     }
