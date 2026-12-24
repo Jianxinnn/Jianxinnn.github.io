@@ -84,6 +84,10 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   min-width: 320px;
   background: var(--bg);
@@ -136,7 +140,8 @@ input {
 }
 
 main {
-  min-height: calc(100vh - 180px);
+  flex: 1 0 auto;
+  width: 100%;
   padding-top: 64px;
 }
 
@@ -4035,6 +4040,7 @@ a.project-row-thumb:hover {
    ========================================================= */
 
 .site-footer {
+  flex: 0 0 auto;
   border-top: 1px solid var(--line);
   background: transparent;
 }
