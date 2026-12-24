@@ -215,45 +215,22 @@ export const uiCopy = {
     },
     about: {
       affiliation: "Ph.D. Candidate, ECNU",
-      fieldTag: "AI for Science · Protein Design",
       location: "Shanghai, China",
       writingLabel: "Writing & Notes",
       ecnuUrl: "https://english.ecnu.edu.cn/",
-      ecustUrl: "https://www.ecust.edu.cn/",
       honorProgram:
-        "2026 CAST Young Science and Technology Talent Cultivation Program (Doctoral Track)",
-      researchLead:
-        "My research sits at the intersection of AI and protein science, focusing on four core directions:",
-      focusLines: [
-        {
-          label: "Protein & Enzyme Engineering",
-          detail:
-            "rational optimization, activity enhancement, and discovery of genome editors and catalytic enzymes."
-        },
-        {
-          label: "De Novo Protein Design",
-          detail:
-            "designing novel functional proteins and antibodies tailored to specific biological targets."
-        },
-        {
-          label: "Autonomous Research Agents",
-          detail:
-            "building AI research agents that assist protein design from hypothesis generation to iterative optimization."
-        },
-        {
-          label: "Protein Foundation Models",
-          detail:
-            "developing general-purpose protein models for property prediction and molecular design."
-        }
-      ],
-      nav: [
-        { id: "overview", index: "01", label: "Overview" },
-        { id: "publications", index: "02", label: "Publications" },
-        { id: "education", index: "03", label: "Education" },
-        { id: "experience", index: "04", label: "Experience" }
+        "2026 CAST Youth Science and Technology Talent Cultivation Program (Doctoral Track)",
+      researchSummary:
+        "My research focuses on the intersection of AI and protein science, advancing computational methods and systems validated alongside wet-lab experiments.",
+      focusHeading: "Research Focus",
+      focusTopics: [
+        "Protein & Enzyme Engineering",
+        "De Novo Protein Design",
+        "Autonomous Research Agents",
+        "Protein Foundation Models"
       ],
       collabNote:
-        "Open to discussion and collaboration on protein design, enzyme engineering, and AI for Science.",
+        "Open to discussion and collaboration on protein design and AI for Science.",
       publicationsTitle: "Publications",
       scholarLabel: "Google Scholar",
       educationTitle: "Education",
@@ -262,7 +239,7 @@ export const uiCopy = {
           school: "East China Normal University",
           degree: "Ph.D. Candidate in Pharmacy",
           period: "2023 – 2027",
-          note: "CAST Young Science and Technology Talent Cultivation Program (Doctoral Track, 2026)"
+          note: "CAST Youth Science and Technology Talent Cultivation Program (Doctoral Track, 2026)"
         },
         {
           school: "East China University of Science and Technology",
@@ -412,39 +389,20 @@ export const uiCopy = {
     },
     about: {
       affiliation: "华东师范大学 · 药学博士在读",
-      fieldTag: "AI for Science · 蛋白质设计",
       location: "中国 · 上海",
       writingLabel: "博客与笔记",
       ecnuUrl: "https://www.ecnu.edu.cn/",
-      ecustUrl: "https://www.ecust.edu.cn/",
       honorProgram: "2026 年中国科协青年科技人才培育工程博士生专项计划",
-      researchLead:
-        "我的研究聚焦人工智能与蛋白质科学交叉领域，目前主要围绕以下四个方向开展干湿实验闭环研究：",
-      focusLines: [
-        {
-          label: "蛋白与酶工程",
-          detail: "面向基因编辑酶与催化酶，开展理性改造、活性优化与新型酶发掘。"
-        },
-        {
-          label: "蛋白从头设计",
-          detail: "围绕特定靶点与功能需求，设计全新的功能蛋白与抗体分子。"
-        },
-        {
-          label: "自主科研智能体",
-          detail: "构建面向蛋白质研究的自主智能体，辅助从方案设计到迭代优化的全流程。"
-        },
-        {
-          label: "蛋白基础大模型",
-          detail: "研发理解蛋白质序列与结构规律的基础模型，用于性质预测与分子设计。"
-        }
+      researchSummary:
+        "研究聚焦人工智能与蛋白质科学交叉领域，围绕干湿实验闭环开展计算方法与智能科研系统研究。",
+      focusHeading: "研究方向",
+      focusTopics: [
+        "蛋白与酶工程",
+        "蛋白从头设计",
+        "自主科研智能体",
+        "蛋白基础大模型"
       ],
-      nav: [
-        { id: "overview", index: "01", label: "个人简介" },
-        { id: "publications", index: "02", label: "发表论文" },
-        { id: "education", index: "03", label: "教育背景" },
-        { id: "experience", index: "04", label: "实习经历" }
-      ],
-      collabNote: "欢迎就蛋白质工程、蛋白设计与 AI for Science 方向邮件交流合作。",
+      collabNote: "欢迎就蛋白设计与 AI for Science 方向邮件交流合作。",
       publicationsTitle: "发表论文",
       scholarLabel: "Google Scholar",
       educationTitle: "教育背景",

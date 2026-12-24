@@ -36,7 +36,7 @@ export function AboutView() {
         {/* Sticky Left Profile Rail */}
         <aside
           className="about-rail"
-          aria-label={lang === "zh" ? "个人信息与联系方式" : "Profile and contacts"}
+          aria-label={lang === "zh" ? "个人信息与研究方向" : "Profile and research focus"}
         >
           <div className="about-rail-sticky">
             <div className="about-portrait-frame">
@@ -59,7 +59,6 @@ export function AboutView() {
                 </span>
               </h1>
               <p className="about-rail-affil">{t.affiliation}</p>
-              <p className="about-rail-field">{t.fieldTag}</p>
             </div>
 
             <div className="about-rail-links">
@@ -109,17 +108,14 @@ export function AboutView() {
               </Link>
             </div>
 
-            <nav
-              aria-label={lang === "zh" ? "页面导览" : "On this page"}
-              className="about-rail-nav"
-            >
-              {t.nav.map((item) => (
-                <a href={`#${item.id}`} key={item.id}>
-                  <span className="about-rail-nav-idx">{item.index}</span>
-                  <span>{item.label}</span>
-                </a>
-              ))}
-            </nav>
+            <div className="about-rail-focus">
+              <p className="about-rail-section-label">{t.focusHeading}</p>
+              <ul className="about-rail-focus-list">
+                {t.focusTopics.map((topic) => (
+                  <li key={topic}>{topic}</li>
+                ))}
+              </ul>
+            </div>
 
             <p className="about-rail-note">{t.collabNote}</p>
           </div>
@@ -128,8 +124,8 @@ export function AboutView() {
         {/* Right Compact Content Column */}
         <div className="about-content">
           <section className="about-section is-intro" id="overview">
-            <div className="about-bio-stack">
-              {lang === "zh" ? (
+            {lang === "zh" ? (
+              <>
                 <p className="about-bio-text">
                   <strong>唐建新</strong>，现为
                   <a
@@ -140,19 +136,14 @@ export function AboutView() {
                   >
                     华东师范大学
                   </a>
-                  药学博士在读，入选 <strong>{t.honorProgram}</strong>
-                  ；此前于
-                  <a
-                    className="about-inline-link"
-                    href={t.ecustUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    华东理工大学
-                  </a>
-                  获生物与医药硕士学位。
+                  药学博士在读。
                 </p>
-              ) : (
+                <p className="about-bio-text">
+                  入选 <strong>{t.honorProgram}</strong>。
+                </p>
+              </>
+            ) : (
+              <>
                 <p className="about-bio-text">
                   I am <strong>Jianxin Tang</strong>, a Ph.D. candidate in Pharmacy at{" "}
                   <a
@@ -163,40 +154,15 @@ export function AboutView() {
                   >
                     East China Normal University
                   </a>{" "}
-                  (ECNU) and a recipient of the{" "}
-                  <strong>{t.honorProgram}</strong>. Previously, I earned my M.S. in
-                  Biology and Medicine from{" "}
-                  <a
-                    className="about-inline-link"
-                    href={t.ecustUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    East China University of Science and Technology
-                  </a>{" "}
-                  (ECUST).
+                  (ECNU).
                 </p>
-              )}
+                <p className="about-bio-text">
+                  Recipient of the <strong>{t.honorProgram}</strong>.
+                </p>
+              </>
+            )}
 
-              <p className="about-bio-lead">{t.researchLead}</p>
-            </div>
-
-            <ul
-              aria-label={lang === "zh" ? "研究方向" : "Research focus"}
-              className="about-focus-list"
-            >
-              {t.focusLines.map((item) => (
-                <li key={item.label}>
-                  <span
-                    className={`about-focus-label${lang === "en" ? " is-en" : ""}`}
-                  >
-                    {item.label}
-                    {lang === "zh" ? "：" : ": "}
-                  </span>
-                  <span>{item.detail}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="about-bio-lead">{t.researchSummary}</p>
           </section>
 
           <section className="about-section" id="publications">
