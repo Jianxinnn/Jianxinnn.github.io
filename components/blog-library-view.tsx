@@ -40,6 +40,17 @@ export function BlogLibraryView({
               ? "Technical explainers, notes & translations"
               : `Writing archive · Page ${currentPage}`}
           </h1>
+          <p className="blog-library-meta">
+            <span>{listedBlogPosts.length} posts</span>
+            <span aria-hidden="true">·</span>
+            <span>{categories.length} categories</span>
+            {latestDate ? (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>Updated {formatDate(latestDate)}</span>
+              </>
+            ) : null}
+          </p>
         </div>
         {currentPage > 1 ? (
           <Link className="back-link" href="/blog" prefetch={false}>
@@ -49,21 +60,6 @@ export function BlogLibraryView({
       </header>
 
       <BlogSearch />
-
-      <section className="blog-library-summary" aria-label="Blog summary">
-        <div>
-          <span>{listedBlogPosts.length}</span>
-          <p>Posts</p>
-        </div>
-        <div>
-          <span>{categories.length}</span>
-          <p>Categories</p>
-        </div>
-        <div>
-          <span>{latestDate ? formatDate(latestDate) : "Draft"}</span>
-          <p>Latest update</p>
-        </div>
-      </section>
 
       <div className="blog-library-layout">
         <div className="blog-library-main">
@@ -108,8 +104,8 @@ export function BlogLibraryView({
               <nav className="blog-tag-cloud">
                 {tags.map((tag) => (
                   <Link href={`/blog/tags/${tag.slug}`} key={tag.slug} prefetch={false}>
-                    {tag.label}
-                    <span>{tag.count}</span>
+                    <span>{tag.label}</span>
+                    <span className="blog-tag-count">{tag.count}</span>
                   </Link>
                 ))}
               </nav>

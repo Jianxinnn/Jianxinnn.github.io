@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight, Mail, Rss } from "lucide-react";
+import { ArrowUpRight, Rss } from "lucide-react";
 import Link from "next/link";
 import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
 import { EntryList } from "@/components/entry-list";
+import { PenPortrait } from "@/components/pen-portrait";
 import { SmartLink } from "@/components/smart-link";
 import { entries } from "@/content/entries";
 import { profile } from "@/content/profile";
@@ -41,15 +42,14 @@ export default function HomePage() {
             <p className="home-kicker">{profile.headerTagline}</p>
             <h1>{profile.name}</h1>
             <p className="home-intro">{profile.intro}</p>
-            <div className="home-quick-links">
-              <Link className="home-about-link" href="/about">
+            <nav aria-label="Profile links" className="home-quick-links">
+              <Link className="home-inline-link is-primary" href="/about">
                 <span>About &amp; Publications</span>
-                <ArrowRight aria-hidden="true" size={14} strokeWidth={2} />
+                <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.85} />
               </Link>
-              <span aria-hidden="true" className="home-links-sep" />
               {githubLink ? (
                 <a
-                  className="quick-pill"
+                  className="home-inline-link"
                   href={githubLink.href}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -60,7 +60,7 @@ export default function HomePage() {
               ) : null}
               {scholarLink ? (
                 <a
-                  className="quick-pill"
+                  className="home-inline-link"
                   href={scholarLink.href}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -69,29 +69,19 @@ export default function HomePage() {
                   <span>Google Scholar</span>
                 </a>
               ) : null}
-              <a className="quick-pill" href="/rss.xml">
-                <Rss aria-hidden="true" size={13} strokeWidth={2.1} />
+              <a className="home-inline-link" href="/rss.xml">
+                <Rss aria-hidden="true" size={13} strokeWidth={1.9} />
                 <span>RSS</span>
               </a>
-            </div>
+            </nav>
           </div>
 
           <Link
             aria-label={`About ${profile.name}`}
-            className="home-medallion-link"
+            className="home-sketch-link"
             href="/about"
           >
-            <span className="home-medallion">
-              <img
-                alt={profile.name}
-                className="home-medallion-img"
-                decoding="async"
-                fetchPriority="high"
-                height={180}
-                src={profile.assets.cutoutAvatar}
-                width={196}
-              />
-            </span>
+            <PenPortrait className="home-sketch-svg" />
           </Link>
         </div>
       </section>
@@ -103,28 +93,23 @@ export default function HomePage() {
             <h2 id="current-work-heading">Latest writing &amp; notes</h2>
           </div>
           <Link className="section-action-link" href="/archive" prefetch={false}>
-            View archive
-            <ArrowUpRight aria-hidden="true" size={14} strokeWidth={2} />
+            <span>Archive</span>
+            <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.85} />
           </Link>
         </div>
 
-        <div className="journal-featured-grid">
-          {currentWork.map((entry, index) => {
+        <div className="editorial-strip">
+          {currentWork.map((entry) => {
             const href = entry.href ?? `/archive#${entry.slug}`;
 
             return (
-              <article className="journal-card" key={entry.slug}>
-                <div className="journal-card-top">
-                  <span className="journal-index" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="entry-meta">
-                    <time dateTime={entry.date}>{formatDate(entry.date)}</time>
-                    <span aria-hidden="true">·</span>
-                    <span className="entry-type-pill">{formatEntryType(entry.type)}</span>
-                  </div>
+              <article className="editorial-item" key={entry.slug}>
+                <div className="entry-meta">
+                  <time dateTime={entry.date}>{formatDate(entry.date)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{formatEntryType(entry.type)}</span>
                 </div>
-                <h3 className="journal-card-title">
+                <h3 className="editorial-item-title">
                   <SmartLink
                     href={href}
                     isStaticHtml={entry.isStaticHtml}
@@ -133,16 +118,7 @@ export default function HomePage() {
                     {entry.title}
                   </SmartLink>
                 </h3>
-                <p className="journal-card-summary">{entry.summary}</p>
-                <SmartLink
-                  className="journal-card-read"
-                  href={href}
-                  isStaticHtml={entry.isStaticHtml}
-                  prefetch={!entry.isStaticHtml}
-                >
-                  <span>Read</span>
-                  <ArrowRight aria-hidden="true" size={13} strokeWidth={2} />
-                </SmartLink>
+                <p className="editorial-item-summary">{entry.summary}</p>
               </article>
             );
           })}
@@ -159,15 +135,8 @@ export default function HomePage() {
         </div>
 
         <aside className="mail-panel" aria-label="Email updates">
-          <div className="mail-panel-header">
-            <div className="mail-panel-icon" aria-hidden="true">
-              <Mail size={17} strokeWidth={2} />
-            </div>
-            <div>
-              <p className="mail-kicker">Newsletter</p>
-              <h2>Email updates</h2>
-            </div>
-          </div>
+          <p className="mail-kicker">Newsletter</p>
+          <h2>Email updates</h2>
           <p>Occasional notes on AI for science, protein design, and new essays.</p>
           <form action={newsletterAction} className="mail-form" method="post">
             <input

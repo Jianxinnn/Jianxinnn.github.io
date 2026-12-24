@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Fragment } from "react";
 import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
 import { profile } from "@/content/profile";
@@ -52,22 +52,17 @@ export default function AboutPage() {
               width={720}
             />
           </div>
-          <div className="portrait-meta">
-            <span className="portrait-location">
-              <MapPin aria-hidden="true" size={13} strokeWidth={2} />
-              {profile.location} · ECNU
-            </span>
-          </div>
-          <div className="contact-pill-links" aria-label="Contact links">
+          <p className="portrait-location">{profile.location} · ECNU</p>
+          <nav aria-label="Contact links" className="about-contact-list">
             {githubLink ? (
               <a
                 href={githubLink.href}
                 rel="noopener noreferrer"
                 target="_blank"
-                title="GitHub"
               >
-                <GitHubIcon size={16} />
+                <GitHubIcon size={14} />
                 <span>GitHub</span>
+                <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.85} />
               </a>
             ) : null}
             {scholarLink ? (
@@ -75,17 +70,17 @@ export default function AboutPage() {
                 href={scholarLink.href}
                 rel="noopener noreferrer"
                 target="_blank"
-                title="Google Scholar"
               >
-                <GoogleScholarIcon size={16} />
-                <span>Scholar</span>
+                <GoogleScholarIcon size={14} />
+                <span>Google Scholar</span>
+                <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.85} />
               </a>
             ) : null}
-            <a href={`mailto:${profile.email}`} title="Email">
-              <Mail aria-hidden="true" size={15} strokeWidth={2} />
-              <span>Email</span>
+            <a href={`mailto:${profile.email}`}>
+              <Mail aria-hidden="true" size={14} strokeWidth={1.85} />
+              <span>{profile.email}</span>
             </a>
-          </div>
+          </nav>
         </aside>
 
         <div className="about-intro">
@@ -97,11 +92,9 @@ export default function AboutPage() {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="about-topics" aria-label="Research focus">
-            {researchTopics.map((topic) => (
-              <span key={topic}>{topic}</span>
-            ))}
-          </div>
+          <p aria-label="Research focus" className="about-topics-line">
+            {researchTopics.join(" · ")}
+          </p>
         </div>
       </section>
 
@@ -151,7 +144,7 @@ export default function AboutPage() {
                           target="_blank"
                         >
                           <span>{link.label}</span>
-                          <ArrowUpRight aria-hidden="true" size={13} strokeWidth={2.1} />
+                          <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.9} />
                         </a>
                       ))}
                     </div>
