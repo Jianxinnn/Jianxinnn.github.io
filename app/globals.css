@@ -772,22 +772,22 @@ main,
 
 .about-hero {
   display: grid;
-  grid-template-columns: 206px minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
-  padding-bottom: 48px;
+  grid-template-columns: minmax(0, 1fr) 172px;
+  gap: 56px;
+  align-items: center;
+  padding-bottom: 44px;
   border-bottom: 1px solid var(--line);
 }
 
 .about-portrait-column {
-  display: grid;
-  gap: 14px;
+  justify-self: end;
+  width: 172px;
 }
 
 .portrait-frame {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: transparent;
 }
 
@@ -800,26 +800,37 @@ main,
   object-position: 50% 18%;
 }
 
+.about-hero-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 22px;
+}
+
 .portrait-location {
   margin: 0;
   color: var(--muted);
   font-family: var(--mono-font);
-  font-size: 11.5px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 400;
 }
 
-.about-contact-list {
-  display: grid;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
+.about-meta-sep {
+  color: var(--line-strong);
 }
 
-.about-contact-list a {
+.about-contact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.about-contact-row a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  width: fit-content;
+  gap: 6px;
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
@@ -827,15 +838,15 @@ main,
   transition: color 0.16s ease;
 }
 
-.about-contact-list a svg {
+.about-contact-row a svg {
   flex: 0 0 auto;
 }
 
-.about-contact-list a:hover {
+.about-contact-row a:hover {
   color: var(--text);
 }
 
-.about-contact-list a:hover span {
+.about-contact-row a:hover span {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--line-strong);
@@ -844,7 +855,6 @@ main,
 
 .about-intro {
   min-width: 0;
-  padding-top: 2px;
 }
 
 .about-intro h1 {
@@ -862,15 +872,21 @@ main,
   color: var(--muted);
   font-family: var(--serif-font);
   font-style: italic;
-  font-size: 18.5px;
-  line-height: 1.45;
+  font-size: 17.5px;
+  line-height: 1.48;
+}
+
+[data-lang="zh"] .about-role {
+  font-family: var(--ui-font);
+  font-style: normal;
+  font-size: 15px;
 }
 
 .about-prose {
   display: grid;
-  gap: 14px;
-  margin-top: 22px;
-  max-width: 58ch;
+  gap: 12px;
+  margin-top: 18px;
+  max-width: 60ch;
 }
 
 .about-prose p {
@@ -3444,8 +3460,12 @@ main,
   }
 
   .about-hero {
-    grid-template-columns: 176px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 144px;
     gap: 28px;
+  }
+
+  .about-portrait-column {
+    width: 144px;
   }
 
   .blog-card {
@@ -3552,7 +3572,13 @@ main,
   }
 
   .about-portrait-column {
-    max-width: 220px;
+    order: -1;
+    justify-self: start;
+    width: 132px;
+  }
+
+  .about-meta-sep {
+    display: none;
   }
 
   .research-focus-grid {

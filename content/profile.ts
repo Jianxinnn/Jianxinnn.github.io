@@ -57,8 +57,8 @@ export const profile = {
     }
   ],
   bio: [
-    "I am a Ph.D. candidate in Pharmacy at East China Normal University working at the intersection of AI for science, protein and enzyme engineering, de novo protein design, and autonomous research systems. Previously, I earned my M.S. in Biology and Medicine at East China University of Science and Technology.",
-    "This site serves as my research notebook — an index of technical explainers, paper notes, publications, and workflows for scientific discovery."
+    "I am a Ph.D. candidate in Pharmacy at East China Normal University, working on AI for science, protein and enzyme engineering, de novo protein design, and autonomous research systems. Previously, I earned my M.S. in Biology and Medicine at East China University of Science and Technology.",
+    "I share technical notes, reading records, and research ideas here. Feel free to reach out for discussion or collaboration."
   ],
   readings: [] as Reading[],
   publications: [

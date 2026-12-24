@@ -31,9 +31,54 @@ export function AboutView() {
   return (
     <div className="about-page">
       <section className="about-hero">
+        <div className="about-intro">
+          <h1>{displayName}</h1>
+          <p className="about-role">{t.role}</p>
+          <div className="about-prose">
+            {t.bio.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <div className="about-hero-footer">
+            <span className="portrait-location">{t.location}</span>
+            <span aria-hidden="true" className="about-meta-sep">·</span>
+            <nav
+              aria-label={lang === "zh" ? "联系方式" : "Contact links"}
+              className="about-contact-row"
+            >
+              {githubLink ? (
+                <a
+                  href={githubLink.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <GitHubIcon size={14} />
+                  <span>GitHub</span>
+                  <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.85} />
+                </a>
+              ) : null}
+              {scholarLink ? (
+                <a
+                  href={scholarLink.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <GoogleScholarIcon size={14} />
+                  <span>Google Scholar</span>
+                  <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.85} />
+                </a>
+              ) : null}
+              <a href={`mailto:${profile.email}`}>
+                <Mail aria-hidden="true" size={14} strokeWidth={1.85} />
+                <span>{profile.email}</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+
         <aside
           className="about-portrait-column"
-          aria-label={lang === "zh" ? "个人照片与联系方式" : "Profile portrait and contacts"}
+          aria-label={lang === "zh" ? "个人照片" : "Profile portrait"}
         >
           <div className="portrait-frame">
             <img
@@ -46,50 +91,7 @@ export function AboutView() {
               width={720}
             />
           </div>
-          <p className="portrait-location">{t.location}</p>
-          <nav
-            aria-label={lang === "zh" ? "联系方式" : "Contact links"}
-            className="about-contact-list"
-          >
-            {githubLink ? (
-              <a
-                href={githubLink.href}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <GitHubIcon size={14} />
-                <span>GitHub</span>
-                <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.85} />
-              </a>
-            ) : null}
-            {scholarLink ? (
-              <a
-                href={scholarLink.href}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <GoogleScholarIcon size={14} />
-                <span>Google Scholar</span>
-                <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.85} />
-              </a>
-            ) : null}
-            <a href={`mailto:${profile.email}`}>
-              <Mail aria-hidden="true" size={14} strokeWidth={1.85} />
-              <span>{profile.email}</span>
-            </a>
-          </nav>
         </aside>
-
-        <div className="about-intro">
-          <p className="eyebrow">{t.eyebrow}</p>
-          <h1>{displayName}</h1>
-          <p className="about-role">{t.role}</p>
-          <div className="about-prose">
-            {t.bio.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
       </section>
 
       <section className="about-block">

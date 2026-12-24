@@ -218,8 +218,8 @@ export const uiCopy = {
       location: "Shanghai · ECNU",
       role: "Protein Engineering, De Novo Design & AI for Science",
       bio: [
-        "I am a Ph.D. candidate in Pharmacy at East China Normal University working at the intersection of AI for science, protein and enzyme engineering, de novo protein design, and autonomous research systems. Previously, I earned my M.S. in Biology and Medicine at East China University of Science and Technology.",
-        "This site serves as my research notebook — an index of technical explainers, paper notes, publications, and workflows for scientific discovery."
+        "I am a Ph.D. candidate in Pharmacy at East China Normal University, working on AI for science, protein and enzyme engineering, de novo protein design, and autonomous research systems. Previously, I earned my M.S. in Biology and Medicine at East China University of Science and Technology.",
+        "I share technical notes, reading records, and research ideas here. Feel free to reach out for discussion or collaboration."
       ],
       researchEyebrow: "Focus",
       researchTitle: "Research",
@@ -408,8 +408,8 @@ export const uiCopy = {
       location: "上海 · 华东师范大学",
       role: "蛋白与酶工程、蛋白从头设计与 AI for Science",
       bio: [
-        "现为华东师范大学药学博士研究生，研究方向聚焦于 AI for Science、蛋白与酶工程、蛋白从头设计及自主科研智能体系统；此前于华东理工大学获生物与医药硕士学位。",
-        "这里是我的研究笔记本，用来整理技术解析、论文阅读记录、已发表论文以及面向科学发现的科研工作流。"
+        "现为华东师范大学药学博士在读，研究聚焦于 AI for Science、蛋白与酶工程、蛋白从头设计与自主科研智能体；此前于华东理工大学获生物与医药硕士学位。",
+        "平时在这里整理方法笔记、论文阅读与研究想法，欢迎交流或合作。"
       ],
       researchEyebrow: "方向",
       researchTitle: "研究领域",
