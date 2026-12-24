@@ -33,6 +33,7 @@ export function SiteHeader() {
       <div className="topbar">
         <Link aria-label="Home" className="brand-link" href="/">
           <BrandMark className="brand-logo" />
+          <span className="brand-wordmark">{profile.name}</span>
         </Link>
         <div className="header-actions">
           <nav aria-label="Main navigation" className="section-tabs">
@@ -57,8 +58,8 @@ export function SiteHeader() {
             title="Toggle color theme"
             type="button"
           >
-            <Sun aria-hidden="true" className="theme-icon-sun" size={18} strokeWidth={2.2} />
-            <Moon aria-hidden="true" className="theme-icon-moon" size={18} strokeWidth={2.2} />
+            <Sun aria-hidden="true" className="theme-icon-sun" size={16} strokeWidth={2} />
+            <Moon aria-hidden="true" className="theme-icon-moon" size={16} strokeWidth={2} />
           </button>
         </div>
       </div>
