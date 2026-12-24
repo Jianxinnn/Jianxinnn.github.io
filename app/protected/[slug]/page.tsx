@@ -1,15 +1,15 @@
 import "katex/dist/katex.min.css";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Lock } from "lucide-react";
 import { notFound } from "next/navigation";
+import {
+  ArticleEnhancer,
+  ArticleFooter,
+  ArticleHeader
+} from "@/components/article-chrome";
 import { BlogSectionNav } from "@/components/blog-section-nav";
-import { BlogSourceMark } from "@/components/blog-source-mark";
-import { BlogTags } from "@/components/blog-tags";
 import { ProtectedArticle } from "@/components/protected-article";
 import { ReadingProgress } from "@/components/reading-progress";
 import { getProtectedPost, protectedPosts } from "@/content/protected-posts";
-import { formatDate } from "@/lib/content";
 
 const placeholderSlug = "_placeholder";
 
@@ -61,17 +61,21 @@ export default async function ProtectedPostPage({ params }: ProtectedPostPagePro
 
   if (slug === placeholderSlug && !post) {
     return (
-      <article className="blog-article-page protected-article-page">
-        <header className="blog-article-header">
-          <Link className="back-link" href="/blog">
-            Blog
-          </Link>
-          <div className="blog-article-title-line">
-            <h1>Protected article</h1>
-            <span className="blog-badge">Protected</span>
+      <article className="article-page protected-article-page">
+        <div className="article-layout">
+          <div className="article-main">
+            <ArticleHeader
+              backHref="/blog"
+              backLabel="Blog"
+              badge="Protected"
+              date="2026-01-01"
+              isProtected
+              readingTime="Protected"
+              summary="No protected article is configured yet."
+              title="Protected article"
+            />
           </div>
-          <p>No protected article is configured yet.</p>
-        </header>
+        </div>
       </article>
     );
   }
@@ -81,39 +85,40 @@ export default async function ProtectedPostPage({ params }: ProtectedPostPagePro
   }
 
   const isNoteSection = post.section === "notes";
+  const backHref = isNoteSection ? "/notes" : "/blog";
+  const backLabel = isNoteSection ? "Notes" : "Blog";
 
   return (
     <>
       <ReadingProgress />
-      <article className={`blog-article-page protected-article-page protected-article-${post.slug}`}>
-        <header className="blog-article-header">
-          <Link className="back-link" href={isNoteSection ? "/notes" : "/blog"}>
-            {isNoteSection ? "Notes" : "Blog"}
-          </Link>
-          <div className="blog-article-title-line">
-            <h1>{post.title}</h1>
-            <span className="blog-badge">
-              <Lock aria-hidden="true" size={11} strokeWidth={2.2} />
-              {post.badge ?? "Protected"}
-            </span>
+      <ArticleEnhancer />
+      <article className={`article-page protected-article-page protected-article-${post.slug}`}>
+        <div className="article-layout">
+          <div className="article-main">
+            <ArticleHeader
+              backHref={backHref}
+              backLabel={backLabel}
+              badge={post.badge ?? "Protected"}
+              category={post.category ?? (isNoteSection ? "Research note" : undefined)}
+              date={post.date}
+              isProtected
+              linkedTags={!isNoteSection && post.listed !== false}
+              readingTime={post.readingTime}
+              source={post.source}
+              summary={post.summary}
+              tags={post.tags}
+              title={post.title}
+              updated={post.updated}
+            />
+            <ProtectedArticle post={post} />
+            <ArticleFooter
+              backHref={backHref}
+              backLabel={backLabel}
+              sourceNote={post.source?.note}
+            />
           </div>
-          <p>{post.summary}</p>
-          <div className="entry-meta">
-            <span>{post.readingTime}</span>
-            <span aria-hidden="true">·</span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.category ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{post.category}</span>
-              </>
-            ) : null}
-          </div>
-          <BlogSourceMark source={post.source} variant="article" />
-          <BlogTags linked={!isNoteSection && post.listed !== false} tags={post.tags} />
-        </header>
-        <ProtectedArticle post={post} />
-        <BlogSectionNav />
+          <BlogSectionNav />
+        </div>
       </article>
     </>
   );

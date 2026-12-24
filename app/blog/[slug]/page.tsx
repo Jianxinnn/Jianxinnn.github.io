@@ -1,15 +1,16 @@
 import "katex/dist/katex.min.css";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArticleEnhancer,
+  ArticleFooter,
+  ArticleHeader
+} from "@/components/article-chrome";
 import { BlogSectionNav } from "@/components/blog-section-nav";
-import { BlogSourceMark } from "@/components/blog-source-mark";
-import { BlogTags } from "@/components/blog-tags";
 import { ReadingProgress } from "@/components/reading-progress";
 import { blogPostContent } from "@/content/blog/content";
-import { blogPosts, getBlogPost } from "@/content/blog/posts";
+import { blogPosts, getBlogPost, sortBlogPosts } from "@/content/blog/posts";
 import { profile } from "@/content/profile";
-import { formatDate } from "@/lib/content";
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -74,14 +75,22 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = getBlogPost(slug);
-
   const Content = post ? blogPostContent[post.slug] : undefined;
 
   if (!post || post.sourceType !== "mdx" || !Content) {
     notFound();
   }
 
+  const orderedPublic = sortBlogPosts().filter((item) => item.sourceType !== "encrypted");
+  const currentIndex = orderedPublic.findIndex((item) => item.slug === post.slug);
+  const newerPost = currentIndex > 0 ? orderedPublic[currentIndex - 1] : undefined;
+  const olderPost =
+    currentIndex >= 0 && currentIndex < orderedPublic.length - 1
+      ? orderedPublic[currentIndex + 1]
+      : undefined;
+
   const articleClassName = [
+    "article-page",
     "blog-article-page",
     `blog-article-${post.slug}`,
     post.language === "bilingual" ? "is-bilingual-article" : undefined
@@ -115,42 +124,62 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <>
       <ReadingProgress />
+      <ArticleEnhancer />
       <script
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
         type="application/ld+json"
       />
       <article className={articleClassName}>
-        <header className="blog-article-header">
-          <Link className="back-link" href="/blog">
-            Blog
-          </Link>
-          <div className="blog-article-title-line">
-            <h1>{post.title}</h1>
-            {post.badge ? <span className="blog-badge">{post.badge}</span> : null}
+        <div className="article-layout">
+          <div className="article-main">
+            <ArticleHeader
+              backHref="/blog"
+              backLabel="Blog"
+              badge={post.badge}
+              category={post.category}
+              date={post.date}
+              readingTime={post.readingTime}
+              source={post.source}
+              summary={post.summary}
+              tags={post.tags}
+              title={post.title}
+              updated={post.updated}
+            />
+            <div
+              className="mdx-body"
+              data-pagefind-body={post.listed === false ? undefined : ""}
+              data-pagefind-filter={post.listed === false ? undefined : "section:blog"}
+            >
+              <Content />
+            </div>
+            <ArticleFooter
+              backHref="/blog"
+              backLabel="Blog"
+              next={
+                olderPost
+                  ? {
+                      date: olderPost.date,
+                      href: olderPost.href,
+                      isStaticHtml: olderPost.sourceType === "html",
+                      title: olderPost.title
+                    }
+                  : undefined
+              }
+              prev={
+                newerPost
+                  ? {
+                      date: newerPost.date,
+                      href: newerPost.href,
+                      isStaticHtml: newerPost.sourceType === "html",
+                      title: newerPost.title
+                    }
+                  : undefined
+              }
+              sourceNote={post.source?.note}
+            />
           </div>
-          <p>{post.summary}</p>
-          <div className="entry-meta">
-            <span>{post.readingTime}</span>
-            <span aria-hidden="true">·</span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.category ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{post.category}</span>
-              </>
-            ) : null}
-          </div>
-          <BlogSourceMark source={post.source} variant="article" />
-          <BlogTags tags={post.tags} />
-        </header>
-        <div
-          className="mdx-body"
-          data-pagefind-body={post.listed === false ? undefined : ""}
-          data-pagefind-filter={post.listed === false ? undefined : "section:blog"}
-        >
-          <Content />
+          <BlogSectionNav />
         </div>
-        <BlogSectionNav />
       </article>
     </>
   );

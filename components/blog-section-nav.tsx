@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUp, List, X } from "lucide-react";
 import type { MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -24,9 +25,9 @@ function slugifyHeading(value: string) {
 
 function getScrollOffset() {
   const headerHeight =
-    document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().height ?? 64;
+    document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().height ?? 60;
 
-  return headerHeight + 34;
+  return headerHeight + 28;
 }
 
 function scrollWindowTo(top: number, behavior: ScrollBehavior) {
@@ -51,9 +52,8 @@ export function BlogSectionNav({
 }: BlogSectionNavProps) {
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string>();
-  const [open, setOpen] = useState(false);
-  const panelRef = useRef<HTMLElement>(null);
-  const shellRef = useRef<HTMLElement>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const railListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const rebuild = () => {
@@ -65,15 +65,13 @@ export function BlogSectionNav({
       }
 
       const usedIds = new Set<string>();
-      const nextHeadings = Array.from(root.querySelectorAll("h1, h2, h3"))
+      const nextHeadings = Array.from(root.querySelectorAll("h2, h3"))
         .map((element) => {
-          // Skip headings inside hidden panels (e.g. inactive bilingual tab)
           if (element.closest("[hidden]")) {
             return undefined;
           }
 
           const text = element.textContent?.trim() ?? "";
-
           if (!text) {
             return undefined;
           }
@@ -114,7 +112,6 @@ export function BlogSectionNav({
     };
   }, [targetSelector]);
 
-  // Accurate active-heading tracking for both downward and upward scrolling
   useEffect(() => {
     if (!headings.length) {
       return;
@@ -125,7 +122,7 @@ export function BlogSectionNav({
     const syncActiveHeading = () => {
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
-        const anchorLine = Math.max(getScrollOffset() + 12, window.innerHeight * 0.28);
+        const anchorLine = Math.max(getScrollOffset() + 14, window.innerHeight * 0.24);
         let nextActiveId = headings[0]?.id;
 
         for (const heading of headings) {
@@ -158,42 +155,34 @@ export function BlogSectionNav({
   }, [headings]);
 
   useEffect(() => {
-    if (!open) {
+    if (!drawerOpen) {
       return;
     }
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-
-    const onPointerDown = (event: PointerEvent) => {
-      if (shellRef.current && !shellRef.current.contains(event.target as Node)) {
-        setOpen(false);
+        setDrawerOpen(false);
       }
     };
 
     document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
-
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, [open]);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [drawerOpen]);
 
   useEffect(() => {
-    const panel = panelRef.current;
-    const activeLink = panel?.querySelector<HTMLElement>('a[aria-current="location"]');
+    const container = railListRef.current;
+    const activeLink = container?.querySelector<HTMLElement>('a[aria-current="location"]');
 
-    if (!panel || !activeLink) {
+    if (!container || !activeLink) {
       return;
     }
 
-    panel.scrollTop =
-      activeLink.offsetTop - panel.clientHeight / 2 + activeLink.clientHeight / 2;
-  }, [activeId, headings.length]);
+    const top = activeLink.offsetTop;
+    const bottom = top + activeLink.offsetHeight;
+    if (top < container.scrollTop || bottom > container.scrollTop + container.clientHeight) {
+      container.scrollTop = Math.max(0, top - container.clientHeight / 2);
+    }
+  }, [activeId]);
 
   const handleHeadingClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) {
@@ -201,18 +190,13 @@ export function BlogSectionNav({
     }
 
     const target = document.getElementById(id);
-
     if (!target) {
       return;
     }
 
     event.preventDefault();
     setActiveId(id);
-
-    // On narrow screens close drawer after navigating so it does not cover text
-    if (window.innerWidth <= 900) {
-      setOpen(false);
-    }
+    setDrawerOpen(false);
 
     const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - getScrollOffset());
     const distance = Math.abs(window.scrollY - top);
@@ -227,42 +211,85 @@ export function BlogSectionNav({
   }
 
   const hasChinese = headings.some((heading) => /[\u3400-\u9fff]/.test(heading.text));
-  const headingLabel = title ?? (hasChinese ? "目录" : "Contents");
+  const headingLabel = title ?? (hasChinese ? "目录" : "On this page");
+
+  const renderLinks = () =>
+    headings.map((heading) => (
+      <a
+        aria-current={activeId === heading.id ? "location" : undefined}
+        className={`article-toc-link depth-${Math.min(heading.depth, 3)}`}
+        href={`#${heading.id}`}
+        key={heading.id}
+        onClick={(event) => handleHeadingClick(event, heading.id)}
+        title={heading.text}
+      >
+        {heading.text}
+      </a>
+    ));
 
   return (
-    <aside
-      className={`section-nav-shell${open ? " is-open" : ""}`}
-      aria-label="Article sections"
-      onBlur={(event) => {
-        if (!shellRef.current?.contains(event.relatedTarget as Node | null)) {
-          setOpen(false);
-        }
-      }}
-      onFocus={() => setOpen(true)}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      ref={shellRef}
-    >
-      <nav className="section-nav-panel" id="article-section-nav" ref={panelRef}>
-        <div className="section-nav-heading">
-          <p>{headingLabel}</p>
-          <span>{headings.length}</span>
-        </div>
-        {headings.map((heading) => (
-          <a
-            aria-label={heading.text}
-            aria-current={activeId === heading.id ? "location" : undefined}
-            className={`section-nav-depth-${Math.min(heading.depth, 3)}`}
-            href={`#${heading.id}`}
-            key={heading.id}
-            onClick={(event) => handleHeadingClick(event, heading.id)}
-            title={heading.text}
+    <>
+      {/* Desktop right sticky editorial outline */}
+      <aside aria-label="Article outline" className="article-toc-rail" data-pagefind-ignore>
+        <div className="article-toc-sticky">
+          <div className="article-toc-header">
+            <span>{headingLabel}</span>
+            <span className="article-toc-count">{headings.length}</span>
+          </div>
+          <nav className="article-toc-list" ref={railListRef}>
+            {renderLinks()}
+          </nav>
+          <button
+            className="article-toc-top"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            type="button"
           >
-            <span aria-hidden="true" className="section-nav-marker" />
-            <span className="section-nav-label">{heading.text}</span>
-          </a>
-        ))}
-      </nav>
-    </aside>
+            <ArrowUp aria-hidden="true" size={13} strokeWidth={2} />
+            <span>{hasChinese ? "回到顶部" : "Back to top"}</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Compact floating button + drawer for narrow screens & side-by-side bilingual mode */}
+      <button
+        aria-controls="article-toc-drawer"
+        aria-expanded={drawerOpen}
+        aria-label={headingLabel}
+        className="article-toc-fab"
+        data-pagefind-ignore
+        onClick={() => setDrawerOpen((value) => !value)}
+        type="button"
+      >
+        <List aria-hidden="true" size={15} strokeWidth={2.2} />
+        <span>{headingLabel}</span>
+      </button>
+
+      {drawerOpen ? (
+        <div
+          className="article-toc-backdrop"
+          data-pagefind-ignore
+          onClick={() => setDrawerOpen(false)}
+        >
+          <aside
+            aria-label="Article outline"
+            className="article-toc-drawer"
+            id="article-toc-drawer"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="article-toc-drawer-head">
+              <span>{headingLabel}</span>
+              <button
+                aria-label="Close outline"
+                onClick={() => setDrawerOpen(false)}
+                type="button"
+              >
+                <X aria-hidden="true" size={17} strokeWidth={2} />
+              </button>
+            </div>
+            <nav className="article-toc-drawer-list">{renderLinks()}</nav>
+          </aside>
+        </div>
+      ) : null}
+    </>
   );
 }

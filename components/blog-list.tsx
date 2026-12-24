@@ -77,6 +77,7 @@ export function BlogList({ posts, showImages = true }: BlogListProps) {
                   alt=""
                   className="blog-card-image"
                   height={214}
+                  priority={index < 4}
                   src={post.image}
                   width={320}
                 />
