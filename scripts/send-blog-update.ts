@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { blogPosts } from "../.generated/blog-posts";
 import { profile } from "../content/profile";
 import type { BlogPost } from "../content/blog/types";
@@ -9,6 +10,7 @@ import type { BlogPost } from "../content/blog/types";
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 const recordsPath = path.join(repoRoot, "data/mailings/blog-post-notifications.json");
 const buttondownEmailsUrl = "https://api.buttondown.com/v1/emails";
+const FETCH_TIMEOUT_MS = 20_000;
 
 type NotificationRecord = {
   contentSha256: string;
@@ -21,9 +23,14 @@ type NotificationRecord = {
 
 type NotificationRecords = Record<string, NotificationRecord>;
 
-function hasArg(name: string) {
-  return process.argv.includes(`--${name}`);
-}
+type ButtondownEmailItem = {
+  id?: string;
+  slug?: string;
+  status?: string;
+  metadata?: {
+    post_slug?: string;
+  };
+};
 
 function siteUrl() {
   return (process.env.SITE_URL || profile.newsletter.siteUrl).replace(/\/+$/, "");
@@ -49,8 +56,9 @@ function formatDate(value: string) {
   return new Intl.DateTimeFormat("en", {
     month: "long",
     day: "numeric",
-    year: "numeric"
-  }).format(new Date(value));
+    year: "numeric",
+    timeZone: "UTC"
+  }).format(new Date(`${value}T00:00:00Z`));
 }
 
 function renderEmailBody(post: BlogPost) {
@@ -108,13 +116,51 @@ async function writeRecords(records: NotificationRecords) {
   await fs.writeFile(recordsPath, `${JSON.stringify(records, null, 2)}\n`, "utf8");
 }
 
-async function createButtondownEmail(post: BlogPost, body: string, draft: boolean) {
-  const apiKey = process.env.BUTTONDOWN_API_KEY?.trim();
+async function fetchExistingButtondownSlugs(
+  apiKey: string
+): Promise<Map<string, ButtondownEmailItem>> {
+  const existing = new Map<string, ButtondownEmailItem>();
+  let nextUrl: string | null = `${buttondownEmailsUrl}?page_size=100`;
+  let pages = 0;
 
-  if (!apiKey) {
-    throw new Error("BUTTONDOWN_API_KEY is required to send blog update emails.");
+  while (nextUrl && pages < 10) {
+    const response = await fetch(nextUrl, {
+      headers: {
+        Authorization: `Token ${apiKey}`,
+        "User-Agent": "personal-profile/1.0"
+      },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+    });
+
+    if (!response.ok) {
+      throw new Error(`Buttondown list error ${response.status}: ${await response.text()}`);
+    }
+
+    const payload = (await response.json()) as {
+      next?: string | null;
+      results?: ButtondownEmailItem[];
+    };
+
+    for (const item of payload.results ?? []) {
+      const slug = item.metadata?.post_slug;
+      if (slug) {
+        existing.set(slug, item);
+      }
+    }
+
+    nextUrl = payload.next ?? null;
+    pages += 1;
   }
 
+  return existing;
+}
+
+async function createButtondownEmail(
+  apiKey: string,
+  post: BlogPost,
+  body: string,
+  draft: boolean
+) {
   const payload = {
     subject: `New post: ${post.title}`,
     body,
@@ -135,7 +181,8 @@ async function createButtondownEmail(post: BlogPost, body: string, draft: boolea
       "User-Agent": "personal-profile/1.0",
       ...(draft ? {} : { "X-Buttondown-Live-Dangerously": "true" })
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
   });
   const responseBody = await response.text();
 
@@ -147,17 +194,60 @@ async function createButtondownEmail(post: BlogPost, body: string, draft: boolea
 }
 
 async function main() {
-  const send = hasArg("send");
-  const draft = hasArg("draft");
+  const { values } = parseArgs({
+    args: process.argv.slice(2),
+    options: {
+      draft: { type: "boolean", default: false },
+      seed: { type: "boolean", default: false },
+      send: { type: "boolean", default: false },
+      slug: { type: "string" }
+    },
+    strict: false
+  });
+
+  const send = values.send === true;
+  const draft = values.draft === true;
+  const seed = values.seed === true;
+  const targetSlug = typeof values.slug === "string" ? values.slug.trim() : "";
+
   const records = await readRecords();
   const postsToNotify = blogPosts
     .filter(isNotifiablePost)
+    .filter((post) => (!targetSlug ? true : post.slug === targetSlug))
     .filter((post) => !records[post.slug])
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .sort((a, b) => new Date(`${a.date}T00:00:00Z`).getTime() - new Date(`${b.date}T00:00:00Z`).getTime());
 
   if (postsToNotify.length === 0) {
     console.log("No new public blog posts to notify.");
     return;
+  }
+
+  if (seed) {
+    for (const post of postsToNotify) {
+      const body = renderEmailBody(post);
+      records[post.slug] = {
+        contentSha256: contentHash(post, body),
+        notifiedAt: new Date().toISOString(),
+        postTitle: post.title,
+        provider: "manual",
+        status: "seeded"
+      };
+      console.log(`Seeded notification record for ${post.slug}`);
+    }
+    await writeRecords(records);
+    return;
+  }
+
+  let apiKey = "";
+  let remoteSlugs = new Map<string, ButtondownEmailItem>();
+
+  if (send) {
+    apiKey = process.env.BUTTONDOWN_API_KEY?.trim() ?? "";
+    if (!apiKey) {
+      throw new Error("BUTTONDOWN_API_KEY is required to send blog update emails.");
+    }
+    // Reconcile against remote Buttondown records first to prevent duplicate sends after push races
+    remoteSlugs = await fetchExistingButtondownSlugs(apiKey);
   }
 
   for (const post of postsToNotify) {
@@ -172,7 +262,24 @@ async function main() {
       continue;
     }
 
-    const result = await createButtondownEmail(post, body, draft);
+    const alreadySent = remoteSlugs.get(post.slug);
+    if (alreadySent) {
+      records[post.slug] = {
+        contentSha256: hash,
+        notifiedAt: new Date().toISOString(),
+        postTitle: post.title,
+        provider: "buttondown",
+        ...(alreadySent.id ? { providerMessageId: alreadySent.id } : {}),
+        status: alreadySent.status ?? "reconciled"
+      };
+      await writeRecords(records);
+      console.log(
+        `Skipped duplicate send for ${post.slug}; reconciled existing Buttondown email ${alreadySent.id ?? ""}`
+      );
+      continue;
+    }
+
+    const result = await createButtondownEmail(apiKey, post, body, draft);
     const status = String(result.status || (draft ? "draft" : "about_to_send"));
     const providerMessageId = String(result.id || result.slug || "");
 

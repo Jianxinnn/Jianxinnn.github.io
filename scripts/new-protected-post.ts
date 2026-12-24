@@ -2,6 +2,9 @@ import { randomBytes } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { allowedBlogCategories } from "../content/blog/categories";
+import type { BlogLanguage } from "../content/blog/types";
 import type { ProtectedPostRecord } from "../content/protected-posts";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -9,37 +12,7 @@ const privateRoot = path.join(repoRoot, "private");
 const privatePostsRoot = path.join(privateRoot, "protected-posts");
 const passwordRegistryPath = path.join(privateRoot, "protected-post-passwords.md");
 const metadataPath = path.join(repoRoot, "content/protected-posts.json");
-
-type Args = Record<string, string | boolean>;
-
-function parseArgs(argv: string[]) {
-  const args: Args = {};
-
-  for (let index = 0; index < argv.length; index += 1) {
-    const arg = argv[index];
-
-    if (!arg.startsWith("--")) {
-      continue;
-    }
-
-    const key = arg.slice(2);
-    const next = argv[index + 1];
-
-    if (!next || next.startsWith("--")) {
-      args[key] = true;
-    } else {
-      args[key] = next;
-      index += 1;
-    }
-  }
-
-  return args;
-}
-
-function getStringArg(args: Args, key: string) {
-  const value = args[key];
-  return typeof value === "string" ? value.trim() : "";
-}
+const allowedCategories = new Set<string>(allowedBlogCategories);
 
 function localDate() {
   const now = new Date();
@@ -60,12 +33,19 @@ function splitTags(value: string) {
     .filter(Boolean);
 }
 
+async function exists(filePath: string) {
+  try {
+    await fs.access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function ensurePasswordRegistry() {
   await fs.mkdir(privateRoot, { recursive: true });
 
-  try {
-    await fs.access(passwordRegistryPath);
-  } catch {
+  if (!(await exists(passwordRegistryPath))) {
     await fs.writeFile(
       passwordRegistryPath,
       [
@@ -123,35 +103,50 @@ async function createPlaintext(slug: string, title: string) {
   await fs.mkdir(privatePostsRoot, { recursive: true });
   const plaintextPath = path.join(privatePostsRoot, `${slug}.md`);
 
-  try {
-    await fs.access(plaintextPath);
+  if (await exists(plaintextPath)) {
     return { created: false, plaintextPath };
-  } catch {
-    await fs.writeFile(
-      plaintextPath,
-      [
-        `# ${title}`,
-        "",
-        "Write the protected article here.",
-        "",
-        "Keep sensitive assets inside this Markdown file or encrypt them separately.",
-        ""
-      ].join("\n"),
-      "utf8"
-    );
-
-    return { created: true, plaintextPath };
   }
+
+  await fs.writeFile(
+    plaintextPath,
+    [
+      `# ${title}`,
+      "",
+      "Write the protected article here.",
+      "",
+      "Keep sensitive assets inside this Markdown file or encrypt them separately.",
+      ""
+    ].join("\n"),
+    "utf8"
+  );
+
+  return { created: true, plaintextPath };
 }
 
 async function main() {
-  const args = parseArgs(process.argv.slice(2));
-  const slug = getStringArg(args, "slug");
-  const title = getStringArg(args, "title");
-  const summary = getStringArg(args, "summary");
-  const date = getStringArg(args, "date") || localDate();
-  const category = getStringArg(args, "category");
-  const tags = splitTags(getStringArg(args, "tags"));
+  const { values } = parseArgs({
+    args: process.argv.slice(2),
+    options: {
+      category: { type: "string" },
+      date: { type: "string" },
+      language: { type: "string" },
+      section: { type: "string", default: "blog" },
+      slug: { type: "string" },
+      summary: { type: "string" },
+      tags: { type: "string" },
+      title: { type: "string" }
+    },
+    strict: false
+  });
+
+  const slug = typeof values.slug === "string" ? values.slug.trim() : "";
+  const title = typeof values.title === "string" ? values.title.trim() : "";
+  const summary = typeof values.summary === "string" ? values.summary.trim() : "";
+  const date = (typeof values.date === "string" && values.date.trim()) || localDate();
+  const category = typeof values.category === "string" ? values.category.trim() : "";
+  const language = typeof values.language === "string" ? values.language.trim() : "";
+  const section = typeof values.section === "string" ? values.section.trim() : "blog";
+  const tags = splitTags(typeof values.tags === "string" ? values.tags : "");
 
   if (!slug || !title || !summary) {
     throw new Error(
@@ -160,6 +155,25 @@ async function main() {
   }
 
   validateSlug(slug);
+
+  if (section !== "blog" && section !== "notes") {
+    throw new Error('section must be "blog" or "notes".');
+  }
+  if (category && !allowedCategories.has(category)) {
+    throw new Error(
+      `Unknown category "${category}". Allowed: ${allowedBlogCategories.join(", ")}`
+    );
+  }
+  if (language && !["en", "zh", "bilingual"].includes(language)) {
+    throw new Error("language must be en, zh, or bilingual.");
+  }
+
+  if (
+    (await exists(path.join(repoRoot, "content/blog/posts", slug))) ||
+    (await exists(path.join(repoRoot, "content/notes", slug)))
+  ) {
+    throw new Error(`Slug "${slug}" already exists in public blog posts or notes.`);
+  }
 
   const { created, plaintextPath } = await createPlaintext(slug, title);
   const passwordAdded = await appendPassword(slug, plaintextPath);
@@ -173,7 +187,9 @@ async function main() {
       summary,
       date,
       readingTime: "Protected",
+      ...(section !== "blog" ? { section } : {}),
       ...(category ? { category } : {}),
+      ...(language ? { language: language as BlogLanguage } : {}),
       ...(tags.length ? { tags } : {})
     });
     await writeMetadata(records);
@@ -182,7 +198,7 @@ async function main() {
   console.log(`${created ? "Created" : "Found"} ${path.relative(repoRoot, plaintextPath)}`);
   console.log(`${passwordAdded ? "Added" : "Found"} password row in private/protected-post-passwords.md`);
   console.log(`${existing ? "Found" : "Added"} metadata in content/protected-posts.json`);
-  console.log("Run npm run protected:encrypt -- --slug " + slug + " after editing the plaintext.");
+  console.log(`Run npm run protected:encrypt -- --slug ${slug} after editing the plaintext.`);
 }
 
 main().catch((error) => {

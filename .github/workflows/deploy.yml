@@ -33,6 +33,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Typecheck and test
+        run: npm run typecheck && npm test
+
       - name: Build static site
         run: npm run build
 
@@ -91,4 +94,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Record blog email notifications"
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push failed (attempt $attempt); rebasing onto latest main..."
+            git pull --rebase --autostash origin main
+          done
+          exit 1

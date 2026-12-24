@@ -1,46 +1,59 @@
 # Personal Profile
 
-A publication-style personal profile site inspired by a Substack research publication layout.
+A publication-style personal research profile site (`jxtang.tech`) built with Next.js App Router static export and deployed on GitHub Pages.
 
 ## Structure
 
-- `app/` contains routes and page shells.
-- `components/` contains shared layout primitives.
-- `content/blog/posts/` contains one directory per blog post.
-- `.generated/` contains the generated blog index and MDX content map.
-- `scripts/` contains content generation and validation scripts.
-- `content/profile.ts` contains personal identity, links, and About copy.
-- `content/entries.ts` aggregates blog posts, projects, notes, talks, and publications.
-- `lib/content.ts` contains small helpers for sorting and grouping entries.
+- `app/` — routes, layouts, SEO endpoints (`sitemap.ts`, `robots.ts`), and custom `not-found.tsx`.
+- `components/` — shared UI, self-hosted KaTeX math blocks, Pagefind search, bilingual reader, and local AES-GCM protected reader.
+- `content/profile.ts` — identity, publications, experience, links, and readings.
+- `content/blog/posts/<slug>/` — one folder per blog post (`meta.ts` + `index.mdx` or standalone `public/blog/<slug>/index.html`).
+- `content/notes/` — short technical notes (`notes.ts` + `<slug>/index.mdx`).
+- `content/protected-posts.json` — public metadata for password-protected posts whose AES-GCM ciphertexts live under `public/protected/`.
+- `content/entries.ts` — unified index feeding Home and `/archive`.
+- `.generated/` — generated blog index, MDX map, and bilingual static HTML.
+- `scripts/` — content generators, validator, RSS builder, encryption pipeline, and Buttondown email notifier.
 
 ## Local Development
 
 ```bash
 npm install
-npm run content:generate
 npm run dev
 ```
 
-## GitHub Pages
-
-The project is configured for static export with `next build`. GitHub Actions builds the site, generates the Pagefind search index, and deploys the generated `out/` directory to GitHub Pages.
-
-## Update Content
-
-Edit `content/profile.ts` for identity and About sections. Add formal writing under `content/blog/posts/<slug>/` with a `meta.ts` file; generated metadata automatically appears on Home, Blog, Archive, tag pages, and search. Use `content/entries.ts` only for non-blog notes, projects, talks, or other archive items.
-
-See `content/blog/README.md` for the MDX, imported HTML, external post, source-filter, and bilingual long-post workflow.
-
-Quick start for a new blog post:
+To build and locally preview the static export (including Pagefind search):
 
 ```bash
-npm run blog:new -- --title="My New Post" --slug="my-new-post"
+npm run build
+npm run preview
+```
+
+## Content Workflows
+
+Create a new public blog post (allowed categories: `Technical explainers`, `Research systems`, `Build logs`, `Site notes`):
+
+```bash
+npm run blog:new -- --title "My New Post" --slug "my-new-post" --category "Technical explainers"
 npm run content:generate
 npm run content:validate
 ```
 
-For reposts or translations, scaffold the source metadata directly:
+Create and encrypt a protected post (plaintext & passwords stay inside git-ignored `private/`):
 
 ```bash
-npm run blog:new -- --title="My Translation" --slug="my-translation" --language="zh" --category="Paper notes" --source-status="translation"
+npm run protected:new -- --slug my-private-note --title "My Private Note" --summary "Short public summary" --section notes
+npm run protected:encrypt -- --slug my-private-note
 ```
+
+Run checks and tests:
+
+```bash
+npm run typecheck
+npm run content:validate
+npm test
+npm run build
+```
+
+## Deployment & Newsletter
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs `typecheck`, `test`, `build` (Next.js static export + unified Chinese/English Pagefind index + `public/rss.xml`), deploys `out/` to GitHub Pages, and idempotently notifies subscribers of newly published public posts via Buttondown.
