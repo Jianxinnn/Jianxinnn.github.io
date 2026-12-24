@@ -170,7 +170,7 @@
 
 /* Borderless 3-Column Selected Strip with Equal Column Widths & Centered Dividers */
 .current-panel {
-  padding: 18px 0 28px;
+  padding: 20px 0 44px;
 }
 
 .editorial-strip {
@@ -261,7 +261,7 @@
   grid-template-columns: minmax(0, 1fr) 264px;
   gap: 48px;
   align-items: start;
-  padding-top: 8px;
+  padding-top: 14px;
 }
 
 .recent-log {
@@ -338,7 +338,7 @@
   position: sticky;
   top: 84px;
   display: grid;
-  gap: 28px;
+  gap: 34px;
   min-width: 0;
 }
 
