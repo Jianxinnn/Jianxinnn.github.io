@@ -324,8 +324,8 @@ export const uiCopy = {
     },
     projects: {
       eyebrow: "Projects",
-      title: "Research & Software",
-      desc: "A curated index of research models, computational workflows, and software tools built along the way.",
+      title: "Selected work",
+      desc: "Software tools and research systems built alongside my academic work.",
       filters: {
         all: "All",
         research: "Research",
@@ -339,10 +339,13 @@ export const uiCopy = {
         "Standalone applications, utilities, and interactive tools built for everyday research.",
       statusLabels: {
         active: "Active",
+        live: "Live",
         published: "Published",
         "open-source": "Open Source",
+        internal: "Internal",
         "in-progress": "In Progress"
       } as Record<string, string>,
+      visitLabel: "Visit",
       emptyAll:
         "Research projects and software tools are currently being organized and will be listed here soon.",
       emptyResearch: "Research projects will be listed here soon.",
@@ -539,8 +542,8 @@ export const uiCopy = {
     },
     projects: {
       eyebrow: "项目",
-      title: "科研项目与软件应用",
-      desc: "集中整理做过的科研模型、计算流程与自研软件工具，按科研与软件两类区分展示。",
+      title: "项目作品",
+      desc: "科研之外独立设计与开发的软件工具与系统，持续打磨更新。",
       filters: {
         all: "全部",
         research: "科研项目",
@@ -552,10 +555,13 @@ export const uiCopy = {
       softwareSubtitle: "面向日常科研与工程实践开发的应用、平台与效率工具。",
       statusLabels: {
         active: "维护中",
+        live: "在线运行",
         published: "已发表",
         "open-source": "已开源",
+        internal: "内部部署",
         "in-progress": "进行中"
       } as Record<string, string>,
+      visitLabel: "访问站点",
       emptyAll: "科研项目与软件应用清单正在整理中，后续会陆续补充发布。",
       emptyResearch: "科研项目列表正在整理中。",
       emptySoftware: "软件应用列表正在整理中。"
