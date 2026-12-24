@@ -25,12 +25,12 @@ export type Publication = {
 export const profile = {
   name: "Jianxin Tang",
   siteTitle: "Jianxin Tang",
-  headerTagline: "AI for Science · Protein Design",
+  headerTagline: "AI for Science · Research Notebook",
   shortRole: "AI for Science / Protein Design",
   role: "AI for Science, Protein Engineering & Research Systems",
   location: "Shanghai",
   intro:
-    "Ph.D. candidate working at the intersection of AI for science, computational biology, and protein design — building research tools, biological data workflows, and technical notes.",
+    "Ph.D. candidate in computational biology and protein design. Writing notes on generative models and scientific AI.",
   email: "jstangjianxin@163.com",
   newsletter: {
     buttondownUsername: "ecnu_enzyme",

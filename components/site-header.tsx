@@ -33,7 +33,6 @@ export function SiteHeader() {
       <div className="topbar">
         <Link aria-label="Home" className="brand-link" href="/">
           <BrandMark className="brand-logo" />
-          <span className="brand-wordmark">{profile.name}</span>
         </Link>
         <div className="header-actions">
           <nav aria-label="Main navigation" className="section-tabs">

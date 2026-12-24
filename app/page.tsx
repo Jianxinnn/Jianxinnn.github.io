@@ -1,6 +1,7 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, Rss } from "lucide-react";
 import Link from "next/link";
 import { BlogPostImage } from "@/components/blog-post-image";
+import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
 import { EntryList } from "@/components/entry-list";
 import { SmartLink } from "@/components/smart-link";
 import { entries } from "@/content/entries";
@@ -16,6 +17,8 @@ export default function HomePage() {
   const history = allEntries.filter((entry) => !currentWorkSlugs.has(entry.slug));
   const newsletterAction = `https://buttondown.com/api/emails/embed-subscribe/${profile.newsletter.buttondownUsername}`;
   const siteUrl = profile.newsletter.siteUrl.replace(/\/+$/, "");
+  const githubLink = profile.links.find((link) => link.label === "GitHub");
+  const scholarLink = profile.links.find((link) => link.label === "Google Scholar");
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -34,44 +37,42 @@ export default function HomePage() {
       />
 
       <section className="home-masthead">
-        <div className="home-masthead-main">
-          <div className="home-masthead-copy">
-            <p className="home-kicker">{profile.headerTagline}</p>
-            <h1>{profile.name}</h1>
-            <p className="home-intro">{profile.intro}</p>
-            <div className="home-quick-links">
-              <Link className="quick-pill quick-pill-primary" href="/about">
-                About &amp; Publications
-              </Link>
-              {profile.links.map((link) => (
-                <a
-                  className="quick-pill"
-                  href={link.href}
-                  key={link.label}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {link.label}
-                  <ArrowUpRight aria-hidden="true" size={13} strokeWidth={2} />
-                </a>
-              ))}
-              <a className="quick-pill" href="/rss.xml">
-                RSS
+        <div className="home-masthead-copy">
+          <p className="home-kicker">{profile.headerTagline}</p>
+          <h1>{profile.name}</h1>
+          <p className="home-intro">{profile.intro}</p>
+          <div className="home-quick-links">
+            <Link className="quick-pill quick-pill-primary" href="/about">
+              <span>About &amp; Publications</span>
+              <ArrowRight aria-hidden="true" size={14} strokeWidth={2} />
+            </Link>
+            {githubLink ? (
+              <a
+                className="quick-pill"
+                href={githubLink.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <GitHubIcon size={15} />
+                <span>GitHub</span>
               </a>
-            </div>
+            ) : null}
+            {scholarLink ? (
+              <a
+                className="quick-pill"
+                href={scholarLink.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <GoogleScholarIcon size={15} />
+                <span>Google Scholar</span>
+              </a>
+            ) : null}
+            <a className="quick-pill" href="/rss.xml">
+              <Rss aria-hidden="true" size={14} strokeWidth={2.1} />
+              <span>RSS</span>
+            </a>
           </div>
-
-          <Link aria-label={`About ${profile.name}`} className="home-portrait-link" href="/about">
-            <img
-              alt={profile.name}
-              className="home-portrait"
-              decoding="async"
-              fetchPriority="high"
-              height={180}
-              src={profile.assets.avatar}
-              width={148}
-            />
-          </Link>
         </div>
       </section>
 

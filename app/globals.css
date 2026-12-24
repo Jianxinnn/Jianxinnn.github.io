@@ -217,14 +217,6 @@ main,
   border-radius: 7px;
 }
 
-.brand-wordmark {
-  font-family: var(--serif-font);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-}
-
 .header-actions {
   display: flex;
   align-items: center;
@@ -380,41 +372,12 @@ main,
 }
 
 .home-masthead {
-  padding: 12px 0 46px;
+  padding: 16px 0 42px;
   border-bottom: 1px solid var(--line);
 }
 
-.home-masthead-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 152px;
-  gap: 44px;
-  align-items: center;
-}
-
-.home-portrait-link {
-  display: block;
-  justify-self: end;
-  width: 152px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  background: var(--soft);
-  box-shadow: var(--shadow-portrait);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.home-portrait-link:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.home-portrait {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  height: auto;
-  object-fit: cover;
-  object-position: 50% 18%;
+.home-masthead-copy {
+  max-width: 680px;
 }
 
 .home-masthead-copy {
@@ -458,9 +421,9 @@ main,
 .quick-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 34px;
-  padding: 0 13px;
+  gap: 7px;
+  height: 35px;
+  padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
@@ -3439,19 +3402,6 @@ main,
 }
 
 @media (max-width: 760px) {
-  .brand-wordmark {
-    display: none;
-  }
-
-  .home-masthead-main {
-    grid-template-columns: minmax(0, 1fr) 116px;
-    gap: 24px;
-  }
-
-  .home-portrait-link {
-    width: 116px;
-  }
-
   .about-hero {
     grid-template-columns: 180px minmax(0, 1fr);
     gap: 28px;
@@ -3518,23 +3468,7 @@ main,
   }
 
   .home-masthead {
-    padding: 4px 0 32px;
-  }
-
-  .home-masthead-main {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .home-portrait-link {
-    order: -1;
-    justify-self: start;
-    width: 84px;
-    border-radius: 14px;
-  }
-
-  .home-portrait {
-    aspect-ratio: 1 / 1;
+    padding: 8px 0 32px;
   }
 
   .current-heading {
