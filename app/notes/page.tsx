@@ -48,8 +48,8 @@ export default function NotesPage() {
         <p className="eyebrow">Notes</p>
         <h1>Research notes</h1>
         <p>
-          Short entries for formulas, small derivations, design observations, and
-          research workflow fragments that do not need a full essay.
+          Concise notes on mathematical derivations, paper takeaways, and
+          scientific software workflows.
         </p>
       </header>
       <EntryList entries={noteEntries} showImages={false} />

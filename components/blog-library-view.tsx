@@ -37,7 +37,7 @@ export function BlogLibraryView({
           <p className="eyebrow">Blog</p>
           <h1>
             {currentPage === 1
-              ? "Writing, explainers, and research systems"
+              ? "Technical explainers, notes & translations"
               : `Writing archive · Page ${currentPage}`}
           </h1>
         </div>

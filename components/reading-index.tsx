@@ -6,7 +6,11 @@ type ReadingIndexProps = {
 
 export function ReadingIndex({ readings }: ReadingIndexProps) {
   if (!readings.length) {
-    return <p className="empty-state">No readings yet.</p>;
+    return (
+      <p className="empty-state">
+        Curated papers and structured reading notes will be collected here.
+      </p>
+    );
   }
 
   return (

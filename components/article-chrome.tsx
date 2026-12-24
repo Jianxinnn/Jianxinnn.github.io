@@ -128,7 +128,11 @@ export function ArticleHeader({
             src={profile.assets.avatar}
             width={28}
           />
-          <span>{profile.name}</span>
+          <span>
+            {source?.status === "translation"
+              ? `${profile.name} (译)`
+              : profile.name}
+          </span>
         </Link>
         <span aria-hidden="true" className="article-dot">·</span>
         <time dateTime={date}>{formatDate(date)}</time>

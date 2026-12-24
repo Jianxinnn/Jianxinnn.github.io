@@ -25,12 +25,12 @@ export type Publication = {
 export const profile = {
   name: "Jianxin Tang",
   siteTitle: "Jianxin Tang",
-  headerTagline: "AI4S · Research Tools",
-  shortRole: "AI4S / Research Systems",
-  role: "AI for science, agent workflows, and research software",
+  headerTagline: "AI for Science · Protein Design",
+  shortRole: "AI for Science / Protein Design",
+  role: "AI for Science, Protein Engineering & Research Systems",
   location: "Shanghai",
   intro:
-    "I build research-facing AI systems for scientific reading, biological data workflows, molecular visualization, and structured knowledge production.",
+    "Ph.D. candidate working at the intersection of AI for science, computational biology, and protein design — building research tools, biological data workflows, and technical notes.",
   email: "jstangjianxin@163.com",
   newsletter: {
     buttondownUsername: "ecnu_enzyme",
@@ -55,8 +55,8 @@ export const profile = {
     }
   ],
   bio: [
-    "I work at the intersection of AI for science, computational biology, and protein design. I am currently a PhD student at East China Normal University, with prior master's training in computational chemistry at East China University of Science and Technology.",
-    "I use this site as a compact research index for writing, paper notes, tool-building, and selected work around scientific AI systems."
+    "I am a Ph.D. candidate at East China Normal University working at the intersection of AI for science, computational biology, and protein design. Previously, I earned my M.S. in computational chemistry at East China University of Science and Technology.",
+    "This site serves as my research notebook — an index of technical explainers, paper notes, publications, and software workflows for scientific discovery."
   ],
   readings: [] as Reading[],
   publications: [
@@ -127,25 +127,25 @@ export const profile = {
   ] satisfies Publication[],
   experience: [
     {
-      role: "Doctoral research",
+      role: "Ph.D. Candidate, Computational Biology",
       place: "East China Normal University",
-      period: "2023 - Present",
+      period: "2023 – Present",
       description:
-        "Working on computational biology, protein design, and protein engineering."
+        "Researching generative models for protein design, protein engineering, and AI-driven biological discovery."
     },
     {
-      role: "Master's research",
+      role: "M.S. in Computational Chemistry",
       place: "East China University of Science and Technology",
-      period: "2020 - 2023",
+      period: "2020 – 2023",
       description:
-        "Focused on computational chemistry and molecular modeling-oriented research."
+        "Conducted research in computational chemistry, molecular modeling, and structure-based drug discovery."
     },
     {
-      role: "Industry internships",
-      place: "BASF / Sinovation Ventures",
-      period: "2021 - 2023",
+      role: "Research & Data Internships",
+      place: "BASF · Sinovation Ventures",
+      period: "2021 – 2023",
       description:
-        "Completed applied research and data-oriented internships."
+        "Worked on applied machine learning and scientific data analysis across industrial chemistry and technology research."
     }
   ]
 };

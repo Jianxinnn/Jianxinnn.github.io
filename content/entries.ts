@@ -85,9 +85,9 @@ const readingEntries: Entry[] = profile.readings.map((reading) => ({
 const standaloneEntries: Entry[] = [
   {
     slug: "scientific-figure-pipeline",
-    title: "Scientific figure pipeline",
+    title: "Scientific Figure Pipeline",
     summary:
-      "A workflow for turning papers, diagrams, and code outputs into publication-grade figures while preserving source traceability.",
+      "A reproducible workflow for turning papers, diagrams, and code outputs into publication-grade figures with full source traceability.",
     date: "2026-05-28",
     type: "project",
     collaborators: "AI tooling",
@@ -95,9 +95,9 @@ const standaloneEntries: Entry[] = [
   },
   {
     slug: "molecular-visualization-stack",
-    title: "Molecular visualization stack",
+    title: "Molecular Visualization Stack",
     summary:
-      "A practical stack for producing protein structure imagery and annotated scientific visuals from local data and public repositories.",
+      "A practical toolchain for generating annotated protein structure imagery and scientific visuals from local and public repositories.",
     date: "2025-11-16",
     type: "project",
     collaborators: "Life-science AI"

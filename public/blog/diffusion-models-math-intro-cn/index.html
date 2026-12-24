@@ -43,53 +43,55 @@
     a { color: inherit; }
 
     .progress-bar { position: fixed; inset: 0 auto auto 0; z-index: 60; width: calc(var(--progress, 0) * 100%); height: 3px; background: var(--article-link); }
-    .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: var(--bg); }
-    .topbar { display: flex; align-items: center; justify-content: space-between; width: min(1180px, calc(100vw - 48px)); min-height: 64px; margin: 0 auto; gap: 12px; }
-    .brand-link { display: inline-flex; align-items: center; }
-    .brand-link img { display: block; width: 38px; height: 38px; }
-    .nav-links { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; justify-content: flex-end; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; width: min(1080px, calc(100vw - 40px)); height: 60px; margin: 0 auto; gap: 16px; }
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; flex: 0 0 auto; }
+    .brand-link img { display: block; width: 30px; height: 30px; border-radius: 7px; }
+    .brand-wordmark { font-family: Georgia, "Songti SC", serif; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+    .nav-links { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; justify-content: flex-end; gap: 2px; overflow-x: auto; scrollbar-width: none; }
     .nav-links::-webkit-scrollbar { display: none; }
-    .nav-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 7px; color: var(--text); font-size: 14px; font-weight: 700; text-decoration: none; }
-    .nav-links a[aria-current="page"] { background: var(--soft); }
-    .theme-toggle { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--accent); cursor: pointer; }
-    .theme-toggle:hover { border-color: var(--accent); }
+    .nav-links a { display: inline-flex; align-items: center; height: 32px; padding: 0 11px; border-radius: 999px; color: var(--muted); font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a[aria-current="page"] { background: var(--soft); color: var(--text); }
+    .theme-toggle { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--article-ink-soft); cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
     .theme-icon-sun { display: none; }
     [data-theme="dark"] .theme-icon-sun { display: block; }
     [data-theme="dark"] .theme-icon-moon { display: none; }
 
-    .reader-shell { width: min(1180px, calc(100vw - 48px)); margin: 0 auto; padding: 70px 0 96px; font-family: var(--article-font); }
-    .reader-hero { display: grid; gap: 14px; width: min(740px, 100%); margin: 0 auto 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
-    .eyebrow { margin: 0; color: var(--article-link); font-family: var(--mono-font); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-    .reader-hero h1 { margin: 0; color: var(--text); font-family: var(--article-heading-font); font-size: clamp(30px, 3.8vw, 40px); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }
-    .reader-summary { max-width: 720px; margin: 0; color: var(--article-ink-soft); font-size: 17px; font-weight: 400; line-height: 1.7; }
-    .reader-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-family: var(--mono-font); font-size: 12px; font-weight: 500; }
-    .reader-source { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); font-size: 13px; }
+    .reader-shell { width: min(1060px, calc(100vw - 40px)); margin: 0 auto; padding: 40px 0 96px; font-family: var(--article-font); }
+    .reader-hero { display: grid; gap: 15px; width: 100%; margin: 0 0 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .eyebrow { margin: 0; color: var(--muted); font-family: var(--mono-font); font-size: 11.5px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+    .reader-hero h1 { margin: 2px 0 0; color: var(--text); font-family: var(--article-heading-font); font-size: clamp(28px, 3.6vw, 38px); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }
+    .reader-summary { margin: 0; color: var(--article-ink-soft); font-size: 17px; font-weight: 400; line-height: 1.7; }
+    .reader-source { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--muted); font-size: 13px; }
     .reader-source > * { min-width: 0; }
     .reader-source a { color: var(--article-link); font-weight: 600; overflow-wrap: anywhere; text-underline-offset: 0.16em; }
     .reader-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .reader-tags a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 600; text-decoration: none; }
+    .reader-tags a { display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 11.5px; font-weight: 600; text-decoration: none; }
     .reader-tags a:hover { border-color: var(--accent); color: var(--accent); }
 
-    .reader-layout { display: grid; grid-template-columns: minmax(0, 740px) 224px; justify-content: center; gap: 52px; align-items: start; }
-    .reader-outline { order: 2; position: sticky; top: 88px; max-height: calc(100vh - 120px); overflow: auto; padding: 4px 0 18px; }
+    .reader-layout { display: grid; grid-template-columns: minmax(0, 740px) 224px; justify-content: center; gap: 56px; align-items: start; }
+    .reader-outline { order: 2; align-self: stretch; }
+    .reader-outline-sticky { position: sticky; top: 88px; }
     .reader-outline h2 { margin: 0 0 12px; color: var(--muted); font-family: var(--mono-font); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-    .reader-outline nav { display: grid; gap: 2px; border-left: 1px solid var(--line); }
-    .reader-outline a { display: block; padding: 5px 10px 5px 12px; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); font-size: 12.5px; line-height: 1.45; text-decoration: none; }
+    .reader-outline nav { display: grid; gap: 2px; max-height: calc(100vh - 180px); overflow-y: auto; border-left: 1px solid var(--line); scrollbar-width: thin; }
+    .reader-outline a { display: block; padding: 5px 8px 5px 12px; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); font-size: 12.5px; line-height: 1.45; text-decoration: none; }
     .reader-outline a.depth-3 { padding-left: 22px; font-size: 12px; }
     .reader-outline a:hover, .reader-outline a.is-active { border-left-color: var(--accent); color: var(--text); font-weight: 600; }
 
-    .reader-main { order: 1; min-width: 0; }
-    .reader-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin: 0 0 12px; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
-    .reader-toolbar a, .reader-toolbar button { display: inline-flex; flex: 0 0 auto; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .reader-main { order: 1; min-width: 0; width: 100%; }
+    .reader-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin: 0 0 22px; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+    .reader-toolbar a, .reader-toolbar button { display: inline-flex; flex: 0 0 auto; align-items: center; min-height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); font: inherit; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; }
     .reader-toolbar a:hover, .reader-toolbar button:hover { border-color: var(--accent); color: var(--accent); }
-    .reader-breadcrumb { display: flex; align-items: center; gap: 8px; }
-    .reader-back { color: var(--article-link); font-family: var(--mono-font); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; text-transform: uppercase; }
+    .reader-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .reader-back { color: var(--article-link); font-family: var(--mono-font); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; text-transform: uppercase; }
     .reader-back:hover { text-decoration: underline; text-underline-offset: 4px; }
     .reader-byline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-family: var(--mono-font); font-size: 12px; }
     .reader-author { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-family: var(--body-font); font-size: 13.5px; font-weight: 600; text-decoration: none; }
     .reader-author img { display: block; width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--line); object-fit: cover; object-position: 50% 18%; }
 
-    .paper-body { width: min(740px, 100%); margin: 0 auto; padding-top: 8px; counter-reset: section; }
+    .paper-body { width: 100%; margin: 0; padding-top: 4px; counter-reset: section; }
     .paper-body > h1:first-child { display: none; }
     .paper-body h1, .paper-body h2, .paper-body h3, .paper-body h4 { color: var(--text); font-family: var(--article-heading-font); letter-spacing: -0.02em; scroll-margin-top: 108px; }
     .paper-body h1 { margin: 52px 0 18px; font-size: 30px; font-weight: 700; line-height: 1.25; }
@@ -112,31 +114,30 @@
     .paper-body > * { content-visibility: auto; contain-intrinsic-size: auto 180px; }
     .paper-body > h1, .paper-body > h2, .paper-body > h3, .paper-body > h4 { content-visibility: visible; }
 
-    .reader-footer { width: min(1180px, calc(100vw - 48px)); margin: 0 auto; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .reader-footer { width: min(1060px, calc(100vw - 40px)); margin: 0 auto; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono-font); font-size: 12px; }
     .reader-footer a { color: var(--text); text-underline-offset: 0.16em; }
 
-    @media (max-width: 980px) {
-      .reader-layout { grid-template-columns: 1fr; }
+    @media (max-width: 1080px) {
+      .reader-layout { grid-template-columns: minmax(0, 740px); }
       .reader-outline { display: none; }
-      .reader-toolbar { justify-content: flex-start; }
-      .reader-shell { padding-top: 48px; }
+      .reader-shell { padding-top: 32px; }
     }
 
-    @media (max-width: 620px) {
-      .topbar, .reader-shell, .reader-footer { width: min(100vw - 28px, 100%); }
-      .topbar { min-height: 58px; justify-content: flex-start; gap: 14px; }
-      .brand-link img { width: 32px; height: 32px; }
-      .nav-links { flex-wrap: wrap; justify-content: flex-start; gap: 2px; overflow: visible; }
-      .nav-links a { min-height: 32px; padding: 0 8px; font-size: 12px; }
-      .reader-source { display: block; }
-      .reader-source span[aria-hidden="true"] { display: none; }
-      .reader-source a { display: block; max-width: 100%; margin-top: 6px; }
-      .reader-hero h1 { font-size: 36px; }
-      .reader-summary { font-size: 16px; }
-      .paper-body h2 { font-size: 25px; }
-      .paper-body h3 { font-size: 20px; }
+    @media (max-width: 760px) {
+      .brand-wordmark { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar, .reader-shell, .reader-footer { width: calc(100vw - 28px); }
+      .topbar { height: 56px; gap: 8px; }
+      .brand-link img { width: 28px; height: 28px; }
+      .nav-links a { height: 30px; padding: 0 8px; font-size: 12.5px; }
+      .theme-toggle { width: 30px; height: 30px; }
+      .reader-hero h1 { font-size: 28px; }
+      .reader-summary { font-size: 15.5px; }
+      .paper-body h2 { font-size: 22px; }
+      .paper-body h3 { font-size: 17.5px; }
       .paper-body p, .paper-body li { font-size: 16px; line-height: 1.78; }
-      .reader-toolbar { top: 58px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -197,7 +198,7 @@
   <div class="progress-bar" aria-hidden="true"></div>
   <header class="site-header">
     <div class="topbar">
-      <a class="brand-link" href="/" aria-label="Home"><img src="/assets/brand/brand-mark.svg" alt=""></a>
+      <a class="brand-link" href="/" aria-label="Home"><img src="/assets/brand/brand-mark.svg" alt=""><span class="brand-wordmark">Jianxin Tang</span></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="/blog/" aria-current="page">Blog</a>
@@ -212,34 +213,30 @@
     </div>
   </header>
   <main class="reader-shell">
-    <header class="reader-hero">
-      <div class="reader-breadcrumb">
-        <a class="reader-back" href="/blog/">← Blog</a>
-        <span aria-hidden="true" style="color:var(--muted)">/</span>
-        <span class="eyebrow">Technical explainers</span>
-      </div>
-      <h1>扩散模型的数学导论</h1>
-      <p class="reader-summary">Jianfeng Lu 关于扩散模型数学基础的中文网页稿，按采样视角串联朗之万动力学、score-based diffusion、离散化误差、离散扩散和推理时控制。</p>
-      <div class="reader-byline">
-        <a class="reader-author" href="/about/"><img src="/assets/brand/jianxin-tang.webp" alt="Jianxin Tang" width="26" height="26"><span>Jianxin Tang</span></a>
-        <span aria-hidden="true">·</span>
-        <time datetime="2026-07-06">Jul 6, 2026</time>
-        <span aria-hidden="true">·</span>
-        <span>63 pages</span>
-      </div>
-      <div class="reader-source"><span>转载 / 翻译</span><span aria-hidden="true">·</span><a href="https://arxiv.org/abs/2607.01693" rel="noopener noreferrer" target="_blank">Original: A Mathematical Introduction to Diffusion Models</a></div>
-      <div class="reader-tags"><a href="/blog/tags/diffusion-models/">diffusion models</a><a href="/blog/tags/flow-matching/">flow matching</a></div>
-    </header>
     <div class="reader-layout">
-      <aside class="reader-outline" aria-label="Article outline">
-        <h2>目录</h2>
-        <nav id="reader-outline-nav"></nav>
-      </aside>
       <div class="reader-main">
+        <header class="reader-hero">
+          <div class="reader-breadcrumb">
+            <a class="reader-back" href="/blog/">← Blog</a>
+            <span aria-hidden="true" style="color:var(--muted)">/</span>
+            <span class="eyebrow">Technical explainers</span>
+          </div>
+          <h1>扩散模型的数学导论</h1>
+          <p class="reader-summary">Jianfeng Lu 关于扩散模型数学基础的中文网页稿，按采样视角串联朗之万动力学、score-based diffusion、离散化误差、离散扩散和推理时控制。</p>
+          <div class="reader-byline">
+            <a class="reader-author" href="/about/"><img src="/assets/brand/jianxin-tang.webp" alt="Jianxin Tang" width="26" height="26"><span>Jianxin Tang (译)</span></a>
+            <span aria-hidden="true">·</span>
+            <time datetime="2026-07-06">Jul 6, 2026</time>
+            <span aria-hidden="true">·</span>
+            <span>63 pages</span>
+          </div>
+          <div class="reader-source"><span>转载 / 翻译</span><span aria-hidden="true">·</span><a href="https://arxiv.org/abs/2607.01693" rel="noopener noreferrer" target="_blank">Original: A Mathematical Introduction to Diffusion Models</a></div>
+          <div class="reader-tags"><a href="/blog/tags/diffusion-models/">diffusion models</a><a href="/blog/tags/flow-matching/">flow matching</a></div>
+        </header>
         <nav class="reader-toolbar" aria-label="Document actions">
           <a href="/assets/blog/diffusion-models-math-intro-cn/full.pdf">PDF</a>
           <a href="/assets/blog/diffusion-models-math-intro-cn/full.pdf" download>Download PDF</a>
-          <a href="https://arxiv.org/abs/2607.01693">arXiv</a>
+          <a href="https://arxiv.org/abs/2607.01693" rel="noopener noreferrer" target="_blank">arXiv</a>
           <button type="button" id="copy-link-button">Copy link</button>
         </nav>
         <article class="paper-body" data-pagefind-body data-pagefind-filter="section:blog">
@@ -5565,6 +5562,12 @@ $p_t(x)$ 得到。</p>
 52. L. Wu, B. L. Trippe, C. A. Naesseth, D. M. Blei, and J. P. Cunningham. Practical and asymptotically exact conditional sampling in diffusion models. In Advances in Neural Information Processing Systems 36 , 2023. <a href="https://arxiv.org/abs/2306.17775">arXiv:2306.17775</a> .</p>
         </article>
       </div>
+      <aside class="reader-outline" aria-label="Article outline">
+        <div class="reader-outline-sticky">
+          <h2>目录</h2>
+          <nav id="reader-outline-nav"></nav>
+        </div>
+      </aside>
     </div>
   </main>
   <footer class="reader-footer">© 2026 Jianxin Tang · <a href="/blog/">Back to blog</a></footer>
@@ -5603,9 +5606,12 @@ $p_t(x)$ 得到。</p>
       }, { rootMargin: '-18% 0px -70% 0px', threshold: [0, 1] });
       headings.forEach((heading) => observer.observe(heading));
 
-      document.getElementById('copy-link-button')?.addEventListener('click', async () => {
+      const copyButton = document.getElementById('copy-link-button');
+      copyButton?.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(location.href);
+          copyButton.textContent = 'Copied';
+          setTimeout(() => { copyButton.textContent = 'Copy link'; }, 1600);
         } catch {}
       });
     })();

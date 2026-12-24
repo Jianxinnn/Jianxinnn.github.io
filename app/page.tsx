@@ -35,17 +35,6 @@ export default function HomePage() {
 
       <section className="home-masthead">
         <div className="home-masthead-main">
-          <Link aria-label={`About ${profile.name}`} className="home-avatar-link" href="/about">
-            <img
-              alt={profile.name}
-              className="home-avatar"
-              decoding="async"
-              fetchPriority="high"
-              height={76}
-              src={profile.assets.avatar}
-              width={76}
-            />
-          </Link>
           <div className="home-masthead-copy">
             <p className="home-kicker">{profile.headerTagline}</p>
             <h1>{profile.name}</h1>
@@ -71,17 +60,29 @@ export default function HomePage() {
               </a>
             </div>
           </div>
+
+          <Link aria-label={`About ${profile.name}`} className="home-portrait-link" href="/about">
+            <img
+              alt={profile.name}
+              className="home-portrait"
+              decoding="async"
+              fetchPriority="high"
+              height={180}
+              src={profile.assets.avatar}
+              width={148}
+            />
+          </Link>
         </div>
       </section>
 
       <section className="current-panel" aria-labelledby="current-work-heading">
         <div className="current-heading">
           <div>
-            <p className="eyebrow">Current index</p>
-            <h2 id="current-work-heading">Latest writing, notes &amp; readings</h2>
+            <p className="eyebrow">Selected</p>
+            <h2 id="current-work-heading">Latest writing &amp; notes</h2>
           </div>
           <Link className="section-action-link" href="/archive" prefetch={false}>
-            All archive
+            View archive
             <ArrowUpRight aria-hidden="true" size={14} strokeWidth={2} />
           </Link>
         </div>
@@ -154,10 +155,10 @@ export default function HomePage() {
             </div>
             <div>
               <p className="mail-kicker">Newsletter</p>
-              <h2>Research dispatches</h2>
+              <h2>Email updates</h2>
             </div>
           </div>
-          <p>Occasional updates on scientific AI systems, protein design, and technical writing.</p>
+          <p>Occasional notes on AI for science, protein design, and new essays.</p>
           <form action={newsletterAction} className="mail-form" method="post">
             <input
               aria-label="Email address"
@@ -169,7 +170,7 @@ export default function HomePage() {
             <input name="embed" type="hidden" value="1" />
             <button type="submit">Subscribe</button>
           </form>
-          <p className="mail-note">No noise · Confirm via inbox after subscribing.</p>
+          <p className="mail-note">Low frequency · Confirm via inbox after subscribing.</p>
         </aside>
       </section>
     </div>
