@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Lock, Rss } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
 import { useLanguage } from "@/components/language-provider";
 import { SmartLink } from "@/components/smart-link";
@@ -29,7 +30,15 @@ export function HomeView({
   newsletterAction
 }: HomeViewProps) {
   const { lang } = useLanguage();
+  const [isGreeting, setIsGreeting] = useState(true);
   const displayName = uiCopy[lang].name;
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setIsGreeting(false);
+    }, 1900);
+    return () => window.clearTimeout(timer);
+  }, []);
   const t = uiCopy[lang].home;
   const newsItems = uiCopy[lang].about.news;
   const githubLink = profile.links.find((link) => link.label === "GitHub");
@@ -84,7 +93,7 @@ export function HomeView({
             className="home-sketch-link"
             href="/about"
           >
-            <span className="home-sketch-stage">
+            <span className={isGreeting ? "home-sketch-stage is-greeting" : "home-sketch-stage"}>
               <img
                 alt={
                   lang === "zh"
@@ -130,21 +139,21 @@ export function HomeView({
                   stroke="currentColor"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth="2.8"
+                  strokeWidth="3.5"
                 />
                 <path
                   className="sketch-spark is-wave-arc"
                   d="M16 266 Q8 282 14 298"
                   stroke="currentColor"
                   strokeLinecap="round"
-                  strokeWidth="2.4"
+                  strokeWidth="3.2"
                 />
                 <path
                   className="sketch-spark is-wave-arc-outer"
                   d="M6 272 Q0 284 5 296"
                   stroke="currentColor"
                   strokeLinecap="round"
-                  strokeWidth="2"
+                  strokeWidth="2.6"
                 />
               </svg>
             </span>
