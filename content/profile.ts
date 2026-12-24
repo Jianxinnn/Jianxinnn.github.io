@@ -38,7 +38,7 @@ export const profile = {
   },
   assets: {
     logo: "/assets/brand/brand-mark.svg",
-    avatar: "/assets/brand/jianxin-tang.png"
+    avatar: "/assets/brand/jianxin-tang.webp"
   },
   nav: [
     { label: "Home", href: "/" },
