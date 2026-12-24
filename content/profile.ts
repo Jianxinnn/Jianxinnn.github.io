@@ -13,7 +13,6 @@ export type Reading = {
 
 export type Publication = {
   authors: string;
-  firstAuthor?: boolean;
   links: Array<{
     label: string;
     href: string;
@@ -65,14 +64,13 @@ export const profile = {
   publications: [
     {
       year: "2026",
-      firstAuthor: true,
       title:
         "Artificial intelligence in oncology drug discovery: from target identification to therapeutic molecule generation",
       authors: "J Tang, J Xu, W Zhang, D Gong, Q Huang, X Cheng, H Li",
       venue: "Advanced Cancer Research 1 (2), 1-42",
       links: [
         {
-          label: "Article",
+          label: "DOI",
           href: "https://doi.org/10.55092/acr20260005"
         }
       ]
@@ -85,21 +83,20 @@ export const profile = {
       venue: "Briefings in Bioinformatics 27 (2), bbag092",
       links: [
         {
-          label: "Article",
+          label: "DOI",
           href: "https://doi.org/10.1093/bib/bbag092"
         }
       ]
     },
     {
       year: "2026",
-      firstAuthor: true,
       title:
         "Artificial intelligence in biologic drug discovery: A review of methodological evolution and therapeutic applications",
       authors: "J Tang, D Gong, H Li, S Li",
       venue: "Acta Pharmaceutica Sinica B",
       links: [
         {
-          label: "Article",
+          label: "DOI",
           href: "https://doi.org/10.1016/j.apsb.2026.01.039"
         }
       ]
@@ -111,7 +108,7 @@ export const profile = {
       venue: "Scientia Sinica Chimica 55 (8), 2223-2242",
       links: [
         {
-          label: "Article",
+          label: "DOI",
           href: "https://doi.org/10.1360/SSC-2025-0118"
         }
       ]

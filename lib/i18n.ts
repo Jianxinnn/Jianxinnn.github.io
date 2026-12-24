@@ -216,21 +216,23 @@ export const uiCopy = {
     about: {
       affiliation: "Ph.D. Candidate, ECNU",
       location: "Shanghai, China",
-      nav: {
-        overview: "Overview",
-        publications: "Publications",
-        education: "Education",
-        experience: "Experience"
-      },
-      bio: "Ph.D. candidate in Pharmacy at East China Normal University (M.S. in Biology and Medicine, ECUST). Working at the intersection of AI and protein science — building computational methods, de novo protein design pipelines, and autonomous research systems validated alongside wet-lab experiments.",
-      topics: [
-        "Protein & Enzyme Engineering",
-        "De Novo Design",
-        "Autonomous Agents",
-        "Protein Foundation Models"
+      ecnuUrl: "https://english.ecnu.edu.cn/",
+      ecustUrl: "https://www.ecust.edu.cn/",
+      researchLead:
+        "My research lies at the intersection of AI for Science and protein engineering, closing the loop between computational design and wet-lab validation:",
+      focusLines: [
+        {
+          label: "Protein & Enzyme Design",
+          detail:
+            "computational optimization of genome editors and catalytic enzymes; structure-guided de novo design of functional binders and VHH nanobodies."
+        },
+        {
+          label: "Foundation Models & Agents",
+          detail:
+            "multimodal protein LLM post-training (SFT/DPO), inverse folding, and autonomous research agents for end-to-end protein design."
+        }
       ],
       publicationsTitle: "Publications",
-      firstAuthorLabel: "First Author",
       scholarLabel: "Google Scholar",
       educationTitle: "Education",
       education: [
@@ -389,21 +391,23 @@ export const uiCopy = {
     about: {
       affiliation: "华东师范大学 · 药学博士在读",
       location: "上海",
-      nav: {
-        overview: "简介",
-        publications: "发表论文",
-        education: "教育背景",
-        experience: "实习经历"
-      },
-      bio: "华东师范大学药学博士在读，前华东理工大学生物与医药硕士。聚焦人工智能与蛋白质科学交叉方向，围绕干湿实验闭环开展计算方法、蛋白从头设计与自主科研系统研究。",
-      topics: [
-        "蛋白与酶工程",
-        "蛋白从头设计",
-        "自主科研智能体",
-        "蛋白多模态大模型"
+      ecnuUrl: "https://www.ecnu.edu.cn/",
+      ecustUrl: "https://www.ecust.edu.cn/",
+      researchLead:
+        "研究聚焦 AI for Science 与蛋白质工程交叉方向，围绕干湿实验闭环开展计算方法与系统构建：",
+      focusLines: [
+        {
+          label: "蛋白与酶工程设计",
+          detail:
+            "基因编辑酶与催化酶的计算优化改造，以及功能蛋白 Binder 与 VHH 纳米抗体的从头设计。"
+        },
+        {
+          label: "基础模型与科研智能体",
+          detail:
+            "多模态蛋白大模型后训练（SFT/DPO）、逆折叠建模与蛋白设计自主科研智能体。"
+        }
       ],
       publicationsTitle: "发表论文",
-      firstAuthorLabel: "一作",
       scholarLabel: "Google Scholar",
       educationTitle: "教育背景",
       education: [

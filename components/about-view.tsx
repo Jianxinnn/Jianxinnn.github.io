@@ -38,7 +38,7 @@ export function AboutView() {
           aria-label={lang === "zh" ? "个人信息与联系方式" : "Profile and contacts"}
         >
           <div className="about-rail-sticky">
-            <div className="about-portrait-card">
+            <div className="about-portrait-ring">
               <img
                 alt={`${displayName} portrait`}
                 className="about-portrait-img"
@@ -51,18 +51,26 @@ export function AboutView() {
             </div>
 
             <div className="about-rail-head">
-              <h1>{displayName}</h1>
-              <p className="about-rail-subname">{secondaryName}</p>
+              <h1>
+                <span>{displayName}</span>
+                <span className="about-rail-altname">
+                  {lang === "zh" ? secondaryName : `(${secondaryName})`}
+                </span>
+              </h1>
               <p className="about-rail-affil">{t.affiliation}</p>
             </div>
 
             <div className="about-rail-links">
               <span className="about-rail-item">
-                <MapPin aria-hidden="true" size={13} strokeWidth={1.85} />
+                <span className="about-rail-icon is-pin">
+                  <MapPin aria-hidden="true" size={14} strokeWidth={1.9} />
+                </span>
                 <span>{t.location}</span>
               </span>
               <a className="about-rail-item" href={`mailto:${profile.email}`}>
-                <Mail aria-hidden="true" size={13} strokeWidth={1.85} />
+                <span className="about-rail-icon is-mail">
+                  <Mail aria-hidden="true" size={14} strokeWidth={1.9} />
+                </span>
                 <span>{profile.email}</span>
               </a>
               {scholarLink ? (
@@ -72,9 +80,10 @@ export function AboutView() {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <GoogleScholarIcon size={13} />
+                  <span className="about-rail-icon is-scholar">
+                    <GoogleScholarIcon size={15} />
+                  </span>
                   <span>Google Scholar</span>
-                  <ArrowUpRight aria-hidden="true" size={11} strokeWidth={1.85} />
                 </a>
               ) : null}
               {githubLink ? (
@@ -84,40 +93,81 @@ export function AboutView() {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <GitHubIcon size={13} />
+                  <span className="about-rail-icon is-github">
+                    <GitHubIcon size={14} />
+                  </span>
                   <span>GitHub</span>
-                  <ArrowUpRight aria-hidden="true" size={11} strokeWidth={1.85} />
                 </a>
               ) : null}
             </div>
-
-            <nav
-              aria-label={lang === "zh" ? "页面目录" : "Sections"}
-              className="about-rail-nav"
-            >
-              <a href="#overview">{t.nav.overview}</a>
-              <a href="#publications">{t.nav.publications}</a>
-              <a href="#education">{t.nav.education}</a>
-              <a href="#experience">{t.nav.experience}</a>
-            </nav>
           </div>
         </aside>
 
         {/* Right Compact Content Column */}
         <div className="about-content">
           <section className="about-section is-intro" id="overview">
-            <p className="about-bio-text">{t.bio}</p>
-            <div
+            {lang === "zh" ? (
+              <p className="about-bio-text">
+                <strong>唐建新</strong>，现为
+                <a
+                  className="about-inline-link"
+                  href={t.ecnuUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  华东师范大学
+                </a>
+                药学博士在读；此前于
+                <a
+                  className="about-inline-link"
+                  href={t.ecustUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  华东理工大学
+                </a>
+                获生物与医药硕士学位。{t.researchLead}
+              </p>
+            ) : (
+              <p className="about-bio-text">
+                I am <strong>Jianxin Tang</strong>, a Ph.D. candidate in Pharmacy at{" "}
+                <a
+                  className="about-inline-link"
+                  href={t.ecnuUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  East China Normal University
+                </a>{" "}
+                (M.S. in Biology and Medicine,{" "}
+                <a
+                  className="about-inline-link"
+                  href={t.ecustUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  ECUST
+                </a>
+                ). {t.researchLead}
+              </p>
+            )}
+
+            <ul
               aria-label={lang === "zh" ? "研究方向" : "Research focus"}
-              className="about-focus-chips"
+              className="about-focus-list"
             >
-              {t.topics.map((topic) => (
-                <span className="about-focus-chip" key={topic}>
-                  <span aria-hidden="true" className="about-focus-dot" />
-                  {topic}
-                </span>
+              {t.focusLines.map((item) => (
+                <li key={item.label}>
+                  <span
+                    className={`about-focus-label${lang === "en" ? " is-en" : ""}`}
+                  >
+                    {item.label}
+                    {lang === "zh" ? "：" : ": "}
+                  </span>
+                  <span>{item.detail}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
 
           <section className="about-section" id="publications">
@@ -137,45 +187,66 @@ export function AboutView() {
             </div>
 
             <div className="publication-list">
-              {profile.publications.map((publication) => (
-                <article
-                  className="publication-item"
-                  key={`${publication.year}-${publication.title}`}
-                >
-                  <div className="publication-year">{publication.year}</div>
-                  <div className="publication-main">
-                    <div className="publication-title-row">
-                      <h3>{publication.title}</h3>
-                      {publication.firstAuthor ? (
-                        <span className="pub-first-tag">
-                          {t.firstAuthorLabel}
-                        </span>
-                      ) : null}
+              {profile.publications.map((publication, index) => {
+                const showYear =
+                  index === 0 ||
+                  profile.publications[index - 1]?.year !== publication.year;
+                const primaryHref = publication.links[0]?.href;
+
+                return (
+                  <article
+                    className={`publication-item${showYear ? " is-year-start" : ""}`}
+                    key={`${publication.year}-${publication.title}`}
+                  >
+                    <div className="publication-year">
+                      {showYear ? publication.year : ""}
                     </div>
-                    <p className="publication-authors">
-                      {renderAuthors(publication.authors)}
-                    </p>
-                    <div className="publication-bottom">
-                      <p className="publication-venue">{publication.venue}</p>
-                      {publication.links.length ? (
-                        <div className="publication-links">
-                          {publication.links.map((link) => (
+                    <div className="publication-main">
+                      <h3>
+                        {primaryHref ? (
+                          <a
+                            href={primaryHref}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            {publication.title}
+                          </a>
+                        ) : (
+                          publication.title
+                        )}
+                      </h3>
+                      <p className="publication-authors">
+                        {renderAuthors(publication.authors)}
+                      </p>
+                      <div className="publication-meta-line">
+                        <span className="publication-venue">
+                          {publication.venue}
+                        </span>
+                        {publication.links.map((link) => (
+                          <Fragment key={link.label}>
+                            <span aria-hidden="true" className="publication-sep">
+                              ·
+                            </span>
                             <a
+                              className="publication-link"
                               href={link.href}
-                              key={link.label}
                               rel="noopener noreferrer"
                               target="_blank"
                             >
                               <span>{translateLinkLabel(link.label, lang)}</span>
-                              <ArrowUpRight aria-hidden="true" size={11} strokeWidth={1.9} />
+                              <ArrowUpRight
+                                aria-hidden="true"
+                                size={11}
+                                strokeWidth={1.9}
+                              />
                             </a>
-                          ))}
-                        </div>
-                      ) : null}
+                          </Fragment>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </section>
 
@@ -185,7 +256,10 @@ export function AboutView() {
             </div>
             <div className="about-record-list">
               {t.education.map((item) => (
-                <article className="about-record" key={`${item.school}-${item.period}`}>
+                <article
+                  className="about-record"
+                  key={`${item.school}-${item.period}`}
+                >
                   <div className="about-record-period">{item.period}</div>
                   <div className="about-record-body">
                     <div className="about-record-top">
@@ -207,7 +281,10 @@ export function AboutView() {
             </div>
             <div className="about-record-list">
               {t.industry.map((item) => (
-                <article className="about-record" key={`${item.company}-${item.period}`}>
+                <article
+                  className="about-record"
+                  key={`${item.company}-${item.period}`}
+                >
                   <div className="about-record-period">
                     <span>{item.period}</span>
                     <span className="about-record-loc">{item.location}</span>
