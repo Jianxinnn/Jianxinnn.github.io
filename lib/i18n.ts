@@ -214,35 +214,23 @@ export const uiCopy = {
       newsletterNote: "Low frequency · Confirm via inbox after subscribing."
     },
     about: {
+      affiliation: "Ph.D. Candidate, ECNU",
       location: "Shanghai, China",
-      bio: "Ph.D. candidate in Pharmacy at East China Normal University (M.S. in Biology and Medicine, ECUST). Working at the intersection of AI and protein science on computational methods and systems validated alongside wet-lab experiments.",
-      pillars: [
-        {
-          index: "01",
-          title: "Protein & Enzyme Engineering",
-          description:
-            "Wet-lab-in-the-loop computational optimization and discovery for genome editors and catalytic enzymes."
-        },
-        {
-          index: "02",
-          title: "De Novo Protein Design",
-          description:
-            "Structure- and conformation-guided de novo design of functional protein binders and VHH nanobodies."
-        },
-        {
-          index: "03",
-          title: "Autonomous Research Agents",
-          description:
-            "Agentic workflows uniting multi-strategy generation, evaluation, and iterative refinement."
-        },
-        {
-          index: "04",
-          title: "Protein Foundation Models",
-          description:
-            "Multimodal protein LLM post-training (SFT / DPO), inverse folding, and zero-shot fitness prediction."
-        }
+      nav: {
+        overview: "Overview",
+        publications: "Publications",
+        education: "Education",
+        experience: "Experience"
+      },
+      bio: "Ph.D. candidate in Pharmacy at East China Normal University (M.S. in Biology and Medicine, ECUST). Working at the intersection of AI and protein science — building computational methods, de novo protein design pipelines, and autonomous research systems validated alongside wet-lab experiments.",
+      topics: [
+        "Protein & Enzyme Engineering",
+        "De Novo Design",
+        "Autonomous Agents",
+        "Protein Foundation Models"
       ],
       publicationsTitle: "Publications",
+      firstAuthorLabel: "First Author",
       scholarLabel: "Google Scholar",
       educationTitle: "Education",
       education: [
@@ -259,7 +247,7 @@ export const uiCopy = {
           note: ""
         }
       ],
-      industryTitle: "Industry Experience",
+      industryTitle: "Experience",
       industry: [
         {
           company: "Sinovation Ventures & SyneronTech",
@@ -267,7 +255,7 @@ export const uiCopy = {
           period: "2022.10 – 2023.02",
           location: "Beijing",
           description:
-            "Built a large-scale NCBI mRNA CDS corpus, led codon language model CodonESM research, and deployed protein expression prediction models."
+            "Built a large-scale NCBI mRNA CDS corpus, led research on the codon language model CodonESM (zero/few-shot & fine-tuning), and deployed deep-learning models for protein expression prediction."
         },
         {
           company: "BASF",
@@ -275,7 +263,7 @@ export const uiCopy = {
           period: "2021.05 – 2021.11",
           location: "Shanghai",
           description:
-            "Characterized polymer and catalytic material morphology and interfacial properties (AFM, SEM, confocal microscopy, BET)."
+            "Characterized polymer and catalytic material morphology and interfacial properties via AFM, SEM, confocal microscopy, and BET analysis."
         }
       ]
     },
@@ -399,35 +387,23 @@ export const uiCopy = {
       newsletterNote: "低频推送 · 提交后请在收件箱确认订阅。"
     },
     about: {
-      location: "中国 · 上海",
-      bio: "华东师范大学药学博士在读，前华东理工大学生物与医药硕士。聚焦人工智能与蛋白质科学交叉方向，围绕干湿实验闭环开展计算方法与系统研究。",
-      pillars: [
-        {
-          index: "01",
-          title: "蛋白与酶工程",
-          description:
-            "基因编辑酶与催化酶的干湿闭环计算优化、挖掘与理性改造。"
-        },
-        {
-          index: "02",
-          title: "蛋白从头设计",
-          description:
-            "结构与构象导向的功能蛋白 Binder 及 VHH 纳米抗体设计。"
-        },
-        {
-          index: "03",
-          title: "自主科研智能体",
-          description:
-            "融合多策略生成、评估与闭环迭代的蛋白设计智能体系统。"
-        },
-        {
-          index: "04",
-          title: "蛋白基础模型",
-          description:
-            "多模态蛋白大模型后训练（SFT/DPO）、逆折叠与适应度预测。"
-        }
+      affiliation: "华东师范大学 · 药学博士在读",
+      location: "上海",
+      nav: {
+        overview: "简介",
+        publications: "发表论文",
+        education: "教育背景",
+        experience: "实习经历"
+      },
+      bio: "华东师范大学药学博士在读，前华东理工大学生物与医药硕士。聚焦人工智能与蛋白质科学交叉方向，围绕干湿实验闭环开展计算方法、蛋白从头设计与自主科研系统研究。",
+      topics: [
+        "蛋白与酶工程",
+        "蛋白从头设计",
+        "自主科研智能体",
+        "蛋白多模态大模型"
       ],
       publicationsTitle: "发表论文",
+      firstAuthorLabel: "一作",
       scholarLabel: "Google Scholar",
       educationTitle: "教育背景",
       education: [
@@ -452,7 +428,7 @@ export const uiCopy = {
           period: "2022.10 – 2023.02",
           location: "北京",
           description:
-            "构建大规模 NCBI mRNA CDS 语料库，主研密码子预训练模型 CodonESM 与蛋白表达量预测。"
+            "基于 NCBI 构建大规模 mRNA CDS 语料库，主研密码子预训练模型 CodonESM（Zero/Few-shot 与微调），并开发部署蛋白表达量预测模型。"
         },
         {
           company: "巴斯夫（BASF）",
@@ -460,7 +436,7 @@ export const uiCopy = {
           period: "2021.05 – 2021.11",
           location: "上海",
           description:
-            "高分子与催化材料微观形貌及表界面表征（AFM、SEM、激光共聚焦、BET）。"
+            "负责高分子与催化材料微观形貌及表界面表征（AFM、SEM、激光共聚焦、BET 与表面张力分析）。"
         }
       ]
     },

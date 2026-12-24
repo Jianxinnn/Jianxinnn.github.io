@@ -13,6 +13,7 @@ export type Reading = {
 
 export type Publication = {
   authors: string;
+  firstAuthor?: boolean;
   links: Array<{
     label: string;
     href: string;
@@ -64,6 +65,7 @@ export const profile = {
   publications: [
     {
       year: "2026",
+      firstAuthor: true,
       title:
         "Artificial intelligence in oncology drug discovery: from target identification to therapeutic molecule generation",
       authors: "J Tang, J Xu, W Zhang, D Gong, Q Huang, X Cheng, H Li",
@@ -90,6 +92,7 @@ export const profile = {
     },
     {
       year: "2026",
+      firstAuthor: true,
       title:
         "Artificial intelligence in biologic drug discovery: A review of methodological evolution and therapeutic applications",
       authors: "J Tang, D Gong, H Li, S Li",
