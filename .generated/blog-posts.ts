@@ -80,8 +80,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Technical explainers",
     "language": "zh",
     "source": {
-      "status": "original",
-      "note": "基于截至 2026-06-23 的本地调研报告，并核对 EvoDiff、DPLM、DPLM-2、DiMA、DSM、MeMDLM、DPLM-Evo 等一手论文和项目页面写成。"
+      "status": "original"
     },
     "tags": [
       "protein design",
@@ -101,8 +100,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Technical explainers",
     "language": "zh",
     "source": {
-      "status": "original",
-      "note": "综合 arXiv、PMLR、OpenReview、NVIDIA Research 等公开论文与项目资料写成。"
+      "status": "original"
     },
     "tags": [
       "world models",
@@ -122,8 +120,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Technical explainers",
     "language": "zh",
     "source": {
-      "status": "original",
-      "note": "综合本地课件、Edmund Goodman 讲义和 NVIDIA Glossary 写成。"
+      "status": "original"
     },
     "tags": [
       "world models",
@@ -143,8 +140,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Technical explainers",
     "language": "zh",
     "source": {
-      "status": "original",
-      "note": "基于 OpenAI、Meta、Google DeepMind、World Labs 官方资料及相关论文整理，信息核对至 2026-06-24。"
+      "status": "original"
     },
     "tags": [
       "world models",
@@ -164,8 +160,7 @@ export const blogPosts: BlogPost[] = [
     "category": "Technical explainers",
     "language": "zh",
     "source": {
-      "status": "original",
-      "note": "基于 arXiv、OpenReview、ACM、NeurIPS、PMLR 等公开论文与项目资料写成。"
+      "status": "original"
     },
     "tags": [
       "world models",
