@@ -200,10 +200,12 @@ export const uiCopy = {
       intro:
         "Ph.D. candidate in pharmacy working on AI for science and protein engineering. Writing notes on generative models and scientific AI.",
       aboutLink: "About",
-      selectedEyebrow: "Selected",
-      selectedTitle: "Latest writing & notes",
+      selectedTitle: "Selected writing",
+      allPosts: "All posts",
       archive: "Archive",
       recentLog: "Recent log",
+      newsTitle: "News",
+      moreAbout: "About",
       newsletterKicker: "Newsletter",
       newsletterTitle: "Email updates",
       newsletterDesc:
@@ -240,16 +242,9 @@ export const uiCopy = {
           date: "2026.10",
           lead: "Selected for the ",
           highlight:
-            "2026 CAST Youth Science and Technology Talent Cultivation Program (Doctoral Track)",
+            "2026 CAST Young Science and Technology Talent Cultivation Program (Doctoral Track)",
           tail: ".",
           targetId: ""
-        },
-        {
-          date: "2026.01",
-          lead: "Review on AI in biologic drug discovery published in ",
-          highlight: "Acta Pharmaceutica Sinica B",
-          tail: ".",
-          targetId: "pub-apsb-2026"
         }
       ],
       publicationsTitle: "Publications",
@@ -260,7 +255,7 @@ export const uiCopy = {
           school: "East China Normal University",
           degree: "Ph.D. Candidate in Pharmacy",
           period: "2023 – 2027",
-          note: "CAST Youth Science and Technology Talent Cultivation Program (Doctoral Track, 2026)"
+          note: "CAST Young Science and Technology Talent Cultivation Program (Doctoral Track, 2026)"
         },
         {
           school: "East China University of Science and Technology",
@@ -395,10 +390,12 @@ export const uiCopy = {
       intro:
         "药学博士在读，聚焦 AI for Science 与蛋白质工程，记录生成模型与科学智能笔记。",
       aboutLink: "关于",
-      selectedEyebrow: "精选",
-      selectedTitle: "最新文章与笔记",
+      selectedTitle: "精选文章",
+      allPosts: "全部文章",
       archive: "归档",
       recentLog: "近期记录",
+      newsTitle: "近期动态",
+      moreAbout: "关于",
       newsletterKicker: "邮件订阅",
       newsletterTitle: "更新通知",
       newsletterDesc:
@@ -437,13 +434,6 @@ export const uiCopy = {
           highlight: "2026 年中国科协青年科技人才培育工程博士生专项计划",
           tail: "。",
           targetId: ""
-        },
-        {
-          date: "2026.01",
-          lead: "生物药 AI 发现综述发表于 ",
-          highlight: "Acta Pharmaceutica Sinica B",
-          tail: "。",
-          targetId: "pub-apsb-2026"
         }
       ],
       publicationsTitle: "发表论文",

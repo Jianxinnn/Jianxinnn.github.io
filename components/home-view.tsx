@@ -1,16 +1,15 @@
 "use client";
 
-import { ArrowUpRight, Rss } from "lucide-react";
+import { ArrowUpRight, Lock, Rss } from "lucide-react";
 import Link from "next/link";
 import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
-import { EntryList } from "@/components/entry-list";
 import { useLanguage } from "@/components/language-provider";
 import { SmartLink } from "@/components/smart-link";
 import type { Entry } from "@/content/entries";
 import { profile } from "@/content/profile";
 import {
-  formatDateLocalized,
   formatEntryTypeLocalized,
+  translateBadge,
   uiCopy
 } from "@/lib/i18n";
 
@@ -20,6 +19,10 @@ type HomeViewProps = {
   newsletterAction: string;
 };
 
+function formatCompactDate(date: string) {
+  return date.replace(/-/g, ".");
+}
+
 export function HomeView({
   currentWork,
   history,
@@ -28,6 +31,7 @@ export function HomeView({
   const { lang } = useLanguage();
   const displayName = uiCopy[lang].name;
   const t = uiCopy[lang].home;
+  const newsItems = uiCopy[lang].about.news;
   const githubLink = profile.links.find((link) => link.label === "GitHub");
   const scholarLink = profile.links.find((link) => link.label === "Google Scholar");
 
@@ -44,7 +48,7 @@ export function HomeView({
             >
               <Link className="home-inline-link is-primary" href="/about">
                 <span>{t.aboutLink}</span>
-                <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.85} />
+                <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.9} />
               </Link>
               {githubLink ? (
                 <a
@@ -98,29 +102,32 @@ export function HomeView({
       </section>
 
       <section className="current-panel" aria-labelledby="current-work-heading">
-        <div className="current-heading">
-          <div>
-            <p className="eyebrow">{t.selectedEyebrow}</p>
-            <h2 id="current-work-heading">{t.selectedTitle}</h2>
-          </div>
-          <Link className="section-action-link" href="/archive" prefetch={false}>
-            <span>{t.archive}</span>
-            <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.85} />
+        <div className="home-sec-head">
+          <h2 id="current-work-heading">{t.selectedTitle}</h2>
+          <Link className="home-sec-link" href="/blog">
+            <span>{t.allPosts}</span>
+            <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.9} />
           </Link>
         </div>
 
         <div className="editorial-strip">
-          {currentWork.map((entry) => {
+          {currentWork.map((entry, index) => {
             const href = entry.href ?? `/archive#${entry.slug}`;
 
             return (
               <article className="editorial-item" key={entry.slug}>
-                <div className="entry-meta">
-                  <time dateTime={entry.date}>
-                    {formatDateLocalized(entry.date, lang)}
-                  </time>
-                  <span aria-hidden="true">·</span>
-                  <span>{formatEntryTypeLocalized(entry.type, lang)}</span>
+                <div className="editorial-item-top">
+                  <div className="editorial-item-meta">
+                    <span className="editorial-item-index">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <time dateTime={entry.date}>
+                      {formatCompactDate(entry.date)}
+                    </time>
+                  </div>
+                  <span className="home-type-tag">
+                    {formatEntryTypeLocalized(entry.type, lang)}
+                  </span>
                 </div>
                 <h3 className="editorial-item-title">
                   <SmartLink
@@ -140,31 +147,100 @@ export function HomeView({
 
       <section className="home-log-layout">
         <div className="recent-log">
-          <div className="section-heading">
+          <div className="home-sec-head">
             <h2>{t.recentLog}</h2>
-            <Link href="/archive" prefetch={false}>
-              {t.archive}
+            <Link className="home-sec-link" href="/archive" prefetch={false}>
+              <span>{t.archive}</span>
+              <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.9} />
             </Link>
           </div>
-          <EntryList entries={history} showImages={false} />
+
+          <div className="home-log-list">
+            {history.map((entry, index) => {
+              const href = entry.href ?? `/archive#${entry.slug}`;
+              const prefetch = index < 3 && !entry.isStaticHtml;
+
+              return (
+                <article className="home-log-row" key={entry.slug}>
+                  <time className="home-log-date" dateTime={entry.date}>
+                    {formatCompactDate(entry.date)}
+                  </time>
+                  <div className="home-log-main">
+                    <SmartLink
+                      className="home-log-title"
+                      href={href}
+                      isStaticHtml={entry.isStaticHtml}
+                      prefetch={prefetch}
+                    >
+                      {entry.title}
+                    </SmartLink>
+                    <div className="home-log-meta">
+                      <span className="home-log-kind">
+                        {formatEntryTypeLocalized(entry.type, lang)}
+                      </span>
+                      {entry.isProtected ? (
+                        <span
+                          aria-label={translateBadge("Protected", lang)}
+                          className="blog-badge"
+                        >
+                          <Lock aria-hidden="true" size={10} strokeWidth={2.2} />
+                          {translateBadge("Protected", lang)}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
 
-        <aside className="mail-panel" aria-label={t.newsletterTitle}>
-          <p className="mail-kicker">{t.newsletterKicker}</p>
-          <h2>{t.newsletterTitle}</h2>
-          <p>{t.newsletterDesc}</p>
-          <form action={newsletterAction} className="mail-form" method="post">
-            <input
-              aria-label={t.emailAria}
-              name="email"
-              placeholder={t.emailPlaceholder}
-              required
-              type="email"
-            />
-            <input name="embed" type="hidden" value="1" />
-            <button type="submit">{t.subscribe}</button>
-          </form>
-          <p className="mail-note">{t.newsletterNote}</p>
+        <aside className="home-side-rail">
+          {newsItems.length ? (
+            <section className="home-news-block" aria-label={t.newsTitle}>
+              <div className="home-sec-head is-compact">
+                <h2>{t.newsTitle}</h2>
+                <Link className="home-sec-link" href="/about">
+                  <span>{t.moreAbout}</span>
+                  <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.9} />
+                </Link>
+              </div>
+              <ul className="home-news-list">
+                {newsItems.map((item) => (
+                  <li className="home-news-item" key={`${item.date}-${item.highlight}`}>
+                    <div className="home-news-date-line">
+                      <span aria-hidden="true" className="home-news-dot" />
+                      <time>{item.date}</time>
+                    </div>
+                    <p>
+                      {item.lead}
+                      <strong>{item.highlight}</strong>
+                      {item.tail}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <section className="mail-panel" aria-label={t.newsletterTitle}>
+            <div className="home-sec-head is-compact">
+              <h2>{t.newsletterTitle}</h2>
+            </div>
+            <p>{t.newsletterDesc}</p>
+            <form action={newsletterAction} className="mail-form" method="post">
+              <input
+                aria-label={t.emailAria}
+                name="email"
+                placeholder={t.emailPlaceholder}
+                required
+                type="email"
+              />
+              <input name="embed" type="hidden" value="1" />
+              <button type="submit">{t.subscribe}</button>
+            </form>
+            <p className="mail-note">{t.newsletterNote}</p>
+          </section>
         </aside>
       </section>
     </div>
