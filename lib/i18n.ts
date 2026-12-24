@@ -323,33 +323,15 @@ export const uiCopy = {
         `${n} ${n === 1 ? "post" : "posts"} in this source group.`
     },
     projects: {
-      eyebrow: "Projects",
-      title: "Selected work",
+      title: "Projects",
       desc: "Software tools and research systems built alongside my academic work.",
       filters: {
         all: "All",
         research: "Research",
         software: "Software"
       },
-      researchTitle: "Research & Models",
-      researchSubtitle:
-        "Scientific models, computational workflows, and open-source paper implementations.",
-      softwareTitle: "Software & Tools",
-      softwareSubtitle:
-        "Standalone applications, utilities, and interactive tools built for everyday research.",
-      statusLabels: {
-        active: "Active",
-        live: "Live",
-        published: "Published",
-        "open-source": "Open Source",
-        internal: "Internal",
-        "in-progress": "In Progress"
-      } as Record<string, string>,
-      visitLabel: "Visit",
-      emptyAll:
-        "Research projects and software tools are currently being organized and will be listed here soon.",
-      emptyResearch: "Research projects will be listed here soon.",
-      emptySoftware: "Software tools and applications will be listed here soon."
+      researchTitle: "Research",
+      softwareTitle: "Software"
     },
     notes: {
       eyebrow: "Notes",
@@ -541,30 +523,15 @@ export const uiCopy = {
       sourceCountSuffix: (n: number) => `共 ${n} 篇文章。`
     },
     projects: {
-      eyebrow: "项目",
-      title: "项目作品",
-      desc: "科研之外独立设计与开发的软件工具与系统，持续打磨更新。",
+      title: "项目",
+      desc: "独立开发的科研软件与工具。",
       filters: {
         all: "全部",
-        research: "科研项目",
-        software: "软件应用"
+        research: "科研",
+        software: "软件"
       },
-      researchTitle: "科研项目与模型",
-      researchSubtitle: "面向生物化学与蛋白质设计的研究工作、开源代码及算法流程。",
-      softwareTitle: "软件与工具应用",
-      softwareSubtitle: "面向日常科研与工程实践开发的应用、平台与效率工具。",
-      statusLabels: {
-        active: "维护中",
-        live: "在线运行",
-        published: "已发表",
-        "open-source": "已开源",
-        internal: "内部部署",
-        "in-progress": "进行中"
-      } as Record<string, string>,
-      visitLabel: "访问站点",
-      emptyAll: "科研项目与软件应用清单正在整理中，后续会陆续补充发布。",
-      emptyResearch: "科研项目列表正在整理中。",
-      emptySoftware: "软件应用列表正在整理中。"
+      researchTitle: "科研项目",
+      softwareTitle: "软件工具"
     },
     notes: {
       eyebrow: "笔记",
