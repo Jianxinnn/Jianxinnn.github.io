@@ -918,6 +918,41 @@ main,
   line-height: 1.15;
 }
 
+.research-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+}
+
+.research-focus-item {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.research-focus-item h3 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--ui-font);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.38;
+}
+
+.research-focus-item p {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.66;
+}
+
+.education-honor {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
 /* Experience Timeline */
 .timeline-list {
   position: relative;
@@ -3518,6 +3553,11 @@ main,
 
   .about-portrait-column {
     max-width: 220px;
+  }
+
+  .research-focus-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .publication-item {

@@ -178,6 +178,7 @@ export function formatMonthNameLocalized(monthKey: string, fallback: string, lan
 
 export const uiCopy = {
   en: {
+    name: "Jianxin Tang",
     skipToContent: "Skip to content",
     nav: {
       "/": "Home",
@@ -197,7 +198,7 @@ export const uiCopy = {
     },
     home: {
       intro:
-        "Ph.D. candidate in computational biology and protein design. Writing notes on generative models and scientific AI.",
+        "Ph.D. candidate in pharmacy working on AI for science and protein engineering. Writing notes on generative models and scientific AI.",
       aboutLink: "About",
       selectedEyebrow: "Selected",
       selectedTitle: "Latest writing & notes",
@@ -215,40 +216,69 @@ export const uiCopy = {
     about: {
       eyebrow: "About",
       location: "Shanghai · ECNU",
-      role: "AI for Science, Protein Engineering & Research Systems",
+      role: "Protein Engineering, De Novo Design & AI for Science",
       bio: [
-        "I am a Ph.D. candidate at East China Normal University working at the intersection of AI for science, computational biology, and protein design. Previously, I earned my M.S. in computational chemistry at East China University of Science and Technology.",
-        "This site serves as my research notebook — an index of technical explainers, paper notes, publications, and software workflows for scientific discovery."
+        "I am a Ph.D. candidate in Pharmacy at East China Normal University working at the intersection of AI for science, protein and enzyme engineering, de novo protein design, and autonomous research systems. Previously, I earned my M.S. in Biology and Medicine at East China University of Science and Technology.",
+        "This site serves as my research notebook — an index of technical explainers, paper notes, publications, and workflows for scientific discovery."
       ],
-      topics: [
-        "AI for Science",
-        "Computational Biology",
-        "Protein Design",
-        "Research Systems"
-      ],
-      backgroundEyebrow: "Background",
-      experienceTitle: "Experience",
-      experience: [
+      researchEyebrow: "Focus",
+      researchTitle: "Research",
+      researchPillars: [
         {
-          role: "Ph.D. Candidate, Computational Biology",
-          place: "East China Normal University",
-          period: "2023 – Present",
+          title: "Protein & Enzyme Engineering",
           description:
-            "Researching generative models for protein design, protein engineering, and AI-driven biological discovery."
+            "Computational optimization strategies and wet-lab-in-the-loop design for genome editors and catalytic enzymes."
         },
         {
-          role: "M.S. in Computational Chemistry",
-          place: "East China University of Science and Technology",
+          title: "De Novo Protein Design",
+          description:
+            "Structure- and conformation-guided de novo design of functional protein binders and VHH nanobodies."
+        },
+        {
+          title: "Autonomous Research Agents",
+          description:
+            "End-to-end agentic workflows coordinating multi-strategy generation, evaluation, and iterative refinement for protein engineering."
+        },
+        {
+          title: "Protein Foundation & Multimodal Models",
+          description:
+            "Multimodal protein LLM post-training (SFT / DPO), inverse folding, and zero-shot protein fitness prediction."
+        }
+      ],
+      educationEyebrow: "Education",
+      educationTitle: "Education",
+      education: [
+        {
+          degree: "Ph.D. Candidate in Pharmacy",
+          school: "East China Normal University",
+          period: "2023 – 2027 (Expected)",
+          note: "Selected for the 2026 CAST Young Science and Technology Talent Cultivation Program (Doctoral Student Track)."
+        },
+        {
+          degree: "M.S. in Biology and Medicine",
+          school: "East China University of Science and Technology",
           period: "2020 – 2023",
+          note: ""
+        }
+      ],
+      industryEyebrow: "Industry",
+      industryTitle: "Experience",
+      industry: [
+        {
+          role: "Algorithm Intern",
+          company: "Sinovation Ventures & SyneronTech",
+          period: "2022.10 – 2023.02",
+          location: "Beijing",
           description:
-            "Conducted research in computational chemistry, molecular modeling, and structure-based drug discovery."
+            "Built a large-scale NCBI mRNA CDS corpus, led research on the codon language model CodonESM (zero/few-shot and fine-tuning), and deployed deep-learning models for protein expression prediction."
         },
         {
-          role: "Research & Data Internships",
-          place: "BASF · Sinovation Ventures",
-          period: "2021 – 2023",
+          role: "Microscopy & Materials Analysis Intern",
+          company: "BASF",
+          period: "2021.05 – 2021.11",
+          location: "Shanghai",
           description:
-            "Worked on applied machine learning and scientific data analysis across industrial chemistry and technology research."
+            "Characterized polymer and catalytic material morphology and interfacial properties via AFM, SEM, confocal microscopy, BET surface area, and surface tension analysis."
         }
       ],
       selectedWorkEyebrow: "Selected work",
@@ -338,6 +368,7 @@ export const uiCopy = {
     }
   },
   zh: {
+    name: "唐建新",
     skipToContent: "跳至正文",
     nav: {
       "/": "首页",
@@ -357,7 +388,7 @@ export const uiCopy = {
     },
     home: {
       intro:
-        "计算生物学与蛋白质设计方向博士生，记录生成模型与科学智能研究笔记。",
+        "药学博士在读，聚焦 AI for Science 与蛋白质工程，记录生成模型与科学智能笔记。",
       aboutLink: "关于",
       selectedEyebrow: "精选",
       selectedTitle: "最新文章与笔记",
@@ -375,35 +406,69 @@ export const uiCopy = {
     about: {
       eyebrow: "关于",
       location: "上海 · 华东师范大学",
-      role: "AI for Science、蛋白质工程与科研系统",
+      role: "蛋白与酶工程、蛋白从头设计与 AI for Science",
       bio: [
-        "现为华东师范大学博士研究生，研究方向聚焦于 AI for Science、计算生物学与蛋白质设计；此前于华东理工大学获计算化学硕士学位。",
-        "这里是我的研究笔记本，用来整理技术解析、论文阅读记录、已发表论文以及面向科学发现的软件工作流。"
+        "现为华东师范大学药学博士研究生，研究方向聚焦于 AI for Science、蛋白与酶工程、蛋白从头设计及自主科研智能体系统；此前于华东理工大学获生物与医药硕士学位。",
+        "这里是我的研究笔记本，用来整理技术解析、论文阅读记录、已发表论文以及面向科学发现的科研工作流。"
       ],
-      topics: ["AI for Science", "计算生物学", "蛋白质设计", "科研系统"],
-      backgroundEyebrow: "背景",
-      experienceTitle: "经历",
-      experience: [
+      researchEyebrow: "方向",
+      researchTitle: "研究领域",
+      researchPillars: [
         {
-          role: "计算生物学博士研究生",
-          place: "华东师范大学",
-          period: "2023 – 至今",
+          title: "蛋白与酶工程",
           description:
-            "围绕蛋白质设计生成模型、蛋白质工程与 AI 驱动的生物发现开展研究。"
+            "面向基因编辑酶与催化酶开展干湿实验闭环的计算优化策略、挖掘与理性改造。"
         },
         {
-          role: "计算化学硕士",
-          place: "华东理工大学",
+          title: "蛋白从头设计",
+          description:
+            "围绕目标结构与构象开展功能蛋白 Binder 与 VHH 纳米抗体的从头设计与优化。"
+        },
+        {
+          title: "自主科研智能体",
+          description:
+            "构建面向蛋白质设计全流程的自主智能体系统，统一调度多策略生成、评估与闭环迭代。"
+        },
+        {
+          title: "蛋白多模态与基础模型",
+          description:
+            "探索多模态蛋白大模型后训练（SFT / DPO）、逆折叠建模与零样本适应度预测。"
+        }
+      ],
+      educationEyebrow: "教育",
+      educationTitle: "教育背景",
+      education: [
+        {
+          degree: "药学博士（在读）",
+          school: "华东师范大学",
+          period: "2023 – 2027",
+          note: "入选 2026 年中国科协青年科技人才培育工程博士生专项计划。"
+        },
+        {
+          degree: "生物与医药硕士",
+          school: "华东理工大学",
           period: "2020 – 2023",
+          note: ""
+        }
+      ],
+      industryEyebrow: "经历",
+      industryTitle: "实习经历",
+      industry: [
+        {
+          role: "算法实习生",
+          company: "创新工场 & SyneronTech",
+          period: "2022.10 – 2023.02",
+          location: "北京",
           description:
-            "从事计算化学、分子建模及基于结构的药物发现研究。"
+            "基于 NCBI 构建大规模 mRNA CDS 语料库，主研密码子预训练模型 CodonESM（Zero/Few-shot 与微调），并开发部署蛋白表达量预测模型。"
         },
         {
-          role: "科研与数据实习",
-          place: "巴斯夫（BASF）· 创新工场",
-          period: "2021 – 2023",
+          role: "显微与分析实习生",
+          company: "巴斯夫新材料有限公司（BASF）",
+          period: "2021.05 – 2021.11",
+          location: "上海",
           description:
-            "参与工业化学与科技研究方向的应用机器学习和科学数据分析工作。"
+            "负责高分子与催化材料微观形貌及表界面表征（AFM、SEM、激光共聚焦、BET 与表面张力分析）。"
         }
       ],
       selectedWorkEyebrow: "代表成果",

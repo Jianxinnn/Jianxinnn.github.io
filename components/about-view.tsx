@@ -23,6 +23,7 @@ function renderAuthors(authors: string) {
 
 export function AboutView() {
   const { lang } = useLanguage();
+  const displayName = uiCopy[lang].name;
   const t = uiCopy[lang].about;
   const githubLink = profile.links.find((link) => link.label === "GitHub");
   const scholarLink = profile.links.find((link) => link.label === "Google Scholar");
@@ -36,7 +37,7 @@ export function AboutView() {
         >
           <div className="portrait-frame">
             <img
-              alt={`${profile.name} portrait`}
+              alt={`${displayName} portrait`}
               className="profile-card-photo"
               decoding="async"
               fetchPriority="high"
@@ -81,37 +82,70 @@ export function AboutView() {
 
         <div className="about-intro">
           <p className="eyebrow">{t.eyebrow}</p>
-          <h1>{profile.name}</h1>
+          <h1>{displayName}</h1>
           <p className="about-role">{t.role}</p>
           <div className="about-prose">
             {t.bio.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <p
-            aria-label={lang === "zh" ? "研究方向" : "Research focus"}
-            className="about-topics-line"
-          >
-            {t.topics.join(" · ")}
-          </p>
         </div>
       </section>
 
       <section className="about-block">
         <div className="about-section-label">
-          <p className="eyebrow">{t.backgroundEyebrow}</p>
-          <h2>{t.experienceTitle}</h2>
+          <p className="eyebrow">{t.researchEyebrow}</p>
+          <h2>{t.researchTitle}</h2>
+        </div>
+        <div className="research-focus-grid">
+          {t.researchPillars.map((pillar) => (
+            <article className="research-focus-item" key={pillar.title}>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-block">
+        <div className="about-section-label">
+          <p className="eyebrow">{t.educationEyebrow}</p>
+          <h2>{t.educationTitle}</h2>
         </div>
         <div className="timeline-list">
-          {t.experience.map((item) => (
-            <article className="timeline-item" key={`${item.role}-${item.period}`}>
+          {t.education.map((item) => (
+            <article className="timeline-item" key={`${item.school}-${item.period}`}>
               <div className="timeline-marker" aria-hidden="true" />
               <div className="timeline-content">
                 <div className="timeline-top">
-                  <h3>{item.role}</h3>
+                  <h3>{item.school}</h3>
                   <span className="timeline-period">{item.period}</span>
                 </div>
-                <p className="timeline-place">{item.place}</p>
+                <p className="timeline-place">{item.degree}</p>
+                {item.note ? <p className="education-honor">{item.note}</p> : null}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-block">
+        <div className="about-section-label">
+          <p className="eyebrow">{t.industryEyebrow}</p>
+          <h2>{t.industryTitle}</h2>
+        </div>
+        <div className="timeline-list">
+          {t.industry.map((item) => (
+            <article className="timeline-item" key={`${item.company}-${item.period}`}>
+              <div className="timeline-marker" aria-hidden="true" />
+              <div className="timeline-content">
+                <div className="timeline-top">
+                  <h3>{item.company}</h3>
+                  <span className="timeline-period">
+                    {item.period} · {item.location}
+                  </span>
+                </div>
+                <p className="timeline-place">{item.role}</p>
                 <p className="timeline-desc">{item.description}</p>
               </div>
             </article>

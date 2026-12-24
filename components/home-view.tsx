@@ -26,6 +26,7 @@ export function HomeView({
   newsletterAction
 }: HomeViewProps) {
   const { lang } = useLanguage();
+  const displayName = uiCopy[lang].name;
   const t = uiCopy[lang].home;
   const githubLink = profile.links.find((link) => link.label === "GitHub");
   const scholarLink = profile.links.find((link) => link.label === "Google Scholar");
@@ -35,7 +36,7 @@ export function HomeView({
       <section className="home-masthead">
         <div className="home-masthead-grid">
           <div className="home-masthead-copy">
-            <h1>{profile.name}</h1>
+            <h1>{displayName}</h1>
             <p className="home-intro">{t.intro}</p>
             <nav
               aria-label={lang === "zh" ? "个人链接" : "Profile links"}

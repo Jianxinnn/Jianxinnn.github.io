@@ -146,8 +146,8 @@ export function ArticleHeader({
         <Link className="article-author" href="/about">
           <span>
             {source?.status === "translation"
-              ? `${profile.name} (译)`
-              : profile.name}
+              ? `${uiCopy[lang].name} (译)`
+              : uiCopy[lang].name}
           </span>
         </Link>
         <span aria-hidden="true" className="article-dot">·</span>
