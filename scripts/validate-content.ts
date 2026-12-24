@@ -108,8 +108,20 @@ async function main() {
   await checkPublicAsset("profile.assets.logo", profile.assets.logo, errors, false);
   await checkPublicAsset("profile.assets.avatar", profile.assets.avatar, errors, false);
   await checkPublicAsset(
-    "profile.assets.homeSketch",
-    profile.assets.homeSketch,
+    "profile.assets.homeSketchBase",
+    profile.assets.homeSketchBase,
+    errors,
+    false
+  );
+  await checkPublicAsset(
+    "profile.assets.homeSketchEar",
+    profile.assets.homeSketchEar,
+    errors,
+    false
+  );
+  await checkPublicAsset(
+    "profile.assets.homeSketchPaw",
+    profile.assets.homeSketchPaw,
     errors,
     false
   );

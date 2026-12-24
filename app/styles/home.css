@@ -14,14 +14,14 @@
 
 .home-masthead-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 164px;
-  gap: 36px;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 48px;
   align-items: center;
 }
 
 .home-masthead-copy {
   min-width: 0;
-  max-width: 580px;
+  max-width: 630px;
 }
 
 .home-masthead-copy h1 {
@@ -86,26 +86,203 @@
   transform: translate(1.5px, -1.5px);
 }
 
-/* Hand-Drawn Pen-and-Ink Ash & Pikachu Sketch (Zero Box, Zero Frame) */
+/* Hand-Drawn Pen-and-Ink Ash & Animated Pikachu Sketch (Zero Box, Zero Frame) */
 .home-sketch-link {
   display: block;
-  justify-self: end;
+  justify-self: start;
+  margin-left: 8px;
+  color: var(--text);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .home-sketch-link:hover {
-  opacity: 0.84;
   transform: translateY(-2px);
 }
 
-.home-sketch-img {
+.home-sketch-stage {
+  position: relative;
   display: block;
-  width: 160px;
-  height: auto;
-  object-fit: contain;
+  width: 172px;
+  aspect-ratio: 560 / 553;
 }
 
-[data-theme="dark"] .home-sketch-img {
+.home-sketch-layer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.home-sketch-layer.is-ear,
+.home-sketch-layer.is-paw {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.home-sketch-layer.is-ear {
+  transform-origin: 13.4% 37.2%;
+  animation: pikachu-ear-twitch 4.6s ease-in-out infinite;
+}
+
+.home-sketch-layer.is-paw {
+  transform-origin: 15.2% 56%;
+  animation: pikachu-paw-wave 4.2s ease-in-out infinite;
+}
+
+.home-sketch-link:hover .home-sketch-layer.is-ear {
+  animation: pikachu-ear-hover 0.9s ease-in-out infinite;
+}
+
+.home-sketch-link:hover .home-sketch-layer.is-paw {
+  animation: pikachu-paw-hover 0.72s ease-in-out infinite;
+}
+
+.home-sketch-sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--cv-accent);
+}
+
+.sketch-spark {
+  opacity: 0;
+}
+
+.sketch-spark.is-bolt {
+  animation: pikachu-spark-idle 4.6s ease-in-out infinite;
+}
+
+.sketch-spark.is-wave-arc {
+  animation: pikachu-wave-arc-idle 4.2s ease-in-out infinite;
+}
+
+.sketch-spark.is-wave-arc-outer {
+  animation: pikachu-wave-arc-idle 4.2s ease-in-out 0.12s infinite;
+}
+
+.home-sketch-link:hover .sketch-spark.is-bolt {
+  animation: pikachu-spark-hover 0.9s ease-in-out infinite;
+}
+
+.home-sketch-link:hover .sketch-spark.is-wave-arc {
+  animation: pikachu-wave-arc-hover 0.72s ease-in-out infinite;
+}
+
+.home-sketch-link:hover .sketch-spark.is-wave-arc-outer {
+  animation: pikachu-wave-arc-hover 0.72s ease-in-out 0.1s infinite;
+}
+
+@keyframes pikachu-ear-twitch {
+  0%, 66%, 100% {
+    transform: rotate(0deg);
+  }
+  72% {
+    transform: rotate(-7.5deg);
+  }
+  78% {
+    transform: rotate(2.5deg);
+  }
+  84% {
+    transform: rotate(-4.5deg);
+  }
+  91% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pikachu-ear-hover {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-9deg);
+  }
+  60% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes pikachu-paw-wave {
+  0%, 54%, 100% {
+    transform: rotate(0deg);
+  }
+  62% {
+    transform: rotate(-9deg);
+  }
+  70% {
+    transform: rotate(4.5deg);
+  }
+  78% {
+    transform: rotate(-7deg);
+  }
+  86% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes pikachu-paw-hover {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  32% {
+    transform: rotate(-11deg);
+  }
+  68% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes pikachu-spark-idle {
+  0%, 68%, 90%, 100% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  75% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  83% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes pikachu-spark-hover {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  45% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes pikachu-wave-arc-idle {
+  0%, 56%, 86%, 100% {
+    opacity: 0;
+  }
+  64%, 76% {
+    opacity: 0.52;
+  }
+}
+
+@keyframes pikachu-wave-arc-hover {
+  0%, 100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+[data-theme="dark"] .home-sketch-layer {
   filter: invert(1) opacity(0.9);
 }
 

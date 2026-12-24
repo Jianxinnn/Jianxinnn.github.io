@@ -41,7 +41,9 @@ export const profile = {
   assets: {
     logo: "/assets/brand/brand-mark.svg",
     avatar: "/assets/brand/jianxin-tang.webp",
-    homeSketch: "/assets/brand/home-sketch.webp"
+    homeSketchBase: "/assets/brand/home-sketch-base.webp",
+    homeSketchEar: "/assets/brand/home-sketch-ear.webp",
+    homeSketchPaw: "/assets/brand/home-sketch-paw.webp"
   },
   nav: [
     { label: "Home", href: "/" },

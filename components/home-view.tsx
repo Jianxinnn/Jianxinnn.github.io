@@ -84,19 +84,70 @@ export function HomeView({
             className="home-sketch-link"
             href="/about"
           >
-            <img
-              alt={
-                lang === "zh"
-                  ? "手绘钢笔风训练家与肩上皮卡丘插画"
-                  : "Hand-drawn pen-and-ink sketch of a trainer with Pikachu on his shoulder"
-              }
-              className="home-sketch-img"
-              decoding="async"
-              fetchPriority="high"
-              height={553}
-              src={profile.assets.homeSketch}
-              width={560}
-            />
+            <span className="home-sketch-stage">
+              <img
+                alt={
+                  lang === "zh"
+                    ? "手绘钢笔风训练家与肩上皮卡丘插画"
+                    : "Hand-drawn pen-and-ink sketch of a trainer with Pikachu on his shoulder"
+                }
+                className="home-sketch-layer is-base"
+                decoding="async"
+                fetchPriority="high"
+                height={553}
+                src={profile.assets.homeSketchBase}
+                width={560}
+              />
+              <img
+                alt=""
+                aria-hidden="true"
+                className="home-sketch-layer is-ear"
+                decoding="async"
+                fetchPriority="high"
+                height={553}
+                src={profile.assets.homeSketchEar}
+                width={560}
+              />
+              <img
+                alt=""
+                aria-hidden="true"
+                className="home-sketch-layer is-paw"
+                decoding="async"
+                fetchPriority="high"
+                height={553}
+                src={profile.assets.homeSketchPaw}
+                width={560}
+              />
+              <svg
+                aria-hidden="true"
+                className="home-sketch-sparks"
+                fill="none"
+                viewBox="0 0 560 553"
+              >
+                <path
+                  className="sketch-spark is-bolt"
+                  d="M28 118 L18 134 L27 134 L16 150"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2.8"
+                />
+                <path
+                  className="sketch-spark is-wave-arc"
+                  d="M16 266 Q8 282 14 298"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth="2.4"
+                />
+                <path
+                  className="sketch-spark is-wave-arc-outer"
+                  d="M6 272 Q0 284 5 296"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth="2"
+                />
+              </svg>
+            </span>
           </Link>
         </div>
       </section>
