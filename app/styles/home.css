@@ -119,10 +119,16 @@
   pointer-events: none;
 }
 
+.home-sketch-layer.is-base {
+  position: relative;
+  z-index: 2;
+}
+
 .home-sketch-layer.is-ear,
 .home-sketch-layer.is-paw {
   position: absolute;
   inset: 0;
+  z-index: 1;
   will-change: transform;
 }
 
@@ -155,6 +161,7 @@
 .home-sketch-sparks {
   position: absolute;
   inset: 0;
+  z-index: 3;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -403,7 +410,7 @@
 }
 
 [data-theme="dark"] .home-sketch-layer {
-  filter: invert(1) opacity(0.9);
+  filter: brightness(0.84) sepia(0.06) contrast(0.97);
 }
 
 /* Shared Home Dual-Tone Section Header (Matches About Visual Language) */
