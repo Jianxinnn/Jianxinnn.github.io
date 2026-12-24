@@ -36,10 +36,9 @@
     "language": "zh",
     "source": {
       "status": "translation",
-      "label": "授权翻译 / 个人学习",
+      "label": "转载 / 翻译",
       "originalTitle": "Harness Engineering for Self-Improvement",
-      "originalUrl": "https://lilianweng.github.io/posts/2026-07-04-harness/",
-      "note": "经原作者 Lilian Weng 授权翻译转载，仅供个人学习。"
+      "originalUrl": "https://lilianweng.github.io/posts/2026-07-04-harness/"
     },
     "tags": [
       "AI agents",

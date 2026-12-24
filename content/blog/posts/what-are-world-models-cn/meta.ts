@@ -10,8 +10,7 @@ const meta = {
   category: "Technical explainers",
   language: "zh",
   source: {
-    status: "original",
-    note: "综合本地课件、Edmund Goodman 讲义和 NVIDIA Glossary 写成。"
+    status: "original"
   },
   tags: ["world models", "physical AI", "reinforcement learning"]
 } satisfies BlogPostMeta;

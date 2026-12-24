@@ -10,8 +10,7 @@ const meta = {
   category: "Technical explainers",
   language: "zh",
   source: {
-    status: "original",
-    note: "基于截至 2026-06-23 的本地调研报告，并核对 EvoDiff、DPLM、DPLM-2、DiMA、DSM、MeMDLM、DPLM-Evo 等一手论文和项目页面写成。"
+    status: "original"
   },
   tags: ["protein design", "diffusion models", "protein language models"]
 } satisfies BlogPostMeta

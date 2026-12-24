@@ -10,8 +10,7 @@ const meta = {
   category: "Technical explainers",
   language: "zh",
   source: {
-    status: "original",
-    note: "综合 arXiv、PMLR、OpenReview、NVIDIA Research 等公开论文与项目资料写成。"
+    status: "original"
   },
   tags: ["world models", "physical AI", "reinforcement learning"]
 } satisfies BlogPostMeta;

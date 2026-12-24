@@ -10,8 +10,7 @@ const meta = {
   category: "Technical explainers",
   language: "zh",
   source: {
-    status: "original",
-    note: "基于 OpenAI、Meta、Google DeepMind、World Labs 官方资料及相关论文整理，信息核对至 2026-06-24。"
+    status: "original"
   },
   tags: ["world models", "physical AI", "diffusion models"]
 } satisfies BlogPostMeta;
