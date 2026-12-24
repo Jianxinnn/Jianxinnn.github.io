@@ -1247,16 +1247,14 @@ a.about-rail-item:hover {
   border-radius: 2px;
   background: var(--cv-accent);
   opacity: 0;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.45s ease;
 }
 
-.publication-item.is-highlighted::before,
-.publication-item:target::before {
+.publication-item.is-highlighted::before {
   opacity: 1;
 }
 
-.publication-item.is-highlighted .publication-main h3 a,
-.publication-item:target .publication-main h3 a {
+.publication-item.is-highlighted .publication-main h3 a {
   color: var(--cv-accent);
 }
 

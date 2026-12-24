@@ -228,13 +228,14 @@ export const uiCopy = {
       ],
       navHeading: "Sections",
       nav: [
-        { id: "updates", index: "01", label: "Updates" },
+        { id: "news", index: "01", label: "News" },
         { id: "publications", index: "02", label: "Publications" },
         { id: "education", index: "03", label: "Education" },
         { id: "experience", index: "04", label: "Experience" }
       ],
-      updatesTitle: "Updates",
-      updates: [
+      newsTitle: "News",
+      // Edit items here to add or trim highlights (2–5 concise items recommended).
+      news: [
         {
           date: "2026.10",
           lead: "Selected for the ",
@@ -244,25 +245,11 @@ export const uiCopy = {
           targetId: ""
         },
         {
-          date: "2026.07",
+          date: "2026.01",
           lead: "Review on AI in biologic drug discovery published in ",
           highlight: "Acta Pharmaceutica Sinica B",
           tail: ".",
           targetId: "pub-apsb-2026"
-        },
-        {
-          date: "2026.05",
-          lead: "Review on AI in oncology drug discovery published in ",
-          highlight: "Advanced Cancer Research",
-          tail: ".",
-          targetId: "pub-acr-2026"
-        },
-        {
-          date: "2026.03",
-          lead: "Paper on LNP transfection efficiency prediction published in ",
-          highlight: "Briefings in Bioinformatics",
-          tail: ".",
-          targetId: "pub-bib-2026"
         }
       ],
       publicationsTitle: "Publications",
@@ -436,13 +423,14 @@ export const uiCopy = {
       ],
       navHeading: "页面跳转",
       nav: [
-        { id: "updates", index: "01", label: "动态" },
+        { id: "news", index: "01", label: "动态" },
         { id: "publications", index: "02", label: "发表" },
         { id: "education", index: "03", label: "教育" },
         { id: "experience", index: "04", label: "经历" }
       ],
-      updatesTitle: "近期动态",
-      updates: [
+      newsTitle: "近期动态",
+      // 在此增删动态条目（建议保留 2–5 条高含金量节点）
+      news: [
         {
           date: "2026.10",
           lead: "入选 ",
@@ -451,25 +439,11 @@ export const uiCopy = {
           targetId: ""
         },
         {
-          date: "2026.07",
+          date: "2026.01",
           lead: "生物药 AI 发现综述发表于 ",
           highlight: "Acta Pharmaceutica Sinica B",
           tail: "。",
           targetId: "pub-apsb-2026"
-        },
-        {
-          date: "2026.05",
-          lead: "肿瘤药物 AI 发现综述发表于 ",
-          highlight: "Advanced Cancer Research",
-          tail: "。",
-          targetId: "pub-acr-2026"
-        },
-        {
-          date: "2026.03",
-          lead: "脂质纳米颗粒转染效率预测论文发表于 ",
-          highlight: "Briefings in Bioinformatics",
-          tail: "。",
-          targetId: "pub-bib-2026"
         }
       ],
       publicationsTitle: "发表论文",

@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDownRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, type MouseEvent, useEffect, useState } from "react";
 import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
 import { useLanguage } from "@/components/language-provider";
 import { profile } from "@/content/profile";
@@ -21,7 +21,7 @@ function renderAuthors(authors: string) {
   );
 }
 
-const SECTION_IDS = ["updates", "publications", "education", "experience"] as const;
+const SECTION_IDS = ["news", "publications", "education", "experience"] as const;
 
 export function AboutView() {
   const { lang } = useLanguage();
@@ -30,36 +30,72 @@ export function AboutView() {
   const t = uiCopy[lang].about;
   const githubLink = profile.links.find((link) => link.label === "GitHub");
   const scholarLink = profile.links.find((link) => link.label === "Google Scholar");
-  const [activeSection, setActiveSection] = useState<string>("updates");
+  const [activeSection, setActiveSection] = useState<string>("news");
   const [highlightedPub, setHighlightedPub] = useState<string | null>(null);
 
   useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (!elements.length) return;
+    function updateActiveFromScroll() {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 36) {
+        setActiveSection("experience");
+        return;
+      }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+      if (window.scrollY < 48) {
+        setActiveSection("news");
+        return;
+      }
+
+      let current: string = "news";
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 130) {
+          current = id;
         }
-      },
-      { rootMargin: "-90px 0px -55% 0px", threshold: 0 }
-    );
+      }
+      setActiveSection(current);
+    }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    updateActiveFromScroll();
+    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateActiveFromScroll);
   }, []);
 
   useEffect(() => {
     if (!highlightedPub) return;
-    const timer = window.setTimeout(() => setHighlightedPub(null), 2200);
-    return () => window.clearTimeout(timer);
+    const timer = window.setTimeout(() => setHighlightedPub(null), 1800);
+    const clearOnPointer = () => setHighlightedPub(null);
+    window.addEventListener("pointerdown", clearOnPointer, { passive: true });
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pointerdown", clearOnPointer);
+    };
   }, [highlightedPub]);
+
+  function handleSectionJump(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    event.preventDefault();
+    setActiveSection(id);
+    if (id === "news") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function handlePubJump(event: MouseEvent<HTMLAnchorElement>, pubId: string) {
+    event.preventDefault();
+    const target = document.getElementById(pubId);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    setHighlightedPub(pubId);
+  }
 
   return (
     <div className="about-page">
@@ -150,7 +186,7 @@ export function AboutView() {
                     className={activeSection === item.id ? "is-active" : undefined}
                     href={`#${item.id}`}
                     key={item.id}
-                    onClick={() => setActiveSection(item.id)}
+                    onClick={(event) => handleSectionJump(event, item.id)}
                   >
                     <span className="about-rail-nav-idx">{item.index}</span>
                     <span>{item.label}</span>
@@ -193,14 +229,14 @@ export function AboutView() {
             )}
           </section>
 
-          <section className="about-section" id="updates">
+          <section className="about-section" id="news">
             <div className="about-sec-head">
-              <h2>{t.updatesTitle}</h2>
+              <h2>{t.newsTitle}</h2>
               <span className="about-sec-meta">2026</span>
             </div>
 
             <ol className="about-timeline">
-              {t.updates.map((item, index) => (
+              {t.news.map((item, index) => (
                 <li
                   className={`about-timeline-item${index === 0 ? " is-latest" : ""}`}
                   key={`${item.date}-${item.highlight}`}
@@ -215,7 +251,7 @@ export function AboutView() {
                       <a
                         className="about-timeline-jump"
                         href={`#${item.targetId}`}
-                        onClick={() => setHighlightedPub(item.targetId)}
+                        onClick={(event) => handlePubJump(event, item.targetId)}
                       >
                         <em>{item.highlight}</em>
                         <ArrowDownRight aria-hidden="true" size={12} strokeWidth={2} />
