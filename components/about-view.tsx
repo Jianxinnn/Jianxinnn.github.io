@@ -233,7 +233,6 @@ export function AboutView() {
           <section className="about-section" id="news">
             <div className="about-sec-head">
               <h2>{t.newsTitle}</h2>
-              <span className="about-sec-meta">2026</span>
             </div>
 
             <ol className="about-timeline">

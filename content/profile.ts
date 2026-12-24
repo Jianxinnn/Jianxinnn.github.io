@@ -59,7 +59,7 @@ export const profile = {
     }
   ],
   bio: [
-    "I am Jianxin Tang, currently pursuing a Ph.D. in Pharmacy at East China Normal University (ECNU). My research centers on AI for Science—combining computational methods with biochemical expertise across protein and enzyme engineering, de novo protein design, protein foundation models, and research agents, with a particular focus on genome editing tools and enzyme catalysis.",
+    "I am Jianxin Tang, currently pursuing a Ph.D. in Pharmacy at East China Normal University (ECNU). My research centers on AI for Science—combining computational methods with biochemical expertise, currently working on collaborative research in genome editing tool design, selective catalysis, and protein engineering agents.",
     "Feel free to reach out for discussion or collaboration."
   ],
   readings: [] as Reading[],

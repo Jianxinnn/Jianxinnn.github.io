@@ -222,7 +222,7 @@ export const uiCopy = {
       location: "Shanghai, China",
       ecnuUrl: "https://english.ecnu.edu.cn/",
       researchSummary:
-        "My research centers on AI for Science—combining computational methods with biochemical expertise across protein and enzyme engineering, de novo protein design, protein foundation models, and research agents, with a particular focus on genome editing tools and enzyme catalysis. Feel free to reach out for discussion or collaboration.",
+        "My research centers on AI for Science—combining computational methods with biochemical expertise, currently working on collaborative research in genome editing tool design, selective catalysis, and protein engineering agents. Feel free to reach out for discussion or collaboration.",
       focusHeading: "Research Focus",
       focusTopics: [
         "Protein & Enzyme Engineering",
@@ -274,7 +274,7 @@ export const uiCopy = {
           period: "2022.10 – 2023.02",
           location: "Beijing",
           description:
-            "Built a large-scale NCBI mRNA CDS corpus, led research on the codon language model CodonESM (zero/few-shot & fine-tuning), and deployed deep-learning models for protein expression prediction."
+            "Worked on mRNA research, including protein expression prediction and codon pre-trained language models."
         },
         {
           company: "BASF",
@@ -443,7 +443,7 @@ export const uiCopy = {
       location: "中国 · 上海",
       ecnuUrl: "https://www.ecnu.edu.cn/",
       researchSummary:
-        "主要方向为 AI for Science，结合计算方法与生物化学背景，开展蛋白质与酶工程、蛋白从头设计、蛋白基础大模型及科研智能体相关工作，在基因编辑工具与酶催化等方向有较为深入的研究。欢迎通过邮件交流想法或探讨合作。",
+        "主要方向为 AI for Science，结合计算方法与生物化学背景，目前主要从事基因编辑工具设计、选择性催化、蛋白工程化智能体设计等合作研究。欢迎通过邮件交流想法或探讨合作。",
       focusHeading: "研究方向",
       focusTopics: [
         "蛋白与酶工程",
@@ -494,7 +494,7 @@ export const uiCopy = {
           period: "2022.10 – 2023.02",
           location: "北京",
           description:
-            "基于 NCBI 构建大规模 mRNA CDS 语料库，主研密码子预训练模型 CodonESM（Zero/Few-shot 与微调），并开发部署蛋白表达量预测模型。"
+            "主要负责 mRNA 相关研究，包括表达量预测与密码子预训练模型等。"
         },
         {
           company: "巴斯夫（BASF）",
