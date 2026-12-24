@@ -3584,18 +3584,29 @@ a.about-rail-item:hover {
 }
 
 /* =========================================================
-   Projects Page (Minimal Editorial Monograph — Read.cv / Paco Craft)
+   Projects Page (Compact 980px Editorial Index — Unified with Blog & About)
    ========================================================= */
 
 .projects-page {
-  width: min(840px, calc(100% - 48px));
+  width: min(980px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 44px 0 96px;
+  padding: 40px 0 96px;
 }
 
 .projects-header {
-  padding-bottom: 24px;
+  position: relative;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--line);
+}
+
+.projects-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 28px;
+  height: 2px;
+  background: var(--cv-accent);
 }
 
 .projects-header-row {
@@ -3666,131 +3677,137 @@ a.about-rail-item:hover {
   display: grid;
 }
 
-.project-entry {
+.project-row {
   display: grid;
-  gap: 12px;
-  padding: 32px 0 40px;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.project-entry:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
+.project-row.has-thumb {
+  grid-template-columns: 52px minmax(0, 1fr) 216px;
+  gap: 20px 32px;
+  align-items: center;
 }
 
-.project-entry-head {
+.project-row-year {
+  align-self: start;
+  padding-top: 4px;
+  color: var(--text-secondary);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.project-row-copy {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.project-row-title-line {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-}
-
-.project-entry-title-group {
-  display: inline-flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.project-entry h2 {
-  margin: 0;
-  color: var(--text);
-  font-family: var(--heading-font);
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.022em;
-  line-height: 1.2;
-}
-
-.project-entry h2 a {
-  color: inherit;
-  transition: color 0.14s ease;
-}
-
-.project-entry h2 a:hover {
-  color: var(--cv-accent);
-}
-
-.project-entry-sub {
-  color: var(--muted);
-  font-family: var(--serif-font);
-  font-size: 15px;
-  line-height: 1.3;
-}
-
-.project-entry-links {
-  display: inline-flex;
-  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.project-entry-link {
+.project-row h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--ui-font);
+  font-size: 18.5px;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  line-height: 1.32;
+}
+
+.project-row h2 a {
+  color: inherit;
+  transition: color 0.14s ease;
+}
+
+.project-row h2 a:hover {
+  color: var(--cv-accent);
+}
+
+.project-row-sub {
+  color: var(--muted);
+  font-family: var(--serif-font);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.project-row-summary {
+  max-width: 600px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14.25px;
+  line-height: 1.66;
+}
+
+.project-row-foot {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 2px;
+}
+
+.project-row-meta {
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 11.5px;
+}
+
+.project-row-link {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   color: var(--cv-accent);
   font-family: var(--mono-font);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   transition: opacity 0.14s ease;
 }
 
-.project-entry-link:hover {
+.project-row-link:hover {
   opacity: 0.72;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-.project-entry-summary {
-  max-width: 720px;
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.72;
-}
-
-.project-entry-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 0;
-  color: var(--muted);
-  font-family: var(--mono-font);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Gallery Plate (Zero Fake Chrome, Zero Gray Mat, Full Legible Width) */
-.project-plate {
+.project-row-thumb {
   display: block;
-  margin-top: 10px;
+  width: 216px;
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: #ffffff;
-  box-shadow: 0 12px 32px -22px rgba(17, 19, 24, 0.2);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.18s ease, opacity 0.18s ease;
 }
 
-[data-theme="dark"] .project-plate {
+[data-theme="dark"] .project-row-thumb {
   border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 18px 42px -20px rgba(0, 0, 0, 0.65);
 }
 
-a.project-plate:hover {
+a.project-row-thumb:hover {
   border-color: var(--cv-accent-line);
-  transform: translateY(-2px);
-  box-shadow: 0 18px 40px -22px rgba(27, 79, 122, 0.22);
+  opacity: 0.92;
 }
 
-.project-plate img {
+.project-row-thumb img {
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 10;
   height: auto;
+  object-fit: cover;
+  object-position: top left;
 }
 
 .simple-page-header {
@@ -4195,6 +4212,15 @@ a.project-plate:hover {
     display: none;
   }
 
+  .project-row.has-thumb {
+    grid-template-columns: 44px minmax(0, 1fr) 168px;
+    gap: 16px 20px;
+  }
+
+  .project-row-thumb {
+    width: 168px;
+  }
+
   .blog-card {
     grid-template-columns: minmax(0, 1fr) 48px 132px;
     gap: 16px;
@@ -4412,12 +4438,24 @@ a.project-plate:hover {
     padding: 28px 0 72px;
   }
 
-  .project-entry {
-    padding: 24px 0 32px;
+  .project-row,
+  .project-row.has-thumb {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px 0;
   }
 
-  .project-entry h2 {
-    font-size: 21px;
+  .project-row:not(.is-year-start) .project-row-year {
+    display: none;
+  }
+
+  .project-row-year {
+    padding-top: 0;
+  }
+
+  .project-row-thumb {
+    width: 100%;
+    max-width: 280px;
   }
 
   .blog-card,

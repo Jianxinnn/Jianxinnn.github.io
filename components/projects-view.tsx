@@ -68,7 +68,9 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
       </header>
 
       <div className="projects-feed">
-        {visibleProjects.map((project) => {
+        {visibleProjects.map((project, index) => {
+          const showYear =
+            index === 0 || visibleProjects[index - 1]?.year !== project.year;
           const title = getLocalized(lang, project.title, project.titleZh);
           const subtitle = project.subtitle
             ? getLocalized(lang, project.subtitle, project.subtitleZh)
@@ -78,11 +80,19 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
             ? getLocalized(lang, project.meta, project.metaZh)
             : "";
           const primaryLink = project.links[0];
+          const hasImage = Boolean(project.image);
 
           return (
-            <article className="project-entry" key={project.slug}>
-              <div className="project-entry-head">
-                <div className="project-entry-title-group">
+            <article
+              className={`project-row${hasImage ? " has-thumb" : ""}${
+                showYear ? " is-year-start" : ""
+              }`}
+              key={project.slug}
+            >
+              <div className="project-row-year">{showYear ? project.year : ""}</div>
+
+              <div className="project-row-copy">
+                <div className="project-row-title-line">
                   <h2>
                     {primaryLink ? (
                       <a
@@ -97,57 +107,46 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
                     )}
                   </h2>
                   {subtitle ? (
-                    <span className="project-entry-sub">{subtitle}</span>
+                    <span className="project-row-sub">{subtitle}</span>
                   ) : null}
                 </div>
 
-                {project.links.length ? (
-                  <div className="project-entry-links">
-                    {project.links.map((link, idx) => (
-                      <Fragment key={`${link.label}-${link.href}`}>
-                        {idx > 0 ? (
-                          <span aria-hidden="true" className="publication-sep">
-                            ·
-                          </span>
-                        ) : null}
-                        <a
-                          className="project-entry-link"
-                          href={link.href}
-                          rel="noopener noreferrer"
-                          target="_blank"
-                        >
-                          <span>{translateLinkLabel(link.label, lang)}</span>
-                          <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.9} />
-                        </a>
-                      </Fragment>
-                    ))}
-                  </div>
-                ) : null}
+                <p className="project-row-summary">{summary}</p>
+
+                <div className="project-row-foot">
+                  {meta ? <span className="project-row-meta">{meta}</span> : null}
+                  {project.links.map((link, idx) => (
+                    <Fragment key={`${link.label}-${link.href}`}>
+                      {meta || idx > 0 ? (
+                        <span aria-hidden="true" className="publication-sep">
+                          ·
+                        </span>
+                      ) : null}
+                      <a
+                        className="project-row-link"
+                        href={link.href}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <span>{translateLinkLabel(link.label, lang)}</span>
+                        <ArrowUpRight aria-hidden="true" size={11.5} strokeWidth={1.9} />
+                      </a>
+                    </Fragment>
+                  ))}
+                </div>
               </div>
-
-              <p className="project-entry-summary">{summary}</p>
-
-              <p className="project-entry-meta">
-                <span>{project.year}</span>
-                {meta ? (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{meta}</span>
-                  </>
-                ) : null}
-              </p>
 
               {project.image ? (
                 primaryLink ? (
                   <a
                     aria-label={`${title} (${primaryLink.label})`}
-                    className="project-plate"
+                    className="project-row-thumb"
                     href={primaryLink.href}
                     rel="noopener noreferrer"
                     target="_blank"
                   >
                     <img
-                      alt={`${title} interface`}
+                      alt={`${title} preview`}
                       decoding="async"
                       fetchPriority="high"
                       height={project.imageHeight ?? 606}
@@ -156,9 +155,9 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
                     />
                   </a>
                 ) : (
-                  <div className="project-plate">
+                  <div className="project-row-thumb">
                     <img
-                      alt={`${title} interface`}
+                      alt={`${title} preview`}
                       decoding="async"
                       height={project.imageHeight ?? 606}
                       src={project.image}
