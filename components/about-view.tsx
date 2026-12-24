@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Mail, MapPin, Rss } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Fragment } from "react";
 import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
 import { useLanguage } from "@/components/language-provider";
@@ -31,220 +31,172 @@ export function AboutView() {
 
   return (
     <div className="about-page">
-      <div className="about-dossier-layout">
-        {/* Sticky Compact Left Identity Rail */}
+      {/* Row 1: Compact 3-Part Editorial Masthead */}
+      <header className="cv-header">
+        <div className="cv-portrait-wrap">
+          <img
+            alt={`${displayName} portrait`}
+            className="cv-portrait"
+            decoding="async"
+            fetchPriority="high"
+            height={658}
+            src={profile.assets.avatar}
+            width={720}
+          />
+        </div>
+
+        <div className="cv-identity">
+          <div className="cv-name-line">
+            <h1>{displayName}</h1>
+            <span className="cv-alt-name">{secondaryName}</span>
+          </div>
+          <p className="cv-bio">{t.bio}</p>
+        </div>
+
         <aside
-          className="about-sidebar"
-          aria-label={lang === "zh" ? "个人信息与联系方式" : "Profile and contact links"}
+          className="cv-contact-col"
+          aria-label={lang === "zh" ? "联系方式" : "Contact details"}
         >
-          <div className="about-sidebar-sticky">
-            <div className="portrait-frame">
-              <img
-                alt={`${displayName} portrait`}
-                className="profile-card-photo"
-                decoding="async"
-                fetchPriority="high"
-                height={658}
-                src={profile.assets.avatar}
-                width={720}
-              />
-            </div>
-
-            <div className="about-id-block">
-              <h1>{displayName}</h1>
-              <p className="about-secondary-name">{secondaryName}</p>
-              <p className="about-path-line">{t.path}</p>
-              <p className="about-credential">{t.credential}</p>
-            </div>
-
-            <div className="about-meta-list">
-              <span className="about-meta-row">
-                <MapPin aria-hidden="true" size={13} strokeWidth={1.85} />
-                <span>{t.location}</span>
-              </span>
-              <a className="about-meta-row" href={`mailto:${profile.email}`}>
-                <Mail aria-hidden="true" size={13} strokeWidth={1.85} />
-                <span>{profile.email}</span>
+          <span className="cv-contact-loc">{t.location}</span>
+          <a className="cv-contact-email" href={`mailto:${profile.email}`}>
+            <Mail aria-hidden="true" size={13} strokeWidth={1.85} />
+            <span>{profile.email}</span>
+          </a>
+          <div className="cv-contact-links">
+            {scholarLink ? (
+              <a
+                href={scholarLink.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <GoogleScholarIcon size={13} />
+                <span>Scholar</span>
+                <ArrowUpRight aria-hidden="true" size={11} strokeWidth={1.85} />
               </a>
-              {scholarLink ? (
-                <a
-                  className="about-meta-row"
-                  href={scholarLink.href}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <GoogleScholarIcon size={13} />
-                  <span>Google Scholar</span>
-                  <ArrowUpRight aria-hidden="true" size={11} strokeWidth={1.85} />
-                </a>
-              ) : null}
-              {githubLink ? (
-                <a
-                  className="about-meta-row"
-                  href={githubLink.href}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <GitHubIcon size={13} />
-                  <span>GitHub</span>
-                  <ArrowUpRight aria-hidden="true" size={11} strokeWidth={1.85} />
-                </a>
-              ) : null}
-              <a className="about-meta-row" href="/rss.xml">
-                <Rss aria-hidden="true" size={13} strokeWidth={1.85} />
-                <span>RSS</span>
+            ) : null}
+            {githubLink ? (
+              <a
+                href={githubLink.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <GitHubIcon size={13} />
+                <span>GitHub</span>
+                <ArrowUpRight aria-hidden="true" size={11} strokeWidth={1.85} />
               </a>
-            </div>
-
-            <nav
-              aria-label={lang === "zh" ? "页面导航" : "On this page"}
-              className="about-jump-nav"
-            >
-              <a href="#overview">{t.toc.overview}</a>
-              <a href="#highlights">{t.toc.highlights}</a>
-              <a href="#publications">{t.toc.publications}</a>
-              <a href="#background">{t.toc.background}</a>
-            </nav>
+            ) : null}
           </div>
         </aside>
+      </header>
 
-        {/* Right High-Density Academic Stream */}
-        <div className="about-stream">
-          <section className="about-stream-section is-first" id="overview">
-            <p className="about-lead">
-              {t.bioIntroPrefix}
-              <strong>{t.bioSchool1}</strong>
-              {t.bioIntroMid}
-              <strong>{t.bioHonor}</strong>
-              {t.bioIntroMid2}
-              <strong>{t.bioSchool2}</strong>
-              {t.bioIntroSuffix}
-            </p>
-            <p className="about-sublead">{t.bioSecond}</p>
-            <ul className="about-pillars-list">
-              {t.researchPillars.map((pillar) => (
-                <li key={pillar.title}>
-                  <strong>{pillar.title}</strong>
-                  <span aria-hidden="true">{lang === "zh" ? "：" : ": "}</span>
-                  <span>{pillar.description}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="about-contact-note">{t.contactPrompt}</p>
-          </section>
+      {/* Row 2: 4-Column Horizontal Research Pillars Band */}
+      <section
+        aria-label={lang === "zh" ? "研究方向" : "Research focus"}
+        className="cv-pillars-band"
+      >
+        {t.pillars.map((pillar) => (
+          <article className="cv-pillar" key={pillar.index}>
+            <span aria-hidden="true" className="cv-pillar-num">
+              {pillar.index}
+            </span>
+            <h2>{pillar.title}</h2>
+            <p>{pillar.description}</p>
+          </article>
+        ))}
+      </section>
 
-          <section className="about-stream-section" id="highlights">
-            <div className="about-stream-head">
-              <h2>{t.highlightsTitle}</h2>
-            </div>
-            <ul className="about-highlights-list">
-              {t.highlights.map((item, idx) => (
-                <li key={`${item.year}-${idx}`}>
-                  <span className="about-highlight-year">{item.year}</span>
-                  <span className="about-highlight-text">{item.text}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="about-stream-section" id="publications">
-            <div className="about-stream-head">
-              <h2>{t.publicationsTitle}</h2>
-              {scholarLink ? (
-                <a
-                  className="about-stream-head-link"
-                  href={scholarLink.href}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span>
-                    {t.publicationsNote} Google Scholar
-                  </span>
-                  <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.85} />
-                </a>
-              ) : null}
-            </div>
-            <div className="publication-list">
-              {profile.publications.map((publication) => (
-                <article
-                  className="publication-item"
-                  key={`${publication.year}-${publication.title}`}
-                >
-                  <div className="publication-year">{publication.year}</div>
-                  <div className="publication-main">
-                    <h3>{publication.title}</h3>
-                    <p className="publication-authors">
-                      {renderAuthors(publication.authors)}
-                    </p>
-                    <div className="publication-bottom">
-                      <p className="publication-venue">{publication.venue}</p>
-                      {publication.links.length ? (
-                        <div className="publication-links">
-                          {publication.links.map((link) => (
-                            <a
-                              href={link.href}
-                              key={link.label}
-                              rel="noopener noreferrer"
-                              target="_blank"
-                            >
-                              <span>{translateLinkLabel(link.label, lang)}</span>
-                              <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.9} />
-                            </a>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
+      {/* Row 3: Compact Asymmetric 2-Column Body (Publications | Education & Industry) */}
+      <div className="cv-main-grid">
+        <section className="cv-col-pubs" aria-labelledby="cv-pubs-heading">
+          <div className="cv-section-head">
+            <h2 id="cv-pubs-heading">{t.publicationsTitle}</h2>
+            {scholarLink ? (
+              <a
+                className="cv-head-link"
+                href={scholarLink.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span>{t.scholarLabel}</span>
+                <ArrowUpRight aria-hidden="true" size={12} strokeWidth={1.85} />
+              </a>
+            ) : null}
+          </div>
+          <div className="publication-list">
+            {profile.publications.map((publication) => (
+              <article
+                className="publication-item"
+                key={`${publication.year}-${publication.title}`}
+              >
+                <div className="publication-year">{publication.year}</div>
+                <div className="publication-main">
+                  <h3>{publication.title}</h3>
+                  <p className="publication-authors">
+                    {renderAuthors(publication.authors)}
+                  </p>
+                  <div className="publication-bottom">
+                    <p className="publication-venue">{publication.venue}</p>
+                    {publication.links.length ? (
+                      <div className="publication-links">
+                        {publication.links.map((link) => (
+                          <a
+                            href={link.href}
+                            key={link.label}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            <span>{translateLinkLabel(link.label, lang)}</span>
+                            <ArrowUpRight aria-hidden="true" size={11} strokeWidth={1.9} />
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <aside className="cv-col-history" aria-label={lang === "zh" ? "背景经历" : "Background"}>
+          <section className="cv-history-block" aria-labelledby="cv-edu-heading">
+            <div className="cv-section-head">
+              <h2 id="cv-edu-heading">{t.educationTitle}</h2>
+            </div>
+            <div className="cv-stack">
+              {t.education.map((item) => (
+                <article className="cv-entry" key={`${item.school}-${item.period}`}>
+                  <div className="cv-entry-top">
+                    <h3>{item.school}</h3>
+                    <span className="cv-entry-period">{item.period}</span>
+                  </div>
+                  <p className="cv-entry-role">{item.degree}</p>
+                  {item.note ? <p className="cv-entry-note">{item.note}</p> : null}
                 </article>
               ))}
             </div>
           </section>
 
-          <section className="about-stream-section" id="background">
-            <div className="about-stream-head">
-              <h2>{t.backgroundTitle}</h2>
+          <section className="cv-history-block" aria-labelledby="cv-ind-heading">
+            <div className="cv-section-head">
+              <h2 id="cv-ind-heading">{t.industryTitle}</h2>
             </div>
-
-            <div className="about-bg-group">
-              <p className="about-bg-label">{t.educationLabel}</p>
-              <div className="compact-cv-list">
-                {t.education.map((item) => (
-                  <article className="compact-cv-row" key={`${item.school}-${item.period}`}>
-                    <div className="compact-cv-period">{item.period}</div>
-                    <div className="compact-cv-main">
-                      <div className="compact-cv-title-line">
-                        <h3>{item.school}</h3>
-                        <span className="compact-cv-role">{item.degree}</span>
-                      </div>
-                      {item.note ? <p className="compact-cv-desc">{item.note}</p> : null}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            <div className="about-bg-group">
-              <p className="about-bg-label">{t.industryLabel}</p>
-              <div className="compact-cv-list">
-                {t.industry.map((item) => (
-                  <article className="compact-cv-row" key={`${item.company}-${item.period}`}>
-                    <div className="compact-cv-period">
-                      <span>{item.period}</span>
-                      <span className="compact-cv-loc">{item.location}</span>
-                    </div>
-                    <div className="compact-cv-main">
-                      <div className="compact-cv-title-line">
-                        <h3>{item.company}</h3>
-                        <span className="compact-cv-role">{item.role}</span>
-                      </div>
-                      <p className="compact-cv-desc">{item.description}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+            <div className="cv-stack">
+              {t.industry.map((item) => (
+                <article className="cv-entry" key={`${item.company}-${item.period}`}>
+                  <div className="cv-entry-top">
+                    <h3>{item.company}</h3>
+                    <span className="cv-entry-period">{item.period}</span>
+                  </div>
+                  <p className="cv-entry-role">
+                    {item.role} · {item.location}
+                  </p>
+                  <p className="cv-entry-desc">{item.description}</p>
+                </article>
+              ))}
             </div>
           </section>
-        </div>
+        </aside>
       </div>
     </div>
   );
