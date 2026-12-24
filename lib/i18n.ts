@@ -215,23 +215,45 @@ export const uiCopy = {
     },
     about: {
       affiliation: "Ph.D. Candidate, ECNU",
+      fieldTag: "AI for Science · Protein Design",
       location: "Shanghai, China",
+      writingLabel: "Writing & Notes",
       ecnuUrl: "https://english.ecnu.edu.cn/",
       ecustUrl: "https://www.ecust.edu.cn/",
+      honorProgram:
+        "2026 CAST Young Science and Technology Talent Cultivation Program (Doctoral Track)",
       researchLead:
-        "My research lies at the intersection of AI for Science and protein engineering, closing the loop between computational design and wet-lab validation:",
+        "My research sits at the intersection of AI and protein science, focusing on four core directions:",
       focusLines: [
         {
-          label: "Protein & Enzyme Design",
+          label: "Protein & Enzyme Engineering",
           detail:
-            "computational optimization of genome editors and catalytic enzymes; structure-guided de novo design of functional binders and VHH nanobodies."
+            "rational optimization, activity enhancement, and discovery of genome editors and catalytic enzymes."
         },
         {
-          label: "Foundation Models & Agents",
+          label: "De Novo Protein Design",
           detail:
-            "multimodal protein LLM post-training (SFT/DPO), inverse folding, and autonomous research agents for end-to-end protein design."
+            "designing novel functional proteins and antibodies tailored to specific biological targets."
+        },
+        {
+          label: "Autonomous Research Agents",
+          detail:
+            "building AI research agents that assist protein design from hypothesis generation to iterative optimization."
+        },
+        {
+          label: "Protein Foundation Models",
+          detail:
+            "developing general-purpose protein models for property prediction and molecular design."
         }
       ],
+      nav: [
+        { id: "overview", index: "01", label: "Overview" },
+        { id: "publications", index: "02", label: "Publications" },
+        { id: "education", index: "03", label: "Education" },
+        { id: "experience", index: "04", label: "Experience" }
+      ],
+      collabNote:
+        "Open to discussion and collaboration on protein design, enzyme engineering, and AI for Science.",
       publicationsTitle: "Publications",
       scholarLabel: "Google Scholar",
       educationTitle: "Education",
@@ -240,7 +262,7 @@ export const uiCopy = {
           school: "East China Normal University",
           degree: "Ph.D. Candidate in Pharmacy",
           period: "2023 – 2027",
-          note: "2026 CAST Young Science and Technology Talent Cultivation Program (Doctoral Track)"
+          note: "CAST Young Science and Technology Talent Cultivation Program (Doctoral Track, 2026)"
         },
         {
           school: "East China University of Science and Technology",
@@ -390,23 +412,39 @@ export const uiCopy = {
     },
     about: {
       affiliation: "华东师范大学 · 药学博士在读",
-      location: "上海",
+      fieldTag: "AI for Science · 蛋白质设计",
+      location: "中国 · 上海",
+      writingLabel: "博客与笔记",
       ecnuUrl: "https://www.ecnu.edu.cn/",
       ecustUrl: "https://www.ecust.edu.cn/",
+      honorProgram: "2026 年中国科协青年科技人才培育工程博士生专项计划",
       researchLead:
-        "研究聚焦 AI for Science 与蛋白质工程交叉方向，围绕干湿实验闭环开展计算方法与系统构建：",
+        "我的研究聚焦人工智能与蛋白质科学交叉领域，目前主要围绕以下四个方向开展干湿实验闭环研究：",
       focusLines: [
         {
-          label: "蛋白与酶工程设计",
-          detail:
-            "基因编辑酶与催化酶的计算优化改造，以及功能蛋白 Binder 与 VHH 纳米抗体的从头设计。"
+          label: "蛋白与酶工程",
+          detail: "面向基因编辑酶与催化酶，开展理性改造、活性优化与新型酶发掘。"
         },
         {
-          label: "基础模型与科研智能体",
-          detail:
-            "多模态蛋白大模型后训练（SFT/DPO）、逆折叠建模与蛋白设计自主科研智能体。"
+          label: "蛋白从头设计",
+          detail: "围绕特定靶点与功能需求，设计全新的功能蛋白与抗体分子。"
+        },
+        {
+          label: "自主科研智能体",
+          detail: "构建面向蛋白质研究的自主智能体，辅助从方案设计到迭代优化的全流程。"
+        },
+        {
+          label: "蛋白基础大模型",
+          detail: "研发理解蛋白质序列与结构规律的基础模型，用于性质预测与分子设计。"
         }
       ],
+      nav: [
+        { id: "overview", index: "01", label: "个人简介" },
+        { id: "publications", index: "02", label: "发表论文" },
+        { id: "education", index: "03", label: "教育背景" },
+        { id: "experience", index: "04", label: "实习经历" }
+      ],
+      collabNote: "欢迎就蛋白质工程、蛋白设计与 AI for Science 方向邮件交流合作。",
       publicationsTitle: "发表论文",
       scholarLabel: "Google Scholar",
       educationTitle: "教育背景",
@@ -415,7 +453,7 @@ export const uiCopy = {
           school: "华东师范大学",
           degree: "药学博士（在读）",
           period: "2023 – 2027",
-          note: "入选 2026 年中国科协青年科技人才培育工程博士生专项计划"
+          note: "中国科协青年科技人才培育工程博士生专项计划（2026）"
         },
         {
           school: "华东理工大学",

@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, BookOpen, Mail, MapPin } from "lucide-react";
 import { Fragment } from "react";
 import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
 import { useLanguage } from "@/components/language-provider";
@@ -38,7 +39,7 @@ export function AboutView() {
           aria-label={lang === "zh" ? "个人信息与联系方式" : "Profile and contacts"}
         >
           <div className="about-rail-sticky">
-            <div className="about-portrait-ring">
+            <div className="about-portrait-frame">
               <img
                 alt={`${displayName} portrait`}
                 className="about-portrait-img"
@@ -58,17 +59,18 @@ export function AboutView() {
                 </span>
               </h1>
               <p className="about-rail-affil">{t.affiliation}</p>
+              <p className="about-rail-field">{t.fieldTag}</p>
             </div>
 
             <div className="about-rail-links">
               <span className="about-rail-item">
-                <span className="about-rail-icon is-pin">
+                <span className="about-rail-icon">
                   <MapPin aria-hidden="true" size={14} strokeWidth={1.9} />
                 </span>
                 <span>{t.location}</span>
               </span>
               <a className="about-rail-item" href={`mailto:${profile.email}`}>
-                <span className="about-rail-icon is-mail">
+                <span className="about-rail-icon">
                   <Mail aria-hidden="true" size={14} strokeWidth={1.9} />
                 </span>
                 <span>{profile.email}</span>
@@ -93,64 +95,91 @@ export function AboutView() {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <span className="about-rail-icon is-github">
+                  <span className="about-rail-icon">
                     <GitHubIcon size={14} />
                   </span>
                   <span>GitHub</span>
                 </a>
               ) : null}
+              <Link className="about-rail-item" href="/blog">
+                <span className="about-rail-icon">
+                  <BookOpen aria-hidden="true" size={14} strokeWidth={1.9} />
+                </span>
+                <span>{t.writingLabel}</span>
+              </Link>
             </div>
+
+            <nav
+              aria-label={lang === "zh" ? "页面导览" : "On this page"}
+              className="about-rail-nav"
+            >
+              {t.nav.map((item) => (
+                <a href={`#${item.id}`} key={item.id}>
+                  <span className="about-rail-nav-idx">{item.index}</span>
+                  <span>{item.label}</span>
+                </a>
+              ))}
+            </nav>
+
+            <p className="about-rail-note">{t.collabNote}</p>
           </div>
         </aside>
 
         {/* Right Compact Content Column */}
         <div className="about-content">
           <section className="about-section is-intro" id="overview">
-            {lang === "zh" ? (
-              <p className="about-bio-text">
-                <strong>唐建新</strong>，现为
-                <a
-                  className="about-inline-link"
-                  href={t.ecnuUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  华东师范大学
-                </a>
-                药学博士在读；此前于
-                <a
-                  className="about-inline-link"
-                  href={t.ecustUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  华东理工大学
-                </a>
-                获生物与医药硕士学位。{t.researchLead}
-              </p>
-            ) : (
-              <p className="about-bio-text">
-                I am <strong>Jianxin Tang</strong>, a Ph.D. candidate in Pharmacy at{" "}
-                <a
-                  className="about-inline-link"
-                  href={t.ecnuUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  East China Normal University
-                </a>{" "}
-                (M.S. in Biology and Medicine,{" "}
-                <a
-                  className="about-inline-link"
-                  href={t.ecustUrl}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  ECUST
-                </a>
-                ). {t.researchLead}
-              </p>
-            )}
+            <div className="about-bio-stack">
+              {lang === "zh" ? (
+                <p className="about-bio-text">
+                  <strong>唐建新</strong>，现为
+                  <a
+                    className="about-inline-link"
+                    href={t.ecnuUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    华东师范大学
+                  </a>
+                  药学博士在读，入选 <strong>{t.honorProgram}</strong>
+                  ；此前于
+                  <a
+                    className="about-inline-link"
+                    href={t.ecustUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    华东理工大学
+                  </a>
+                  获生物与医药硕士学位。
+                </p>
+              ) : (
+                <p className="about-bio-text">
+                  I am <strong>Jianxin Tang</strong>, a Ph.D. candidate in Pharmacy at{" "}
+                  <a
+                    className="about-inline-link"
+                    href={t.ecnuUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    East China Normal University
+                  </a>{" "}
+                  (ECNU) and a recipient of the{" "}
+                  <strong>{t.honorProgram}</strong>. Previously, I earned my M.S. in
+                  Biology and Medicine from{" "}
+                  <a
+                    className="about-inline-link"
+                    href={t.ecustUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    East China University of Science and Technology
+                  </a>{" "}
+                  (ECUST).
+                </p>
+              )}
+
+              <p className="about-bio-lead">{t.researchLead}</p>
+            </div>
 
             <ul
               aria-label={lang === "zh" ? "研究方向" : "Research focus"}
