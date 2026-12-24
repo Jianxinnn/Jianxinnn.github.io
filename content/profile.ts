@@ -12,6 +12,7 @@ export type Reading = {
 };
 
 export type Publication = {
+  id: string;
   authors: string;
   links: Array<{
     label: string;
@@ -63,6 +64,7 @@ export const profile = {
   readings: [] as Reading[],
   publications: [
     {
+      id: "pub-acr-2026",
       year: "2026",
       title:
         "Artificial intelligence in oncology drug discovery: from target identification to therapeutic molecule generation",
@@ -76,6 +78,7 @@ export const profile = {
       ]
     },
     {
+      id: "pub-bib-2026",
       year: "2026",
       title:
         "Transformer-based multidimensional feature fusion for accurate prediction of lipid nanoparticles transfection efficiency",
@@ -89,6 +92,7 @@ export const profile = {
       ]
     },
     {
+      id: "pub-apsb-2026",
       year: "2026",
       title:
         "Artificial intelligence in biologic drug discovery: A review of methodological evolution and therapeutic applications",
@@ -102,6 +106,7 @@ export const profile = {
       ]
     },
     {
+      id: "pub-ssc-2025",
       year: "2025",
       title: "Method development for potential drug target identification and drug discovery",
       authors: "D Gong, J Tang, B Wang, S Xiang, Z Feng, S Li, H Li",
@@ -114,6 +119,7 @@ export const profile = {
       ]
     },
     {
+      id: "pub-evollama-2024",
       year: "2024",
       title:
         "EvoLlama: Enhancing LLMs' Understanding of Proteins via Multimodal Structure and Sequence Representations",

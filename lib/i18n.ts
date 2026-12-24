@@ -216,10 +216,7 @@ export const uiCopy = {
     about: {
       affiliation: "Ph.D. Candidate, ECNU",
       location: "Shanghai, China",
-      writingLabel: "Writing & Notes",
       ecnuUrl: "https://english.ecnu.edu.cn/",
-      honorProgram:
-        "2026 CAST Youth Science and Technology Talent Cultivation Program (Doctoral Track)",
       researchSummary:
         "My research focuses on the intersection of AI and protein science, advancing computational methods and systems validated alongside wet-lab experiments.",
       focusHeading: "Research Focus",
@@ -229,8 +226,45 @@ export const uiCopy = {
         "Autonomous Research Agents",
         "Protein Foundation Models"
       ],
-      collabNote:
-        "Open to discussion and collaboration on protein design and AI for Science.",
+      navHeading: "Sections",
+      nav: [
+        { id: "updates", index: "01", label: "Updates" },
+        { id: "publications", index: "02", label: "Publications" },
+        { id: "education", index: "03", label: "Education" },
+        { id: "experience", index: "04", label: "Experience" }
+      ],
+      updatesTitle: "Updates",
+      updates: [
+        {
+          date: "2026.10",
+          lead: "Selected for the ",
+          highlight:
+            "2026 CAST Youth Science and Technology Talent Cultivation Program (Doctoral Track)",
+          tail: ".",
+          targetId: ""
+        },
+        {
+          date: "2026.07",
+          lead: "Review on AI in biologic drug discovery published in ",
+          highlight: "Acta Pharmaceutica Sinica B",
+          tail: ".",
+          targetId: "pub-apsb-2026"
+        },
+        {
+          date: "2026.05",
+          lead: "Review on AI in oncology drug discovery published in ",
+          highlight: "Advanced Cancer Research",
+          tail: ".",
+          targetId: "pub-acr-2026"
+        },
+        {
+          date: "2026.03",
+          lead: "Paper on LNP transfection efficiency prediction published in ",
+          highlight: "Briefings in Bioinformatics",
+          tail: ".",
+          targetId: "pub-bib-2026"
+        }
+      ],
       publicationsTitle: "Publications",
       scholarLabel: "Google Scholar",
       educationTitle: "Education",
@@ -390,9 +424,7 @@ export const uiCopy = {
     about: {
       affiliation: "华东师范大学 · 药学博士在读",
       location: "中国 · 上海",
-      writingLabel: "博客与笔记",
       ecnuUrl: "https://www.ecnu.edu.cn/",
-      honorProgram: "2026 年中国科协青年科技人才培育工程博士生专项计划",
       researchSummary:
         "研究聚焦人工智能与蛋白质科学交叉领域，围绕干湿实验闭环开展计算方法与智能科研系统研究。",
       focusHeading: "研究方向",
@@ -402,7 +434,44 @@ export const uiCopy = {
         "自主科研智能体",
         "蛋白基础大模型"
       ],
-      collabNote: "欢迎就蛋白设计与 AI for Science 方向邮件交流合作。",
+      navHeading: "页面跳转",
+      nav: [
+        { id: "updates", index: "01", label: "动态" },
+        { id: "publications", index: "02", label: "发表" },
+        { id: "education", index: "03", label: "教育" },
+        { id: "experience", index: "04", label: "经历" }
+      ],
+      updatesTitle: "近期动态",
+      updates: [
+        {
+          date: "2026.10",
+          lead: "入选 ",
+          highlight: "2026 年中国科协青年科技人才培育工程博士生专项计划",
+          tail: "。",
+          targetId: ""
+        },
+        {
+          date: "2026.07",
+          lead: "生物药 AI 发现综述发表于 ",
+          highlight: "Acta Pharmaceutica Sinica B",
+          tail: "。",
+          targetId: "pub-apsb-2026"
+        },
+        {
+          date: "2026.05",
+          lead: "肿瘤药物 AI 发现综述发表于 ",
+          highlight: "Advanced Cancer Research",
+          tail: "。",
+          targetId: "pub-acr-2026"
+        },
+        {
+          date: "2026.03",
+          lead: "脂质纳米颗粒转染效率预测论文发表于 ",
+          highlight: "Briefings in Bioinformatics",
+          tail: "。",
+          targetId: "pub-bib-2026"
+        }
+      ],
       publicationsTitle: "发表论文",
       scholarLabel: "Google Scholar",
       educationTitle: "教育背景",

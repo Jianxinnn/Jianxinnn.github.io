@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowUpRight, BookOpen, Mail, MapPin } from "lucide-react";
-import { Fragment } from "react";
+import { ArrowDownRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { Fragment, useEffect, useState } from "react";
 import { GitHubIcon, GoogleScholarIcon } from "@/components/brand-icons";
 import { useLanguage } from "@/components/language-provider";
 import { profile } from "@/content/profile";
@@ -22,6 +21,8 @@ function renderAuthors(authors: string) {
   );
 }
 
+const SECTION_IDS = ["updates", "publications", "education", "experience"] as const;
+
 export function AboutView() {
   const { lang } = useLanguage();
   const displayName = uiCopy[lang].name;
@@ -29,6 +30,36 @@ export function AboutView() {
   const t = uiCopy[lang].about;
   const githubLink = profile.links.find((link) => link.label === "GitHub");
   const scholarLink = profile.links.find((link) => link.label === "Google Scholar");
+  const [activeSection, setActiveSection] = useState<string>("updates");
+  const [highlightedPub, setHighlightedPub] = useState<string | null>(null);
+
+  useEffect(() => {
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-90px 0px -55% 0px", threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!highlightedPub) return;
+    const timer = window.setTimeout(() => setHighlightedPub(null), 2200);
+    return () => window.clearTimeout(timer);
+  }, [highlightedPub]);
 
   return (
     <div className="about-page">
@@ -36,7 +67,7 @@ export function AboutView() {
         {/* Sticky Left Profile Rail */}
         <aside
           className="about-rail"
-          aria-label={lang === "zh" ? "个人信息与研究方向" : "Profile and research focus"}
+          aria-label={lang === "zh" ? "个人信息与页面跳转" : "Profile and section navigation"}
         >
           <div className="about-rail-sticky">
             <div className="about-portrait-frame">
@@ -100,12 +131,6 @@ export function AboutView() {
                   <span>GitHub</span>
                 </a>
               ) : null}
-              <Link className="about-rail-item" href="/blog">
-                <span className="about-rail-icon">
-                  <BookOpen aria-hidden="true" size={14} strokeWidth={1.9} />
-                </span>
-                <span>{t.writingLabel}</span>
-              </Link>
             </div>
 
             <div className="about-rail-focus">
@@ -117,7 +142,22 @@ export function AboutView() {
               </ul>
             </div>
 
-            <p className="about-rail-note">{t.collabNote}</p>
+            <nav aria-label={t.navHeading} className="about-rail-nav">
+              <p className="about-rail-section-label">{t.navHeading}</p>
+              <div className="about-rail-nav-list">
+                {t.nav.map((item) => (
+                  <a
+                    className={activeSection === item.id ? "is-active" : undefined}
+                    href={`#${item.id}`}
+                    key={item.id}
+                    onClick={() => setActiveSection(item.id)}
+                  >
+                    <span className="about-rail-nav-idx">{item.index}</span>
+                    <span>{item.label}</span>
+                  </a>
+                ))}
+              </div>
+            </nav>
           </div>
         </aside>
 
@@ -125,44 +165,69 @@ export function AboutView() {
         <div className="about-content">
           <section className="about-section is-intro" id="overview">
             {lang === "zh" ? (
-              <>
-                <p className="about-bio-text">
-                  <strong>唐建新</strong>，现为
-                  <a
-                    className="about-inline-link"
-                    href={t.ecnuUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    华东师范大学
-                  </a>
-                  药学博士在读。
-                </p>
-                <p className="about-bio-text">
-                  入选 <strong>{t.honorProgram}</strong>。
-                </p>
-              </>
+              <p className="about-bio-text">
+                <strong>唐建新</strong>，现为
+                <a
+                  className="about-inline-link"
+                  href={t.ecnuUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  华东师范大学
+                </a>
+                药学博士在读。{t.researchSummary}
+              </p>
             ) : (
-              <>
-                <p className="about-bio-text">
-                  I am <strong>Jianxin Tang</strong>, a Ph.D. candidate in Pharmacy at{" "}
-                  <a
-                    className="about-inline-link"
-                    href={t.ecnuUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    East China Normal University
-                  </a>{" "}
-                  (ECNU).
-                </p>
-                <p className="about-bio-text">
-                  Recipient of the <strong>{t.honorProgram}</strong>.
-                </p>
-              </>
+              <p className="about-bio-text">
+                I am <strong>Jianxin Tang</strong>, a Ph.D. candidate in Pharmacy at{" "}
+                <a
+                  className="about-inline-link"
+                  href={t.ecnuUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  East China Normal University
+                </a>{" "}
+                (ECNU). {t.researchSummary}
+              </p>
             )}
+          </section>
 
-            <p className="about-bio-lead">{t.researchSummary}</p>
+          <section className="about-section" id="updates">
+            <div className="about-sec-head">
+              <h2>{t.updatesTitle}</h2>
+              <span className="about-sec-meta">2026</span>
+            </div>
+
+            <ol className="about-timeline">
+              {t.updates.map((item, index) => (
+                <li
+                  className={`about-timeline-item${index === 0 ? " is-latest" : ""}`}
+                  key={`${item.date}-${item.highlight}`}
+                >
+                  <time className="about-timeline-date">{item.date}</time>
+                  <span aria-hidden="true" className="about-timeline-axis">
+                    <span className="about-timeline-node" />
+                  </span>
+                  <p className="about-timeline-copy">
+                    <span>{item.lead}</span>
+                    {item.targetId ? (
+                      <a
+                        className="about-timeline-jump"
+                        href={`#${item.targetId}`}
+                        onClick={() => setHighlightedPub(item.targetId)}
+                      >
+                        <em>{item.highlight}</em>
+                        <ArrowDownRight aria-hidden="true" size={12} strokeWidth={2} />
+                      </a>
+                    ) : (
+                      <strong>{item.highlight}</strong>
+                    )}
+                    <span>{item.tail}</span>
+                  </p>
+                </li>
+              ))}
+            </ol>
           </section>
 
           <section className="about-section" id="publications">
@@ -187,11 +252,15 @@ export function AboutView() {
                   index === 0 ||
                   profile.publications[index - 1]?.year !== publication.year;
                 const primaryHref = publication.links[0]?.href;
+                const isTargeted = highlightedPub === publication.id;
 
                 return (
                   <article
-                    className={`publication-item${showYear ? " is-year-start" : ""}`}
-                    key={`${publication.year}-${publication.title}`}
+                    className={`publication-item${showYear ? " is-year-start" : ""}${
+                      isTargeted ? " is-highlighted" : ""
+                    }`}
+                    id={publication.id}
+                    key={publication.id}
                   >
                     <div className="publication-year">
                       {showYear ? publication.year : ""}
