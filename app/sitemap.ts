@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = profile.newsletter.siteUrl.replace(/\/+$/, "");
   const entries: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/projects/`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${siteUrl}/blog/`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/blog/archive/`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteUrl}/notes/`, changeFrequency: "weekly", priority: 0.8 },

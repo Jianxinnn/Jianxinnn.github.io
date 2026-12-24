@@ -182,6 +182,7 @@ export const uiCopy = {
     skipToContent: "Skip to content",
     nav: {
       "/": "Home",
+      "/projects": "Projects",
       "/blog": "Blog",
       "/notes": "Notes",
       "/readings": "Readings",
@@ -189,6 +190,7 @@ export const uiCopy = {
     } as Record<string, string>,
     footer: {
       about: "About",
+      projects: "Projects",
       blog: "Blog",
       notes: "Notes",
       readings: "Readings",
@@ -198,7 +200,7 @@ export const uiCopy = {
     },
     home: {
       intro:
-        "Ph.D. candidate in pharmacy working on AI for science and protein engineering. Writing notes on generative models and scientific AI.",
+        "Ph.D. candidate in Pharmacy at ECNU working on AI for Science—protein design and research agents. Notes, open-source tools, and work in progress live here.",
       aboutLink: "About",
       selectedTitle: "Selected writing",
       allPosts: "All posts",
@@ -220,7 +222,7 @@ export const uiCopy = {
       location: "Shanghai, China",
       ecnuUrl: "https://english.ecnu.edu.cn/",
       researchSummary:
-        "My research focuses on the intersection of AI and protein science, advancing computational methods and systems validated alongside wet-lab experiments.",
+        "My research centers on AI for Science—combining computational methods with biochemical expertise across protein and enzyme engineering, de novo protein design, protein foundation models, and research agents, with a particular focus on genome editing tools and enzyme catalysis. Feel free to reach out for discussion or collaboration.",
       focusHeading: "Research Focus",
       focusTopics: [
         "Protein & Enzyme Engineering",
@@ -320,6 +322,32 @@ export const uiCopy = {
       sourceCountSuffix: (n: number) =>
         `${n} ${n === 1 ? "post" : "posts"} in this source group.`
     },
+    projects: {
+      eyebrow: "Projects",
+      title: "Research & Software",
+      desc: "A curated index of research models, computational workflows, and software tools built along the way.",
+      filters: {
+        all: "All",
+        research: "Research",
+        software: "Software"
+      },
+      researchTitle: "Research & Models",
+      researchSubtitle:
+        "Scientific models, computational workflows, and open-source paper implementations.",
+      softwareTitle: "Software & Tools",
+      softwareSubtitle:
+        "Standalone applications, utilities, and interactive tools built for everyday research.",
+      statusLabels: {
+        active: "Active",
+        published: "Published",
+        "open-source": "Open Source",
+        "in-progress": "In Progress"
+      } as Record<string, string>,
+      emptyAll:
+        "Research projects and software tools are currently being organized and will be listed here soon.",
+      emptyResearch: "Research projects will be listed here soon.",
+      emptySoftware: "Software tools and applications will be listed here soon."
+    },
     notes: {
       eyebrow: "Notes",
       title: "Research notes",
@@ -372,6 +400,7 @@ export const uiCopy = {
     skipToContent: "跳至正文",
     nav: {
       "/": "首页",
+      "/projects": "项目",
       "/blog": "博客",
       "/notes": "笔记",
       "/readings": "阅读",
@@ -379,6 +408,7 @@ export const uiCopy = {
     } as Record<string, string>,
     footer: {
       about: "关于",
+      projects: "项目",
       blog: "博客",
       notes: "笔记",
       readings: "阅读",
@@ -388,7 +418,7 @@ export const uiCopy = {
     },
     home: {
       intro:
-        "药学博士在读，聚焦 AI for Science 与蛋白质工程，记录生成模型与科学智能笔记。",
+        "华东师大药学博士在读，专攻 AI for Science，主要做蛋白质设计与科研智能体。这里记录方法笔记、开源工具与个人思考。",
       aboutLink: "关于",
       selectedTitle: "精选文章",
       allPosts: "全部文章",
@@ -410,7 +440,7 @@ export const uiCopy = {
       location: "中国 · 上海",
       ecnuUrl: "https://www.ecnu.edu.cn/",
       researchSummary:
-        "研究聚焦人工智能与蛋白质科学交叉领域，围绕干湿实验闭环开展计算方法与智能科研系统研究。",
+        "主要方向为 AI for Science，结合计算方法与生物化学背景，开展蛋白质与酶工程、蛋白从头设计、蛋白基础大模型及科研智能体相关工作，在基因编辑工具与酶催化等方向有较为深入的研究。欢迎通过邮件交流想法或探讨合作。",
       focusHeading: "研究方向",
       focusTopics: [
         "蛋白与酶工程",
@@ -506,6 +536,29 @@ export const uiCopy = {
       tagDesc: (n: number) => `共收录 ${n} 篇相关文章。`,
       sourceEyebrow: "来源",
       sourceCountSuffix: (n: number) => `共 ${n} 篇文章。`
+    },
+    projects: {
+      eyebrow: "项目",
+      title: "科研项目与软件应用",
+      desc: "集中整理做过的科研模型、计算流程与自研软件工具，按科研与软件两类区分展示。",
+      filters: {
+        all: "全部",
+        research: "科研项目",
+        software: "软件应用"
+      },
+      researchTitle: "科研项目与模型",
+      researchSubtitle: "面向生物化学与蛋白质设计的研究工作、开源代码及算法流程。",
+      softwareTitle: "软件与工具应用",
+      softwareSubtitle: "面向日常科研与工程实践开发的应用、平台与效率工具。",
+      statusLabels: {
+        active: "维护中",
+        published: "已发表",
+        "open-source": "已开源",
+        "in-progress": "进行中"
+      } as Record<string, string>,
+      emptyAll: "科研项目与软件应用清单正在整理中，后续会陆续补充发布。",
+      emptyResearch: "科研项目列表正在整理中。",
+      emptySoftware: "软件应用列表正在整理中。"
     },
     notes: {
       eyebrow: "笔记",

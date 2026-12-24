@@ -32,7 +32,7 @@ export const profile = {
   role: "Protein Engineering, De Novo Design & AI for Science",
   location: "Shanghai",
   intro:
-    "Ph.D. candidate in pharmacy working on AI for science and protein engineering. Writing notes on generative models and scientific AI.",
+    "Ph.D. candidate in Pharmacy at ECNU working on AI for Science—protein design and research agents. Notes, open-source tools, and work in progress live here.",
   email: "jxtang@stu.ecnu.edu.cn",
   newsletter: {
     buttondownUsername: "ecnu_enzyme",
@@ -45,6 +45,7 @@ export const profile = {
   },
   nav: [
     { label: "Home", href: "/" },
+    { label: "Projects", href: "/projects" },
     { label: "Blog", href: "/blog" },
     { label: "Notes", href: "/notes" },
     { label: "Readings", href: "/readings" },
@@ -58,8 +59,8 @@ export const profile = {
     }
   ],
   bio: [
-    "I am a Ph.D. candidate in Pharmacy at East China Normal University, working on AI for science, protein and enzyme engineering, de novo protein design, and autonomous research systems. Previously, I earned my M.S. in Biology and Medicine at East China University of Science and Technology.",
-    "I share technical notes, reading records, and research ideas here. Feel free to reach out for discussion or collaboration."
+    "I am Jianxin Tang, currently pursuing a Ph.D. in Pharmacy at East China Normal University (ECNU). My research centers on AI for Science—combining computational methods with biochemical expertise across protein and enzyme engineering, de novo protein design, protein foundation models, and research agents, with a particular focus on genome editing tools and enzyme catalysis.",
+    "Feel free to reach out for discussion or collaboration."
   ],
   readings: [] as Reading[],
   publications: [

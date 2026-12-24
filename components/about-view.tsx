@@ -202,7 +202,7 @@ export function AboutView() {
           <section className="about-section is-intro" id="overview">
             {lang === "zh" ? (
               <p className="about-bio-text">
-                <strong>唐建新</strong>，现为
+                <strong>我是唐建新</strong>，目前于
                 <a
                   className="about-inline-link"
                   href={t.ecnuUrl}
@@ -211,11 +211,12 @@ export function AboutView() {
                 >
                   华东师范大学
                 </a>
-                药学博士在读。{t.researchSummary}
+                攻读药学博士学位。{t.researchSummary}
               </p>
             ) : (
               <p className="about-bio-text">
-                I am <strong>Jianxin Tang</strong>, a Ph.D. candidate in Pharmacy at{" "}
+                I am <strong>Jianxin Tang</strong>, currently pursuing a Ph.D. in
+                Pharmacy at{" "}
                 <a
                   className="about-inline-link"
                   href={t.ecnuUrl}

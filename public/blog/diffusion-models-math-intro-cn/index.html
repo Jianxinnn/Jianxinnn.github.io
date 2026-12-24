@@ -168,8 +168,12 @@
 
     @media (max-width: 480px) {
       .header-divider { display: none; }
-      .topbar { gap: 8px; }
-      .nav-links { gap: 9px; }
+      .topbar { width: calc(100% - 28px); gap: 6px; }
+      .brand-link img { width: 20px; height: 20px; }
+      .nav-links { gap: 6.5px; }
+      .nav-links a { font-size: 11px; letter-spacing: -0.015em; }
+      .lang-toggle { font-size: 11px; }
+      .theme-toggle { width: 20px; height: 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -233,6 +237,7 @@
       <a class="brand-link" href="/" aria-label="Home"><img src="/assets/brand/brand-mark.svg" alt=""></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="/" data-i18n-en="Home" data-i18n-zh="首页">Home</a>
+        <a href="/projects/" data-i18n-en="Projects" data-i18n-zh="项目">Projects</a>
         <a href="/blog/" aria-current="page" data-i18n-en="Blog" data-i18n-zh="博客">Blog</a>
         <a href="/notes/" data-i18n-en="Notes" data-i18n-zh="笔记">Notes</a>
         <a href="/readings/" data-i18n-en="Readings" data-i18n-zh="阅读">Readings</a>
