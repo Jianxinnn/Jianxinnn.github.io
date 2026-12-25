@@ -19,6 +19,7 @@
       --panel: #fafafa;
       --field: #ffffff;
       --accent: #111318;
+      --cv-accent: #1b4f7a;
       --article-link: #111318;
       --article-ink-soft: #4a4f5a;
       --serif-font: "Newsreader", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
@@ -39,6 +40,7 @@
       --panel: #16181c;
       --field: #14161a;
       --accent: #f0f1f4;
+      --cv-accent: #7aa8f8;
       --article-link: #f0f1f4;
       --article-ink-soft: #b7bac4;
       color-scheme: dark;
@@ -69,6 +71,23 @@
     .theme-icon-sun { display: none; }
     [data-theme="dark"] .theme-icon-sun { display: block; }
     [data-theme="dark"] .theme-icon-moon { display: none; }
+    .header-controls { display: inline-flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+    .mobile-menu-toggle { display: none; align-items: center; justify-content: center; flex: 0 0 auto; width: 34px; height: 34px; margin-right: -6px; padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; transition: color 0.16s ease; }
+    .mobile-menu-toggle:hover, .mobile-menu-toggle[aria-expanded="true"] { color: var(--text); }
+    .mobile-menu-icon-close { display: none; }
+    .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-icon-open { display: none; }
+    .mobile-menu-toggle[aria-expanded="true"] .mobile-menu-icon-close { display: block; }
+    .mobile-nav-backdrop { position: fixed; inset: 54px 0 0; z-index: 48; background: rgba(17, 19, 24, 0.24); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+    [data-theme="dark"] .mobile-nav-backdrop { background: rgba(0, 0, 0, 0.5); }
+    .mobile-nav-drawer { position: fixed; inset: 54px 0 auto; z-index: 49; border-bottom: 1px solid var(--line); background: var(--bg); box-shadow: 0 12px 28px rgba(17, 19, 24, 0.08); }
+    [data-theme="dark"] .mobile-nav-drawer { box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42); }
+    .mobile-nav-backdrop[hidden], .mobile-nav-drawer[hidden] { display: none; }
+    .mobile-nav-list { display: grid; width: calc(100% - 36px); margin: 0 auto; padding: 4px 0 10px; }
+    .mobile-nav-link { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 2px; border-bottom: 1px solid var(--line); color: var(--article-ink-soft); font-size: 15px; font-weight: 450; text-decoration: none; transition: color 0.14s ease; }
+    .mobile-nav-link:last-child { border-bottom: 0; }
+    .mobile-nav-link:hover { color: var(--text); }
+    .mobile-nav-link[aria-current="page"] { color: var(--text); font-weight: 600; }
+    .mobile-nav-link[aria-current="page"]::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--cv-accent); flex: 0 0 auto; }
 
     .reader-shell { width: min(980px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 104px; font-family: var(--article-font); }
     .reader-hero { display: grid; gap: 14px; width: 100%; margin: 0; padding: 0 0 30px; border-bottom: 1px solid var(--line); }
@@ -149,14 +168,18 @@
       .paper-body th, .paper-body td { padding: 8px 10px; font-size: 13px; }
     }
 
-    @media (max-width: 600px) {
-      .topbar, .reader-shell, .reader-footer { width: calc(100% - 36px); }
-      .topbar { height: 54px; gap: 10px; }
+    @media (max-width: 640px) {
+      .topbar { width: calc(100% - 36px); height: 54px; gap: 12px; }
       .brand-link img { width: 24px; height: 24px; }
-      .nav-links { gap: 11px; }
-      .nav-links a { height: 28px; font-size: 12px; }
-      .lang-toggle { font-size: 11.5px; }
-      .theme-toggle { width: 24px; height: 24px; }
+      .nav-links, .header-divider { display: none; }
+      .header-controls { gap: 6px; margin-left: auto; }
+      .lang-toggle { height: 34px; padding: 0 6px; font-size: 12.5px; }
+      .theme-toggle { width: 34px; height: 34px; }
+      .mobile-menu-toggle { display: inline-flex; }
+    }
+
+    @media (max-width: 600px) {
+      .reader-shell, .reader-footer { width: calc(100% - 36px); }
       .reader-shell { padding: 28px 0 80px; }
       .reader-hero h1 { font-size: 26px; }
       .reader-summary { font-size: 15px; }
@@ -164,16 +187,6 @@
       .paper-body h3 { font-size: 16.5px; }
       .paper-body p, .paper-body li { font-size: 15.5px; line-height: 1.78; }
       .paper-body mjx-container[display="true"] { font-size: 0.92em; -webkit-overflow-scrolling: touch; }
-    }
-
-    @media (max-width: 480px) {
-      .header-divider { display: none; }
-      .topbar { width: calc(100% - 28px); gap: 6px; }
-      .brand-link img { width: 20px; height: 20px; }
-      .nav-links { gap: 6.5px; }
-      .nav-links a { font-size: 11px; letter-spacing: -0.015em; }
-      .lang-toggle { font-size: 11px; }
-      .theme-toggle { width: 20px; height: 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -244,13 +257,30 @@
         <a href="/about/" data-i18n-en="About" data-i18n-zh="关于">About</a>
       </nav>
       <span class="header-divider" aria-hidden="true"></span>
-      <button type="button" class="lang-toggle" id="lang-toggle-button" aria-label="切换为中文" title="切换为中文">中文</button>
-      <button type="button" class="theme-toggle" id="theme-toggle-button" aria-label="Toggle color theme" title="Toggle color theme" onclick="(function(){var d=document.documentElement;var n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})()">
-        <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-      </button>
+      <div class="header-controls">
+        <button type="button" class="lang-toggle" id="lang-toggle-button" aria-label="切换为中文" title="切换为中文">中文</button>
+        <button type="button" class="theme-toggle" id="theme-toggle-button" aria-label="Toggle color theme" title="Toggle color theme" onclick="(function(){var d=document.documentElement;var n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}})()">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-controls="mobile-nav-drawer" aria-expanded="false" aria-label="Open navigation menu">
+          <svg class="mobile-menu-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg class="mobile-menu-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
+  <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" hidden></div>
+  <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+    <div class="mobile-nav-list">
+      <a class="mobile-nav-link" href="/" data-i18n-en="Home" data-i18n-zh="首页">Home</a>
+      <a class="mobile-nav-link" href="/projects/" data-i18n-en="Projects" data-i18n-zh="项目">Projects</a>
+      <a class="mobile-nav-link" href="/blog/" aria-current="page" data-i18n-en="Blog" data-i18n-zh="博客">Blog</a>
+      <a class="mobile-nav-link" href="/notes/" data-i18n-en="Notes" data-i18n-zh="笔记">Notes</a>
+      <a class="mobile-nav-link" href="/readings/" data-i18n-en="Readings" data-i18n-zh="阅读">Readings</a>
+      <a class="mobile-nav-link" href="/about/" data-i18n-en="About" data-i18n-zh="关于">About</a>
+    </div>
+  </nav>
   <main class="reader-shell">
     <header class="reader-hero">
       <div class="reader-hero-top">
@@ -5696,6 +5726,28 @@ $p_t(x)$ 得到。</p>
         const next = document.documentElement.dataset.lang === 'zh' ? 'en' : 'zh';
         applyLang(next);
         try { localStorage.setItem('lang', next); } catch {}
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const menuDrawer = document.getElementById('mobile-nav-drawer');
+      const menuBackdrop = document.getElementById('mobile-nav-backdrop');
+      const setMenuOpen = (open) => {
+        if (!menuBtn || !menuDrawer || !menuBackdrop) return;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        const isZh = document.documentElement.dataset.lang === 'zh';
+        menuBtn.setAttribute('aria-label', open ? (isZh ? '关闭导航菜单' : 'Close navigation menu') : (isZh ? '打开导航菜单' : 'Open navigation menu'));
+        menuDrawer.hidden = !open;
+        menuBackdrop.hidden = !open;
+      };
+      menuBtn?.addEventListener('click', () => {
+        setMenuOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+      });
+      menuBackdrop?.addEventListener('click', () => setMenuOpen(false));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenuOpen(false);
+      });
+      window.matchMedia('(min-width: 641px)').addEventListener('change', (event) => {
+        if (event.matches) setMenuOpen(false);
       });
     })();
   </script>

@@ -189,11 +189,6 @@ export const uiCopy = {
       "/about": "About"
     } as Record<string, string>,
     footer: {
-      about: "About",
-      projects: "Projects",
-      blog: "Blog",
-      notes: "Notes",
-      readings: "Readings",
       archive: "Archive",
       rss: "RSS",
       contact: "Contact"
@@ -392,11 +387,6 @@ export const uiCopy = {
       "/about": "关于"
     } as Record<string, string>,
     footer: {
-      about: "关于",
-      projects: "项目",
-      blog: "博客",
-      notes: "笔记",
-      readings: "阅读",
       archive: "归档",
       rss: "RSS",
       contact: "联系"

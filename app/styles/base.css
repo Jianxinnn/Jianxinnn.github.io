@@ -152,7 +152,7 @@ main,
 .site-header {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 30;
+  z-index: 42;
   border-bottom: 1px solid var(--line);
   background: var(--header-bg);
   backdrop-filter: blur(12px);
@@ -311,6 +311,118 @@ main,
 
 [data-theme="dark"] .theme-icon-moon {
   display: none;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"] {
+  color: var(--text);
+}
+
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 54px 0 0;
+  z-index: 40;
+  background: rgba(17, 19, 24, 0.24);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: mobile-nav-fade 0.16s ease-out;
+}
+
+[data-theme="dark"] .mobile-nav-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  inset: 54px 0 auto;
+  z-index: 41;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: 0 12px 28px rgba(17, 19, 24, 0.08);
+  animation: mobile-nav-drop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .mobile-nav-drawer {
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+}
+
+.mobile-nav-list {
+  display: grid;
+  width: min(980px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 4px 0 10px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 2px 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 450;
+  letter-spacing: -0.005em;
+  transition: color 0.14s ease;
+}
+
+.mobile-nav-link:last-child {
+  border-bottom: 0;
+}
+
+.mobile-nav-link:hover {
+  color: var(--text);
+}
+
+.mobile-nav-link.active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mobile-nav-link.active::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cv-accent);
+  flex: 0 0 auto;
+}
+
+@keyframes mobile-nav-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mobile-nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* =========================================================
