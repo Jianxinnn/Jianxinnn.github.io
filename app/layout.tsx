@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     images: [profile.assets.avatar]
   },
   icons: {
-    icon: [{ url: `${profile.assets.logo}?v=3`, type: "image/svg+xml" }]
+    icon: [{ url: `${profile.assets.logo}?v=4`, type: "image/svg+xml" }]
   }
 };
 

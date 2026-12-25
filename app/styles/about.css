@@ -352,7 +352,40 @@ a.about-rail-item:hover {
   margin-top: 7.25px;
   border: 0;
   background: var(--cv-accent);
-  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--cv-accent) 16%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--cv-accent) 16%, transparent),
+    0 0 8px color-mix(in srgb, var(--cv-accent) 28%, transparent);
+}
+
+[data-theme="dark"] .about-timeline-item.is-latest .about-timeline-node {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--cv-accent) 22%, transparent),
+    0 0 11px color-mix(in srgb, var(--cv-accent) 46%, transparent);
+}
+
+.about-timeline-item.is-latest .about-timeline-node::before,
+.about-timeline-item.is-latest .about-timeline-node::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.about-timeline-item.is-latest .about-timeline-node::before {
+  inset: -4px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--cv-accent) 38%, transparent) 0%,
+    color-mix(in srgb, var(--cv-accent) 0%, transparent) 72%
+  );
+  animation: news-beacon-glow 2.8s ease-in-out infinite;
+}
+
+.about-timeline-item.is-latest .about-timeline-node::after {
+  inset: 0;
+  background: color-mix(in srgb, var(--cv-accent) 30%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cv-accent) 38%, transparent);
+  animation: news-beacon-ripple 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .about-timeline-copy {

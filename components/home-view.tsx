@@ -266,8 +266,11 @@ export function HomeView({
                 </Link>
               </div>
               <ul className="home-news-list">
-                {newsItems.map((item) => (
-                  <li className="home-news-item" key={`${item.date}-${item.highlight}`}>
+                {newsItems.map((item, index) => (
+                  <li
+                    className={`home-news-item${index === 0 ? " is-latest" : ""}`}
+                    key={`${item.date}-${item.highlight}`}
+                  >
                     <div className="home-news-date-line">
                       <span aria-hidden="true" className="home-news-dot" />
                       <time>{item.date}</time>

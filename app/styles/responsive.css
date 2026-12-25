@@ -520,4 +520,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .about-timeline-item.is-latest .about-timeline-node::before,
+  .about-timeline-item.is-latest .about-timeline-node::after,
+  .home-news-item.is-latest .home-news-dot::before,
+  .home-news-item.is-latest .home-news-dot::after {
+    display: none;
+  }
 }
