@@ -411,7 +411,14 @@
 }
 
 .blog-source-mark-article {
+  display: block;
   font-size: 13px;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+.blog-source-sep {
+  color: var(--line-strong);
 }
 
 .blog-card-copy p {

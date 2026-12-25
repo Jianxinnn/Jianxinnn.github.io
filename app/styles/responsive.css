@@ -157,6 +157,18 @@
   .blog-card.no-image {
     grid-template-columns: minmax(0, 1fr) 48px;
   }
+
+  .mdx-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mdx-body .table-scroll-wrap > table {
+    display: table;
+    overflow-x: visible;
+  }
 }
 
 @media (max-width: 640px) {
@@ -205,6 +217,12 @@
 
   .bilingual-toolbar {
     top: 54px;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .bilingual-article {
+    gap: 16px;
   }
 }
 
@@ -439,11 +457,19 @@
     flex-direction: column;
   }
 
+  .bilingual-pair {
+    gap: 10px;
+  }
+
   .bilingual-pair > div + div {
-    padding-top: 20px;
+    padding-top: 10px;
     padding-left: 0;
-    border-top: 1px solid var(--line);
+    border-top: 1px dashed var(--line);
     border-left: 0;
+  }
+
+  .mdx-body :not(.katex-display) > .katex {
+    font-size: 0.96em;
   }
 
   .mdx-body .math-block {

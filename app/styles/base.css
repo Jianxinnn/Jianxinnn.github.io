@@ -57,6 +57,7 @@ html {
   background: var(--bg);
   color: var(--text);
   color-scheme: light;
+  overflow-x: clip;
   scroll-padding-top: 64px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -70,6 +71,7 @@ body {
   min-height: 100dvh;
   margin: 0;
   min-width: 320px;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--body-font);
