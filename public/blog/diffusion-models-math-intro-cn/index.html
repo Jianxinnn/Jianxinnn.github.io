@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>扩散模型的数学导论 | Jianxin Tang</title>
   <meta name="description" content="Jianfeng Lu 关于扩散模型数学基础的中文网页稿，含 MathJax 公式、自动目录和 PDF 下载入口。">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/brand-mark.svg?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -56,7 +57,7 @@
     .topbar { display: flex; align-items: center; justify-content: space-between; width: min(980px, calc(100% - 48px)); height: 60px; margin: 0 auto; gap: 16px; }
     .brand-link { display: inline-flex; align-items: center; color: var(--text); text-decoration: none; flex: 0 0 auto; transition: opacity 0.16s ease; }
     .brand-link:hover { opacity: 0.7; }
-    .brand-link img { display: block; width: 28px; height: 28px; border-radius: 6px; }
+    .brand-link svg { display: block; width: 28px; height: 28px; }
     .nav-links { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; justify-content: flex-end; gap: 20px; overflow-x: auto; scrollbar-width: none; }
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a { position: relative; display: inline-flex; align-items: center; height: 32px; padding: 0; color: var(--muted); font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color 0.16s ease; }
@@ -169,7 +170,7 @@
 
     @media (max-width: 640px) {
       .topbar { width: calc(100% - 36px); height: 54px; gap: 12px; }
-      .brand-link img { width: 24px; height: 24px; }
+      .brand-link svg { width: 26px; height: 26px; }
       .nav-links, .header-divider { display: none; }
       .header-controls { gap: 6px; margin-left: auto; }
       .lang-toggle { height: 34px; padding: 0 6px; font-size: 12.5px; }
@@ -246,7 +247,7 @@
   <div class="progress-bar" aria-hidden="true"></div>
   <header class="site-header">
     <div class="topbar">
-      <a class="brand-link" href="/" aria-label="Home"><img src="/assets/brand/brand-mark.svg" alt=""></a>
+      <a class="brand-link" href="/" aria-label="Home"><svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M28.5 14H46.5V36.5C46.5 45 40.2 51 31.8 51C28.4 51 25.4 49.9 23.1 48" stroke="currentColor" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.8" cy="39" r="4.5" fill="var(--cv-accent)"/></svg></a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="/" data-i18n-en="Home" data-i18n-zh="首页">Home</a>
         <a href="/projects/" data-i18n-en="Projects" data-i18n-zh="项目">Projects</a>
